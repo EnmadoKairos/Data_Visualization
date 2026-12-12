@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "id": "satcat",
+      "path": "data/raw/celestrak/satcat_2026-10-05.csv",
+      "snapshot": "2026-10-05",
+      "format": "csv",
+      "sha256": "7100cdfb38a3b37b70b961d62c1e0a61c89071052c2436085a2dd2d6e0d0ef1c"
+    },
+    {
+      "id": "ucs",
+      "path": "data/raw/ucs/UCS_Satellite_Database_2023-05-01.xlsx",
+      "snapshot": "2023-05-01",
+      "format": "xlsx",
+      "sha256": "9fd7918a15a9ab05c3f8ce5b11d3169a75318973698e654d591f856553b8e6d7"
+    },
+    {
+      "id": "esa",
+      "path": "data/raw/esa/Space_Environment_Report_2026.pdf",
+      "snapshot": "2026",
+      "format": "pdf",
+      "sha256": "de4e108156a9daab1aa4d59c37aacc409d413ff6848920604d084d94e7840a45"
+    }
+  ]
+}
