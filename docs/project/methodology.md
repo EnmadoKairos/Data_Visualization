@@ -72,3 +72,9 @@ For a consistency experiment, assume a spherical Earth of radius R = 6,378 km, a
 ### Verification
 
 Run the commands in the [README](../../README.md). [Tests](../../tests/test_discovery.py) reconcile all 13 files, angles, status partitions, historical counts, intervals, labels, bins and the time experiment. The figure code reads only aggregate tables. The frozen table comparison uses eight significant digits for floats. CI checks numeric evidence in Git and compares decoded chart pixels to tolerate platform-specific PNG compression.
+
+## M4.1 • Exact interactive bands
+
+The [web builder](../../src/research/web.py) uses the unchanged M2.1 eligibility flag and M3 definitions. For each contained comparison population, group the perigee and apogee jointly by floor(height / 10). Group the individual midpoints separately using the same operation. For any integer edge index j, floor(x / 10) < j exactly when x < 10j. The same equivalence holds for ≥. Thus all three tests are exact on the selectable grid, even for half-kilometre midpoints. Reconstructing midpoints from rounded endpoint cells would lose this property. Membership refers to reported heights. The grid does not increase their accuracy.
+
+Each endpoint cell contributes its count once if it satisfies the relevant test. Membership nests as whole ⊆ midpoint ⊆ reaches. Use the fixed type denominator for percentages. A 0–2,000 selection covers the contained comparison only. W04 deliberately broadens the population. Summarised ranks never enter these calculations. Separate 100 km histograms for each omission use the filtered totals. See the [D3 review](../../deliverables/03-visualization/README.md) for all-band verification and limits.

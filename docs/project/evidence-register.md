@@ -1,6 +1,6 @@
 # Evidence register protocol
 
-Maintain a compact, versioned register as analysis progresses. Create results/evidence/claims.csv (or equivalent machine-readable table) and deliberately track it in Git when validated; generated large tables remain ignored unless explicitly needed. The [M0–M3 register](../../results/evidence/claims.csv) follows this protocol. The QF01 caption, plot and source are linked from the [source review](source-review.md).
+Maintain a compact, versioned register as analysis progresses. Create results/evidence/claims.csv (or equivalent machine-readable table) and deliberately track it in Git when validated; generated large tables remain ignored unless explicitly needed. The [M0–M4 register](../../results/evidence/claims.csv) follows this protocol. The QF01 caption, plot and source are linked from the [source review](source-review.md).
 
 ## Minimum fields
 claim_id, status (hypothesis/validated/rejected/qualified), analytical_question, statement, source_snapshot, population, numerator_or_statistic, denominator, filters, units, definition_version, artifact_path, reproduction_command, caveat, sensitivity_check, used_in (D2/D3/D4), review_status.
@@ -16,3 +16,9 @@ Reconcile numerical claims across outputs and verify sources, dates, denominator
 ## Assignment 2
 
 A01 addresses the reviewed M2 correction. E01–E28 link M3 counts and model results to individual compact tables. F01–F03 link to rendered PNGs. See [the review](m3-review.md) for captions, source CSV names, generating code and alternatives. Figure commands assume the aggregate pipeline has run. The value "none" means no final deliverable has adopted the claim. [D2 working notes](../../deliverables/02-technical-report/m3-notes.md) retain candidate passages for later selection.
+
+## Assignment 3A
+
+The [D3 evidence map](../../deliverables/03-visualization/README.md#evidence-map) links W01–W06 to captions, screenshots, source tables and generating code. W07 is qualitative ESA context. The CSV marks 27 entries used in D3, including those seven. F01–F03 remain prototype evidence. Regenerate the edition with python -m src.research.web after following the root evidence sequence.
+
+For a reader-selected W02 result, record the population, lower and upper edges, and counting rule. The [oracle](../../deliverables/03-visualization/tests/oracle.json) and independent Python and JavaScript checks cover all such combinations. For example, the default debris interpretation uses E09, E02 and E10. The reach-only difference is 6,688 − 4,669 = 2,019 and the midpoint-minus-whole difference is 4,669 − 2,662 = 2,007. W03 compares identical bands within each population. Its payload name count follows from E01 minus E03, or 10,511 − 875 = 9,636. The 31 midpoint crossings for rocket bodies in W04 use midpoint_lt_2000 in boundary.csv. Snapshot scope and missingness follow the [classification rules](methodology.md).

@@ -1,6 +1,6 @@
-# M3 review checkpoint • 12 December 2026
+# M4 website review checkpoint • 12 December 2026
 
-**M0–M3 complete. Stop for student review.** [Discoveries and concept comparison](m3-review.md) · [D2 working notes](../../deliverables/02-technical-report/m3-notes.md). D1 is preserved. No website, final reports or submission. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
+**M0–M4 complete. Stop for independent review of [D3](../../deliverables/03-visualization/README.md).** [Discoveries and concept comparison](m3-review.md) · [D2 working notes](../../deliverables/02-technical-report/m3-notes.md). D1 is preserved. No final reports, deployment or submission. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
 
 ## M0 — 0cd2f1b
 
@@ -35,3 +35,11 @@ Generated 13 compact analytical tables and three PNG studies. Nine new analytica
 At 52f82d9 the full [GitHub run](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/49011062400) succeeded. The working checkout and a fresh single-branch clone passed 29 tests and all eight root commands. Compared 35 generated files byte for byte on Windows (the original 18, one additional measurement-state table, 13 M3 tables and three PNGs). CI regenerated the data under CPython 3.12.16 on Ubuntu with the same direct dependencies and compared all four decoded images. The [claims register](../../results/evidence/claims.csv) has 47 entries including three exploratory figures.
 
 Recommend concept A and keep B as a short boundary example. The main open choice is whether modeled time earns space in the public narrative. It is optional and cannot establish actual instantaneous presence. [ESA access](esa-feasibility.md) did not support importing an aligned historical series. No new external data, attribution assumptions, release, site or final exam reports. Student review precedes M4. Confirm course AI policy before submission. The analysis, code, figures and working notes were AI-assisted.
+
+## M4 closed • 12 December 2026
+
+The student approved concept A with B as the boundary chapter. The [offline edition](../../deliverables/03-visualization/index.html) is built at 1612dad. [Instructions and screenshots](../../deliverables/03-visualization/README.md) link the code, review states and evidence. The 54-entry register includes W01–W07. The two-body experiment is available on request within the page. No new scientific data, operator linkage or changes to the earlier assumptions.
+
+[Run 49013739386](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/49013739386) passed at 383fcb6, including the original scientific pipeline and new Chrome checks. Local Windows and clean single-branch clone runs passed all 33 Python and four Node tests, the audit and all builds. The 35 earlier outputs and the 88,192-byte site matched byte for byte. The clean clone also passed npm ci and the browser suite. The site SHA-256 is d2cf3c0bac3600b51bd2d5d6f7db38ad525da3627b354cef2fefbd919cf71212.
+
+Review the distinction between the cursor and the selected band, the grouped medians on mobile, and whether the optional model earns its space. No unresolved data dependency or methodological blocker. The design, prose, code and tests were AI-assisted. Student review and checking course AI rules, rights and deadlines remain necessary before submission. D2 and D4 await a separate assignment.
