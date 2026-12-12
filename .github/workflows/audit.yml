@@ -41,6 +41,12 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           BROWSER_PATH="$(command -v google-chrome)" npm run browser
+      - name: Verify print inputs and both committed examination PDFs
+        run: |
+          python -m pip install -r deliverables/requirements-reports.txt
+          python deliverables/02-technical-report/figures.py
+          git diff --exit-code --stat -- deliverables/02-technical-report/figures
+          python deliverables/reports.py --check
       - uses: actions/upload-artifact@v4
         with:
           name: raw-data-audit

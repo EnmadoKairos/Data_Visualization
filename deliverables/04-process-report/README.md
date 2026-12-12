@@ -1,5 +1,27 @@
-# D4 — Written process report (no oral examination)
+# D4 • Written process report
 
-The student confirmed on 2026-12-12 that a written report replaces the oral examination. Produce a standalone written document, editable source and final PDF. Do not make slides, a video or an oral script. No page limit specified for this deliverable; select and report a proportionate length.
+[Eight-page report](D4.pdf) · [Editable source](D4.tex) · [Layout](atlas.sty) · [Project record](../../docs/project/decisions.md)
 
-Explain the finished solution and its use, the differences from the March 2026 proposal, the actual development process, alternatives and challenges, how they were addressed, design rationale connected to course principles, unresolved limitations and critical reflection. Include selective screenshots or figures if useful. Draw on the actual decision and experiment logs; never fabricate meetings, failures, user testing or student actions. Do not reproduce the technical dataset report. A reader should understand and evaluate the final solution without a live demonstration. See roadmap M6 and submission brief.
+This standalone account replaces the oral examination under the student's instructions. Eight pages allow a worked numerical example and annotated comparison without repeating D2's data audit. The course specifies no D4 page limit. Attribution follows the four-page March 2026 proposal and course index. AI assistance and the limits of testing appear on p. 8.
+
+## Reading and evidence map
+
+| Pages | Rubric focus | Sources |
+| --- | --- | --- |
+| 1–2 | Goals, audience, proposed views and changes after data work | [Proposal](../../docs/project/proposal.md), [source audit](../../docs/project/source-review.md), [ESA investigation](../../docs/project/esa-feasibility.md), P01, Q04, B01 |
+| 3 | Choice between the actual prototypes | [M3 review](../../docs/project/m3-review.md), F01–F03 |
+| 4–6 | Encoding, composition, annotations and interaction, with a worked reading | W01–W05, P02–P03, [course notes](../../docs/course/README.md) for lectures 3, 4, 5 and 7 |
+| 7 | Reproducibility, browser and mobile tradeoffs | P04, [web checks](../03-visualization/README.md#verification), e173ade, 383fcb6 |
+| 8 | Sustainability, limits, next evaluation, assistance and references | E21, W06, [decisions](../../docs/project/decisions.md) and student review instructions |
+
+## Build
+
+In this directory run twice:
+
+```powershell
+pdflatex -no-shell-escape -halt-on-error D4.tex
+```
+
+The source reads the tracked [desktop, peaks, selection, groups and phone-selection captures](../03-visualization/review/) and the [M3 altitude prototype](../../results/evidence/m3/altitude.png). The selection image supplies two different details. The TeX source defines viewports and separate callouts over those originals. Re-running browser tests does not overwrite the reviewed images. For an independent Overleaf project upload D4.tex, atlas.sty and the six named PNGs in an images directory. Use pdfLaTeX. No external bibliography, shell escape or browser required.
+
+For both reports together run `python deliverables/reports.py` from the repository root with the documented dependencies and a TeX installation. See [verification](../README.md). Local builds used pdfTeX from TinyTeX. The hosted Overleaf service was not used.

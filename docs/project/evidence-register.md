@@ -26,3 +26,7 @@ For a reader-selected W02 result, record the population, lower and upper edges, 
 ## M5
 
 T01–T07 record the [technical report figures and page-by-page sources](../../deliverables/02-technical-report/README.md#rubric-and-evidence-map). A rejected hypothesis such as Q04 appears only to document why a timeline would be unsound. A space separates multiple deliverables in used_in.
+
+## M6
+
+P01–P04 document the [process report evidence](../../deliverables/04-process-report/README.md#reading-and-evidence-map). The seven views are LaTeX details from six preserved images. Numerical claims in the report reuse the snapshot definitions and evidence IDs. Workflow and design discussion uses the proposal, course notes, review decisions and immutable commits. The register contains 65 entries across the three deliverables and exploratory work.
