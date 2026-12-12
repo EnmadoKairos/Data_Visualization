@@ -76,3 +76,9 @@ The first clean-clone verification command had an unexpanded command placeholder
 Verify the team against the four-page March proposal and the degree and year against the course index. Pin ESA to the frozen issue, follow the moved Kepler reference, explain the classes and add the cursor key before freezing D3. Leave the counts and controls unchanged.
 
 Give D2 nine pages. A separate inclination panel and cohort comparison address confounding and missingness without forcing those views onto the website. Recompose compact tables as seven vector figures for print. Use a standard pdfLaTeX article with checked-in panels so the document can compile without running Python in Overleaf. PDF text extraction initially joined adjacent table cells. Supplement it with layout-aware extraction and inspect rendered pages as a separate check.
+
+## M6 • 12 December 2026
+
+Use eight pages for the written process account. Include one M3 prototype detail and six browser details, annotated as separate vector overlays in LaTeX. The first proof had partial screenshot lines and obscured labels. Adjust the crops and callouts and inspect again. Repeating the central counts in the prose keeps the example usable without a live demonstration. Course references describe the relevant reasoning behind specific design decisions. Attribute the original proposal and student approvals separately from AI-assisted analysis and implementation. Leave the suggested comprehension test explicitly prospective.
+
+Pin PDF files as binary to prevent checkout line-ending conversions in cross-reference tables. Verify local two-pass builds from a fresh clone, regenerate vector inputs and check committed PDFs in CI. The hosted check does not require installing a TeX distribution. Keep the M7 decision open.

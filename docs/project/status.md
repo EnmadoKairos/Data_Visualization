@@ -1,6 +1,6 @@
-# M4 website review checkpoint • 12 December 2026
+# M6 written reports checkpoint • 12 December 2026
 
-**M0–M4 complete. Stop for independent review of [D3](../../deliverables/03-visualization/README.md).** [Discoveries and concept comparison](m3-review.md) · [D2 working notes](../../deliverables/02-technical-report/m3-notes.md). D1 is preserved. No final reports, deployment or submission. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
+**M0–M6 complete. Stop before M7.** [Current deliverables and checks](../../deliverables/README.md) · [Discoveries and concept comparison](m3-review.md) · [D2 working notes](../../deliverables/02-technical-report/m3-notes.md). D1 is preserved. D2 and D4 are compiled. No deployment or submission. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
 
 ## M0 — 0cd2f1b
 
@@ -47,3 +47,9 @@ Review the distinction between the cursor and the selected band, the grouped med
 ## M5 • 12 December 2026
 
 The student reported independent M4 approval at 2ca66a0. The refined [website](../../deliverables/03-visualization/README.md) at 7c5826b has identical embedded analytical JSON (52,122 bytes) and passed the Chrome suite. [D2](../../deliverables/02-technical-report/README.md) compiled in nine pages including references. Seven vector panels were regenerated, all pages inspected and 160 page-level numeric checks passed. Next complete D4 and the clean rebuild.
+
+## M6 • 12 December 2026
+
+[Eight-page D4](../../deliverables/04-process-report/README.md) records the changes from D1, course concepts, prototype comparison, annotated walkthrough, technical failures and limitations. The [build record](../../deliverables/README.md) includes hashes and verification at a74dab2. All 17 pages across D2 and D4 were rendered and reviewed. The clean single-branch rebuild matched 45 files. All 33 Python tests, four JavaScript tests, Chrome suite and [CI](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/49016904848) passed. This includes committed PDF checks. Full TeX compilation was local.
+
+M6 stops here. Independent M7 review, confirmation of academic AI-use and attribution rules, any redistribution permissions, exam date and submission deadlines remain outstanding. No human usability study, public deployment or exam submission. The original snapshots, D1 and main branch remain unchanged.

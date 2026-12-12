@@ -1,5 +1,7 @@
 # Orbital congestion in Low Earth Orbit
-Data Visualization course project · M4 website review checkpoint
+Data Visualization course project · M6 written reports checkpoint
+
+[Technical report](deliverables/02-technical-report/D2.pdf) · [Written process report](deliverables/04-process-report/D4.pdf) · [Build and verification](deliverables/README.md)
 
 [Open the offline edition](deliverables/03-visualization/index.html) · [Run locally and inspect screenshots](deliverables/03-visualization/README.md)
 
@@ -52,7 +54,9 @@ python -m src.research.web
 All inputs are local. The audit verifies the manifest and writes results/audit/summary.json. The [source review](docs/project/source-review.md) explains why the raw key overlap needs qualification. Inspect the [M2 rules](docs/project/methodology.md), [evidence register](results/evidence/claims.csv), [tracked aggregates](results/README.md) and [local outputs](data/processed/README.md). Regeneration on the reference Windows runtime gives a clean `git diff -- results/evidence`. Other platforms may encode PNGs differently. CI checks table contents and decoded pixels. The claims register is maintained manually.
 
 ## Current status
-M0–M4 are complete. Read the [M3 editorial review and figures](docs/project/m3-review.md), [ESA access findings](docs/project/esa-feasibility.md) and [handoff](docs/project/status.md). D1 remains historical. D2 has working notes only. D3 is ready for independent review. Written D4 remains pending. The [D3 guide](deliverables/03-visualization/README.md) includes additional Node and browser tests.
+M0–M6 are complete. Read the [M3 editorial review and figures](docs/project/m3-review.md), [ESA access findings](docs/project/esa-feasibility.md) and [handoff](docs/project/status.md). D1 remains historical. D2 and D4 have editable LaTeX sources and compiled PDFs. D3 includes the report-edition refinements. M7 remains pending. The [D3 guide](deliverables/03-visualization/README.md) includes additional Node and browser tests.
+
+For the reports, follow the [deliverables guide](deliverables/README.md). Local compilation requires pdfLaTeX and the separate Python pins. CI verifies the committed PDFs and regenerates the seven vector panels.
 
 ## Source material
 This repository is public at the time of reorganization. Course documents are represented by attributed, paraphrased study notes; original lecture PDFs remain with the course materials. The three pre-existing raw files retain their original bytes.
