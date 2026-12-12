@@ -1,0 +1,39 @@
+% Portable pdfLaTeX layout shared by both reports.
+\usepackage[a4paper,left=23mm,right=23mm,top=18mm,bottom=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.92]{helvet}
+\usepackage{graphicx,booktabs,xcolor,amsmath}
+\definecolor{ink}{HTML}{152F38}
+\definecolor{teal}{HTML}{006862}
+\definecolor{rust}{HTML}{A44021}
+\definecolor{slate}{HTML}{425D65}
+\definecolor{mist}{HTML}{EAF1EE}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Andrea Sanfilippo and Caterina Tettamanti}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\baselinestretch}{1.045}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\project}{Andrea Sanfilippo \enspace\&\enspace Caterina Tettamanti}
+\newcommand{\rooturl}{https://github.com/EnmadoKairos/Data_Visualization}
+\newcommand{\snapshot}{\rooturl/tree/7c5826b61cd6d4da6640e9fbd7d733ce9c690d20}
+\newcommand{\esaurl}{\rooturl/blob/2ca66a0ea5e8a725f26ad3a2604080315a0577c6/data/raw/esa/Space_Environment_Report_2026.pdf}
+\newcommand{\spread}[2]{\clearpage\color{ink}\pdfbookmark[1]{#2}{pg\thepage}%
+{\sffamily\small\bfseries\color{teal}\series\hfill\color{slate}#1\quad\textcolor{ink}{\thepage}\par}
+\vspace{-5pt}\textcolor{ink}{\rule{\linewidth}{.8pt}}\par
+\vspace{3pt}{\fontsize{25}{28}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\byline}{{\sffamily\small\bfseries\project\par}
+{\sffamily\small\color{slate}Data Visualisation \enspace / \enspace MSc Data Science \enspace / \enspace 2025--26\par}\medskip}
+\newcommand{\lead}[1]{{\fontsize{13}{16.4}\selectfont\color{teal}#1\par}\smallskip}
+\newcommand{\head}[1]{\par\addvspace{10pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\note}[2]{\par{\sffamily\fontsize{9.7}{12.3}\selectfont\color{slate}\textcolor{rust}{\bfseries #1}\enspace #2\par}}
+\newcommand{\panel}[3]{\par\medskip\includegraphics[width=\linewidth]{figures/#1.pdf}\par\nopagebreak\note{#2}{#3}}
+\newcommand{\footline}[1]{\par\vfill{\color{slate}\rule{\linewidth}{.4pt}\par}\vspace{-2pt}
+{\sffamily\fontsize{9.2}{11.2}\selectfont\color{slate}#1\hfill\textcolor{teal}{\bfseries ORBITAL ATLAS}\par}}
+\newcommand{\examplebox}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{mist}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newenvironment{matrixblock}[1]{\par\smallskip\begingroup\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}{\bottomrule\end{tabular*}\par\endgroup}

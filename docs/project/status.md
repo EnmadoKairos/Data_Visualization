@@ -43,3 +43,7 @@ The student approved concept A with B as the boundary chapter. The [offline edit
 [Run 49013739386](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/49013739386) passed at 383fcb6, including the original scientific pipeline and new Chrome checks. Local Windows and clean single-branch clone runs passed all 33 Python and four Node tests, the audit and all builds. The 35 earlier outputs and the 88,192-byte site matched byte for byte. The clean clone also passed npm ci and the browser suite. The site SHA-256 is d2cf3c0bac3600b51bd2d5d6f7db38ad525da3627b354cef2fefbd919cf71212.
 
 Review the distinction between the cursor and the selected band, the grouped medians on mobile, and whether the optional model earns its space. No unresolved data dependency or methodological blocker. The design, prose, code and tests were AI-assisted. Student review and checking course AI rules, rights and deadlines remain necessary before submission. D2 and D4 await a separate assignment.
+
+## M5 • 12 December 2026
+
+The student reported independent M4 approval at 2ca66a0. The refined [website](../../deliverables/03-visualization/README.md) at 7c5826b has identical embedded analytical JSON (52,122 bytes) and passed the Chrome suite. [D2](../../deliverables/02-technical-report/README.md) compiled in nine pages including references. Seven vector panels were regenerated, all pages inspected and 160 page-level numeric checks passed. Next complete D4 and the clean rebuild.

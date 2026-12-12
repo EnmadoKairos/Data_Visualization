@@ -70,3 +70,9 @@ The first clean-clone verification command had an unexpanded command placeholder
 - Exact 10 km endpoints permit direct comparisons of sparse paired endpoint counts and a separate midpoint histogram. Reject interpolated bars and reach totals summed across bins. Check every selectable range against ungrouped records. Keep the two omission switches local so totals elsewhere remain interpretable. Original outlines expose the change in denominator.
 - A draft conflated a smaller peak with occupying more bins. The unshifted profiles contain 17 occupied debris bins and 19 payload bins. Use peak shares instead. The filtered payload annotation intersected its original outline in the first browser render. Move the filtered labels to the margin. Separate pointer preview and committed selection to avoid changing the active range while pointing towards the explore link. Added small diagrams beside the exact counts to make the three definitions easier to compare.
 - Browser checks and screenshots support implementation review only. The effectiveness of the guided argument, the optional model and the rank convention still needs human judgement.
+
+## M5 • 12 December 2026
+
+Verify the team against the four-page March proposal and the degree and year against the course index. Pin ESA to the frozen issue, follow the moved Kepler reference, explain the classes and add the cursor key before freezing D3. Leave the counts and controls unchanged.
+
+Give D2 nine pages. A separate inclination panel and cohort comparison address confounding and missingness without forcing those views onto the website. Recompose compact tables as seven vector figures for print. Use a standard pdfLaTeX article with checked-in panels so the document can compile without running Python in Overleaf. PDF text extraction initially joined adjacent table cells. Supplement it with layout-aware extraction and inspect rendered pages as a separate check.

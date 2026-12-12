@@ -22,3 +22,7 @@ A01 addresses the reviewed M2 correction. E01–E28 link M3 counts and model res
 The [D3 evidence map](../../deliverables/03-visualization/README.md#evidence-map) links W01–W06 to captions, screenshots, source tables and generating code. W07 is qualitative ESA context. The CSV marks 27 entries used in D3, including those seven. F01–F03 remain prototype evidence. Regenerate the edition with python -m src.research.web after following the root evidence sequence.
 
 For a reader-selected W02 result, record the population, lower and upper edges, and counting rule. The [oracle](../../deliverables/03-visualization/tests/oracle.json) and independent Python and JavaScript checks cover all such combinations. For example, the default debris interpretation uses E09, E02 and E10. The reach-only difference is 6,688 − 4,669 = 2,019 and the midpoint-minus-whole difference is 4,669 − 2,662 = 2,007. W03 compares identical bands within each population. Its payload name count follows from E01 minus E03, or 10,511 − 875 = 9,636. The 31 midpoint crossings for rocket bodies in W04 use midpoint_lt_2000 in boundary.csv. Snapshot scope and missingness follow the [classification rules](methodology.md).
+
+## M5
+
+T01–T07 record the [technical report figures and page-by-page sources](../../deliverables/02-technical-report/README.md#rubric-and-evidence-map). A rejected hypothesis such as Q04 appears only to document why a timeline would be unsound. A space separates multiple deliverables in used_in.
