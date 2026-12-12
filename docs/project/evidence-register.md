@@ -1,6 +1,6 @@
 # Evidence register protocol
 
-Maintain a compact, versioned register as analysis progresses. Create results/evidence/claims.csv (or equivalent machine-readable table) and deliberately track it in Git when validated; generated large tables remain ignored unless explicitly needed. This is an empty protocol, not an assertion of findings.
+Maintain a compact, versioned register as analysis progresses. Create results/evidence/claims.csv (or equivalent machine-readable table) and deliberately track it in Git when validated; generated large tables remain ignored unless explicitly needed. The [M0–M2 register](../../results/evidence/claims.csv) follows this protocol. The QF01 caption, plot and source are linked from the [source review](source-review.md).
 
 ## Minimum fields
 claim_id, status (hypothesis/validated/rejected/qualified), analytical_question, statement, source_snapshot, population, numerator_or_statistic, denominator, filters, units, definition_version, artifact_path, reproduction_command, caveat, sensitivity_check, used_in (D2/D3/D4), review_status.

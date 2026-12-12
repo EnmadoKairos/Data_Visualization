@@ -1,5 +1,5 @@
 # Orbital congestion in Low Earth Orbit
-Data Visualization course project · v0.3 — implementation-ready research workspace
+Data Visualization course project · M2 review checkpoint
 
 ## Objective
 Develop a reproducible, web-based explanatory visualization for informed non-specialists about orbital population growth, object composition, altitude concentration and the actors shaping a shared orbital environment. The project communicates observed congestion and its sustainability implications, not modeled collision probabilities.
@@ -21,7 +21,7 @@ Develop a reproducible, web-based explanatory visualization for informed non-spe
 - `data/raw/`: immutable SATCAT, UCS and ESA originals.
 - `data/interim/`, `data/processed/`: reproducible generated datasets (ignored except documentation).
 - `config/`: provisional analytical rules and source definitions.
-- `src/data/`: reusable audit and future harmonization code.
+- `src/data/`: reusable audit, harmonization and counting code.
 - `notebooks/`: thin exploratory notebooks backed by reusable code.
 - `results/`: generated audit and EDA outputs.
 - `docs/course/`: exam and lecture reference notes.
@@ -30,19 +30,23 @@ Develop a reproducible, web-based explanatory visualization for informed non-spe
 - `tests/`: automated smoke and integrity checks.
 
 ## Run locally
-Python 3.11+ from repository root:
+From the repository root, use Python 3.12 (tested with 3.12.16). Install the narrower tested requirements for M0–M2 in a virtual environment. The broader requirements.txt remains available for notebooks.
+
 ```bash
 python -m venv .venv
-# Activate the environment (Windows PowerShell: .venv\Scripts\Activate.ps1)
-python -m pip install -r requirements.txt
+# Activate it, e.g. .venv\Scripts\Activate.ps1 in PowerShell
+python -m pip install -r requirements-m2.txt
 python -m unittest discover -s tests -v
 python -m src.data.audit
-jupyter lab
+python -m src.data.quality
+python -m src.data.coverage_plot
+python -m src.data.build_master
 ```
-The audit writes `results/audit/summary.json` and verifies the raw snapshots before loading tables. The notebook `notebooks/01_data_audit.ipynb` uses the same audit code and works from the root or notebooks directory. The ESA PDF is contextual evidence, not a tabular input.
+
+All inputs are local. The audit verifies the manifest and writes results/audit/summary.json. The [source review](docs/project/source-review.md) explains why the raw key overlap needs qualification. Inspect the [M2 rules](docs/project/methodology.md), [evidence register](results/evidence/claims.csv), [tracked aggregates](results/README.md) and [local outputs](data/processed/README.md). Regeneration on the tested environment should give a clean `git diff -- results/evidence`. The claims register is maintained manually.
 
 ## Current status
-D1 is complete and must not be rewritten. D2 (technical report, <=10 pages), D3 (interactive web visualization), and D4 (written process report, no oral presentation) are the remaining priorities. Both v0.2 GitHub Actions runs passed; the audit outputs and source semantics still require scientific review. No completed master dataset, EDA findings, final report or website are claimed. See the [status document](docs/project/status.md).
+M0–M2 are complete and awaiting [review](docs/project/status.md). Canonical files are regenerated locally. D1 remains historical. Editorial selection, D2 (technical report, maximum 10 pages), D3 (interactive web visualization) and D4 (written process report only) remain future work.
 
 ## Source material
 This repository is public at the time of reorganization. Course documents are represented by attributed, paraphrased study notes; original lecture PDFs remain with the course materials. The three pre-existing raw files retain their original bytes.
