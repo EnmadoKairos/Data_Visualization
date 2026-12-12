@@ -1,12 +1,14 @@
 # Orbital congestion in Low Earth Orbit
-Data Visualization course project · M6 written reports checkpoint
+Data Visualization course project · M7 examination review
+
+[Download the four-file candidate](deliverables/candidate/Orbital-Atlas.zip) · [Review all pages and reproduce the build](review/m7/README.md) · [Examiner assessment](review/m7/assessment.md) · [Student guide](review/m7/decisions-guide.md)
 
 [Technical report](deliverables/02-technical-report/D2.pdf) · [Written process report](deliverables/04-process-report/D4.pdf) · [Build and verification](deliverables/README.md)
 
 [Open the offline edition](deliverables/03-visualization/index.html) · [Run locally and inspect screenshots](deliverables/03-visualization/README.md)
 
 ## Objective
-Develop a reproducible, web-based explanatory visualization for informed non-specialists about orbital population growth, object composition, altitude concentration and the actors shaping a shared orbital environment. The project communicates observed congestion and its sustainability implications, not modeled collision probabilities.
+How high is an orbit? Compare the number of paths that stay in an altitude band with those whose midpoints fall there and those that reach it. This explanatory article for informed non-specialists uses catalogue counts to examine the sustainability of a shared environment. Launch cohorts and label omissions provide context. The project cannot estimate collision probabilities or reconstruct historical occupancy.
 
 ## Start here
 1. [AGENTS.md](AGENTS.md) — binding instructions for contributors and implementation agents.
@@ -54,7 +56,7 @@ python -m src.research.web
 All inputs are local. The audit verifies the manifest and writes results/audit/summary.json. The [source review](docs/project/source-review.md) explains why the raw key overlap needs qualification. Inspect the [M2 rules](docs/project/methodology.md), [evidence register](results/evidence/claims.csv), [tracked aggregates](results/README.md) and [local outputs](data/processed/README.md). Regeneration on the reference Windows runtime gives a clean `git diff -- results/evidence`. Other platforms may encode PNGs differently. CI checks table contents and decoded pixels. The claims register is maintained manually.
 
 ## Current status
-M0–M6 are complete. Read the [M3 editorial review and figures](docs/project/m3-review.md), [ESA access findings](docs/project/esa-feasibility.md) and [handoff](docs/project/status.md). D1 remains historical. D2 and D4 have editable LaTeX sources and compiled PDFs. D3 includes the report-edition refinements. M7 remains pending. The [D3 guide](deliverables/03-visualization/README.md) includes additional Node and browser tests.
+M0–M7 are complete. Read the [M3 editorial review and figures](docs/project/m3-review.md), [ESA access findings](docs/project/esa-feasibility.md) and [handoff](docs/project/status.md). D1 remains historical. D2 and D4 have editable LaTeX sources and compiled PDFs. D3 opens offline. Student review of authorship, AI rules, source permissions and submission arrangements remains open. Nothing was submitted or deployed. The [D3 guide](deliverables/03-visualization/README.md) includes additional Node and browser tests.
 
 For the reports, follow the [deliverables guide](deliverables/README.md). Local compilation requires pdfLaTeX and the separate Python pins. CI verifies the committed PDFs and regenerates the seven vector panels.
 

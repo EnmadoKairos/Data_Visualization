@@ -1,6 +1,8 @@
-# Examination workspaces • M6 review
+# Examination workspaces • M7 candidate
 
-D1 remains the [March proposal](../docs/project/proposal.md). The [submission brief](../docs/project/submission.md) establishes the written-only format for D4. No site deployment, exam submission or M7 sign-off.
+[Candidate ZIP](candidate/Orbital-Atlas.zip) · [Current checks and proofs](../review/m7/README.md) · [Current SHA-256 values](../review/m7/SHA256SUMS)
+
+D1 remains the [March proposal](../docs/project/proposal.md). The [submission brief](../docs/project/submission.md) establishes the written-only format for D4. The M7 technical review is complete. Student sign-off remains open. No deployment or submission.
 
 | Deliverable | Review artifact | Source and build notes |
 | --- | --- | --- |
@@ -26,7 +28,7 @@ This regenerates the seven vector panels, compiles each document twice with shel
 - All 20 embedded GitHub references were checked against Git objects. Six additional documentation links were consulted for source definitions and equations. The ESA link targets the frozen repository copy. Document text checks are spot checks against aggregate evidence, separate from the exhaustive web band test.
 - These are AI-assisted deliverables. Student review of argument, attribution and course requirements remains outstanding. The build was tested locally, without uploading to Overleaf. No human usability or assistive technology session is implied.
 
-## Clean rebuild at a74dab2
+## Historical M6 rebuild at a74dab2
 
 A fresh single-branch clone on Windows with Python 3.12.16 and the tested TeX installation passed the 33 Python tests, audit and data pipeline, four Node tests, report build and locked-dependency Chrome suite. All 45 compared outputs were byte-identical to the working checkout, including the 36 M4 outputs, seven print PDFs and two reports. Both browser accessibility scans returned no violations. [GitHub run 49016904848](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/49016904848) passed on Ubuntu.
 
@@ -36,4 +38,4 @@ A fresh single-branch clone on Windows with Python 3.12.16 and the tested TeX in
 | index.html | `0e026a5adbafc6cf07b8a2486ea3f4f3d46d880631e3779cebe01d32fd5efefc` |
 | D4.pdf | `531e33d8d0c3c1906162c4a15212b9aac23f443fd1b60b4d29d4a04947da9e3a` |
 
-These identify the reviewed files. Other TeX releases can encode or lay out a document differently. Inspect any rebuilt edition before submission.
+These identify only the earlier M6 files. Use the M7 manifest above for the final candidate. Other TeX releases can encode or lay out a document differently. Inspect any rebuilt edition before submission.

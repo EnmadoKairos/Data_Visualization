@@ -1,6 +1,6 @@
 # Evidence register protocol
 
-Maintain a compact, versioned register as analysis progresses. Create results/evidence/claims.csv (or equivalent machine-readable table) and deliberately track it in Git when validated; generated large tables remain ignored unless explicitly needed. The [M0–M4 register](../../results/evidence/claims.csv) follows this protocol. The QF01 caption, plot and source are linked from the [source review](source-review.md).
+Maintain a compact, versioned register as analysis progresses. Create results/evidence/claims.csv (or equivalent machine-readable table) and deliberately track it in Git when validated; generated large tables remain ignored unless explicitly needed. The [M0–M7 register](../../results/evidence/claims.csv) follows this protocol. The QF01 caption, plot and source are linked from the [source review](source-review.md).
 
 ## Minimum fields
 claim_id, status (hypothesis/validated/rejected/qualified), analytical_question, statement, source_snapshot, population, numerator_or_statistic, denominator, filters, units, definition_version, artifact_path, reproduction_command, caveat, sensitivity_check, used_in (D2/D3/D4), review_status.
@@ -30,3 +30,7 @@ T01–T07 record the [technical report figures and page-by-page sources](../../d
 ## M6
 
 P01–P04 document the [process report evidence](../../deliverables/04-process-report/README.md#reading-and-evidence-map). The seven views are LaTeX details from six preserved images. Numerical claims in the report reuse the snapshot definitions and evidence IDs. Workflow and design discussion uses the proposal, course notes, review decisions and immutable commits. The register contains 65 entries across the three deliverables and exploratory work.
+
+## M7
+
+W07 now identifies the two ESA reference-epoch measures. P01–P04 refer to the M7 web edition. R01–R03 add the near-total example, independent integration and identity recount. The [assessment](../../review/m7/assessment.md) records the interpretive checks and limitations alongside the formal rubric. The [proof index](../../review/m7/README.md) links all 17 pages and the hash manifest. The [decision guide](../../review/m7/decisions-guide.md) works through the main denominators. Results explicitly marked as independent calculations still use the same source snapshots and are AI-assisted.

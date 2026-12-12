@@ -1,6 +1,8 @@
-# M6 written reports checkpoint • 12 December 2026
+# M7 examination review • 12 December 2026
 
-**M0–M6 complete. Stop before M7.** [Current deliverables and checks](../../deliverables/README.md) · [Discoveries and concept comparison](m3-review.md) · [D2 working notes](../../deliverables/02-technical-report/m3-notes.md). D1 is preserved. D2 and D4 are compiled. No deployment or submission. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
+**M0–M7 complete. Await student review.** [Candidate ZIP](../../deliverables/candidate/Orbital-Atlas.zip) · [Checks and page proofs](../../review/m7/README.md) · [Examiner assessment](../../review/m7/assessment.md) · [Student guide](../../review/m7/decisions-guide.md)
+
+[Current deliverables and checks](../../deliverables/README.md) · [Discoveries and concept comparison](m3-review.md) · [D2 working notes](../../deliverables/02-technical-report/m3-notes.md). D1 is preserved. D2 and D4 are compiled. No deployment or submission. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
 
 ## M0 — 0cd2f1b
 
@@ -52,4 +54,12 @@ The student reported independent M4 approval at 2ca66a0. The refined [website](.
 
 [Eight-page D4](../../deliverables/04-process-report/README.md) records the changes from D1, course concepts, prototype comparison, annotated walkthrough, technical failures and limitations. The [build record](../../deliverables/README.md) includes hashes and verification at a74dab2. All 17 pages across D2 and D4 were rendered and reviewed. The clean single-branch rebuild matched 45 files. All 33 Python tests, four JavaScript tests, Chrome suite and [CI](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/49016904848) passed. This includes committed PDF checks. Full TeX compilation was local.
 
-M6 stops here. Independent M7 review, confirmation of academic AI-use and attribution rules, any redistribution permissions, exam date and submission deadlines remain outstanding. No human usability study, public deployment or exam submission. The original snapshots, D1 and main branch remain unchanged.
+At the M6 checkpoint, M7 review, confirmation of academic AI-use and attribution rules, any redistribution permissions, exam date and submission deadlines remain outstanding. No human usability study, public deployment or exam submission. The original snapshots, D1 and main branch remain unchanged.
+
+## M7 • 12 December 2026
+
+The student reported approval through cc59b30. M7 rechecked the original rubric, proposal, course concepts, source definitions, raw counts and all three deliverables. [351c487](https://github.com/EnmadoKairos/Data_Visualization/commit/351c487330a29780089902407fdf49abfbf91b98) corrects ESA context, distinguishes near-total percentages and adds independent checks. 2a826c5 refines both reports and adds proofs and packaging. f049b97 normalises the archived README to the committed LF bytes.
+
+The clean clone of f049b97 passed a fresh pinned install, 33 Python and four Node tests, the audit and analytical rebuild, seven print panels, both PDF builds, the independent recount, package verification and the Chrome and Firefox suites on extracted HTML. All 65 compared files matched. [Execution details](../../review/m7/README.md) include limitations, hashes and proof links. D2 has nine pages and D4 eight. The [assessment](../../review/m7/assessment.md) addresses every D2–D4 criterion. These are technical and editorial checks by the agent. There was no human usability study.
+
+**Stop at candidate review.** Each student should review the scientific interpretation and individual credit, confirm permitted AI use and disclosure, check source redistribution terms for the existing repository, and confirm the written arrangement and deadline. No additional raw sharing, merge, deployment, email or submission.
