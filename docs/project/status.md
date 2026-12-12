@@ -31,3 +31,7 @@ SATCAT 70,882 × 17, UCS Sheet1 7,560 × 68 (header row 1, hidden Sheet2/3 repor
 ## M1 passed • 2026-12-12
 
 See [source review](source-review.md), [quality results](../../results/evidence/quality.json) and claims Q01–QF01. Ran quality diagnostics and inspected the rendered coverage chart. Nine tests passed. Reviewed ESA issue 10.1 using pypdfium2 5.13.0 and examined workbook structure read-only. Link conflicts, element flags and the RCS cutoff preclude several naive joins and comparisons. Proceed to count reconciliation and definition sensitivity. Redistribution rights and original capture timestamps remain unresolved.
+
+## M2 implementation • 2026-12-12
+
+Built 70,882 master records and 7,560 workbook ledger rows. Initial 17-test suite passed after fixture repair. Membership, denominators and link reconciliation appear in [reconciliation.json](../../results/evidence/reconciliation.json) and [sensitivity.csv](../../results/evidence/sensitivity.csv). Added saved-file and workbook checks for final verification. Await clean build and review handoff before closing M2. No M3 analysis started.

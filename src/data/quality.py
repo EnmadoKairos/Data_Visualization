@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from .audit import PROJECT_ROOT, normalize_ids, verify_sources
+from .audit import PROJECT_ROOT, verify_sources
 
 EVIDENCE = PROJECT_ROOT / "results/evidence"
 KEY = "NORAD Number"
@@ -31,6 +31,14 @@ def read_inputs(root=PROJECT_ROOT):
 
 def label(x):
     return x.astype("string").str.strip().replace("", pd.NA)
+
+
+def catalog_ids(x):
+    """CelesTrak decimal keys up to nine digits, including integral Excel values."""
+    digits = label(x).str.replace(r"\.0+$", "", regex=True)
+    parsed = pd.to_numeric(digits.where(digits.str.fullmatch(r"[0-9]{1,9}")),
+                           errors="coerce").astype("Int64")
+    return parsed.where(parsed.gt(0))
 
 
 def dates(x):
@@ -91,11 +99,11 @@ def ucs_checks(u):
 
 def compare_records(s, u, sf, uf, asof):
     """One row per workbook row, including repeats. Record all independent conflicts."""
-    keys = normalize_ids(s.NORAD_CAT_ID)
-    if keys.isna().any() or not keys.is_unique:
-        raise ValueError("SATCAT requires unique valid catalog numbers")
-    ids = normalize_ids(u[KEY])
-    other = pd.DataFrame(dict(norad=keys, sat_designator=label(s.OBJECT_ID).str.upper(),
+    keys, pieces = catalog_ids(s.NORAD_CAT_ID), label(s.OBJECT_ID).str.upper()
+    if keys.isna().any() or not keys.is_unique or pieces.isna().any() or not pieces.is_unique:
+        raise ValueError("SATCAT requires unique catalog numbers and designators")
+    ids = catalog_ids(u[KEY])
+    other = pd.DataFrame(dict(norad=keys, sat_designator=pieces,
                               sat_type=s.OBJECT_TYPE, sat_launch=sf.launch, sat_decay=sf.decay))
     j = pd.DataFrame(dict(norad=ids)).join(other.set_index("norad"), on="norad",
                                            validate="many_to_one")
@@ -105,7 +113,7 @@ def compare_records(s, u, sf, uf, asof):
         j[f"ambiguous_{field}"] = column.isin(unique_rows[unique_rows.duplicated(False)])
     j["designator_match"] = uf.designator.eq(j.sat_designator).fillna(False)
     j["launch_gap_days"] = (uf.launch - j.sat_launch).dt.days.abs().astype("Int64")
-    j["outside_ucs_window"] = j.sat_launch.gt(asof) | j.sat_decay.le(asof)
+    j["outside_ucs_window"] = j.sat_launch.gt(asof) | j.sat_decay.le(asof) | uf.launch.gt(asof)
     j["link_reason"] = np.select([
         uf.exact_repeat, ids.isna(), j.sat_type.isna(), j.ambiguous_key,
         j.ambiguous_designator, ~j.designator_match, j.sat_type.fillna("").ne("PAY"),

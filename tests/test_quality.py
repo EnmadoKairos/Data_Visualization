@@ -1,11 +1,28 @@
 import unittest
+from collections import Counter
+
+import openpyxl
 
 import pandas as pd
 
-from src.data.quality import dates, diagnostics, orbit_checks, read_inputs
+from src.data.quality import PROJECT_ROOT, dates, diagnostics, orbit_checks, read_inputs
 
 
 class QualityTests(unittest.TestCase):
+    def test_workbook_layout_and_formula_columns(self):
+        path = PROJECT_ROOT / "data/raw/ucs/UCS_Satellite_Database_2023-05-01.xlsx"
+        book = openpyxl.load_workbook(path, read_only=True, data_only=False)
+        try:
+            for name in ("Sheet2", "Sheet3"):
+                sheet = book[name]
+                self.assertEqual((sheet.sheet_state, sheet.max_row, sheet.max_column,
+                                  sheet["A1"].value), ("hidden", 1, 1, None))
+            formulas = Counter(cell.column_letter for row in book["Sheet1"] for cell in row
+                               if cell.data_type == "f")
+            self.assertEqual(formulas, {"N": 7536, "AD": 1})
+        finally:
+            book.close()
+
     def test_strict_dates(self):
         parsed, bad = dates(pd.Series([None, "", "2022-02-29", "11/29/018", "1/9//2023",
                                        "2020-02-29", pd.Timestamp("1990-01-01"), 41000]))

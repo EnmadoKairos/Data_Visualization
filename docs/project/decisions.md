@@ -35,3 +35,10 @@ Preserve snapshot bytes across checkouts with Git text conversion disabled for r
 - Strict dates replace permissive parsing in scientific transformations. A year parsed as 0018 and a named debris cohort carrying parent dates demonstrate distinct risks. Drop historical LEO reconstruction from this input set.
 - Withhold flagged orbital values by default and measure the cost in M2. Preserve unknown status, restrict active counts to PAY, and keep RCS out of cross-cohort comparisons (Q01). Independent period checks argue against substituting UCS orbits.
 - These are agent recommendations for review. No additional dataset, public site or editorial thesis selected.
+
+## M2 • 2026-12-12 • after 2cc5745
+
+- Adopt M2.1 for review. Withhold 806 candidates from orbital classification. Allowing flagged but ordered apsides adds 375 contained records, including 350 US-coded payloads. Treat this as a possible selection effect in actor comparisons. Do not assign the other 332 to any region.
+- Prefer contained orbits for composition. Including the 2,000 km endpoint adds two, midpoint adds 359 and perigee adds 2,483. The latter includes 597 extra rocket bodies. Keep the question of traversal separate from containment. Midpoint bins describe a proxy, since 5,531 contained records span at least a full bin width.
+- Use CelesTrak's broad active codes, with a plus-only comparison. Preserve the 1,104 unknowns in the 17,470 payload denominator. Keep historical UCS and SATCAT attribution separate. The exact-day link rule retains 6,670, ±1 day 7,177, and removing the gap limit for comparable dates 7,240. Favor the middle rule to tolerate date conventions while quarantining larger disagreements.
+- Maintain local row ledgers and version only compact analytical results. First malformed-ID test failed during fixture creation due to integer dtype. Reproduced the mixed workbook column and reran successfully. Independent CSV counts verify the type totals, band counts and owner counts.
