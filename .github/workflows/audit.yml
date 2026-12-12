@@ -30,6 +30,17 @@ jobs:
           git diff --exit-code --stat -- results/evidence ':(exclude)*.png'
           test -z "$(git ls-files --others --exclude-standard -- results/evidence)"
           python -m src.data.verify_images
+      - run: python -m src.research.web
+      - run: git diff --exit-code --stat -- deliverables/03-visualization/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test deliverables/03-visualization/tests/counts.test.cjs
+      - name: Test offline edition in Chrome
+        working-directory: deliverables/03-visualization
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          BROWSER_PATH="$(command -v google-chrome)" npm run browser
       - uses: actions/upload-artifact@v4
         with:
           name: raw-data-audit

@@ -1,0 +1,12 @@
+{
+  "name": "orbital-atlas-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/counts.test.cjs",
+    "browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0"
+  }
+}
