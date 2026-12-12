@@ -46,3 +46,5 @@ Preserve snapshot bytes across checkouts with Git text conversion disabled for r
 ## Assignment 2 • review corrections • 2026-12-12
 
 The student approved all six M2 rules. Preserve earlier evidence and add orthogonal measurement state and element flags. The old invalid_apsides group pooled missing and invalid pairs. Preserve that compatibility field, use geometry_review for new work. Share the tested CPython version and core dependencies with CI, with notebook dependencies optional. Regenerate all quality tables, the chart and master and check evidence in CI.
+
+The first expanded CI run (49009959618) passed every computation. The only evidence difference on Ubuntu was the PNG (55,151 vs 54,294 bytes). Match the Windows reference environment to keep exact regeneration checks, including image encoding. No relaxation of numeric comparisons.

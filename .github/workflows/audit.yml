@@ -7,7 +7,8 @@ permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    # Match the reference Pillow binary and font rasterizer for exact PNG checks.
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +24,7 @@ jobs:
       - run: python -m src.data.coverage_plot
       - run: python -m src.data.build_master
       - name: Check committed evidence and unexpected outputs
+        shell: bash
         run: |
           git diff --exit-code --stat -- results/evidence
           test -z "$(git status --porcelain --untracked-files=all -- results/evidence)"
