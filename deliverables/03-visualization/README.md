@@ -1,3 +1,3 @@
 # D3 — Visualization solution
 
-Future web narrative and build instructions. No framework selected yet. Tie design to evidence and course principles; validate displayed values, interaction, accessibility and reproducibility.
+Build an evidence-led explanatory web experience for informed non-specialists. No framework selected yet. Compare meaningful editorial concepts and wireframes; choose a suitable stack after EDA. Include accurate data, clear sources/denominators, meaningful interactions, accessible design, error/empty states, and reproducible build/run commands. Validate the actual browser experience, displayed aggregates and responsive layout. Keep source code, assets, data build instructions and distributable output here or document the exact path. Do not publish automatically. See roadmap M4 and editorial charter.

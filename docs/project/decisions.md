@@ -17,3 +17,10 @@ Use this file to record decisions that may matter later for the final written re
 - Added course-source summaries and rubric in a public-safe, attributed form, rather than distributing original lecture PDFs.
 - Centralized source paths and dates in config/sources.json. Audit runs on exact snapshots; no silent inference of operational status, historical LEO or collision probability.
 - Added project status, methodological guardrails, contributor instructions, deliverable workspaces and automated checks. No new substantive scientific rules are approved by this structural change.
+
+## v0.3 — execution brief (2026-12-12)
+- Student confirmed D1 already completed and D4 must be written only because the professor cannot conduct oral exams. D2 and D3 unchanged. Preserve official rubric and historical proposal; project-specific submission brief takes precedence on format.
+- Adopt evidence-led milestones and review gates; analysis drives editorial selection, then site and reports. The implementing agent may make reversible technical and design choices autonomously and must document consequential decisions.
+- Prioritize original, question-driven EDA and considered visual/editorial choices, not novelty for its own sake. Natural, specific, student-reviewable English; no fabricated human experiences or process history.
+- Both v0.2 audit CI runs passed (links in status.md). Scientific interpretation of audit results remains pending.
+- Added roadmap, editorial charter, evidence register protocol and agent launch brief. Optional research avenues are hypotheses, not approved findings or mandatory scope expansion. No scientific mapping, external source or implementation framework selected in this commit.

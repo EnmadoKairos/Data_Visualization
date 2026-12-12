@@ -14,3 +14,6 @@ LEO is provisionally below 2,000 km. A harmonized object-level table is intended
 
 ## Decision procedure
 Record evidence, alternatives, selected rule, rationale, effect on counts/visuals, and approval status in decisions.md. Do not treat this list of open decisions as completed methodology.
+
+## Additional robustness expectations (v0.3)
+For important results compare plausible definitions and denominators; retain uncertainty and missingness by cohort/type. Separate data quality diagnostics from derived substantive results. Document source dates, provenance and any new source's use permissions. Keep a claim/evidence register as defined in evidence-register.md. Alternative analytical questions in editorial-charter.md are hypotheses to test, not prior results or obligatory sections. Do not use current data to manufacture historical completeness, or a complex technique to manufacture novelty.

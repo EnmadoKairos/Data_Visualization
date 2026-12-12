@@ -1,3 +1,3 @@
-# D2 — Technical report
+# D2 — Technical dataset report
 
-Maximum 10 pages including figures. Future report should cover data origin/schema, integration, quality, EDA, limitations and reproducibility. Use validated outputs only. Keep editable sources and rendered final PDF here.
+Maximum 10 pages including figures. Produce editable source and final PDF after validated analysis. Suggested content, not a mandatory template: concise question and data scope; source descriptions/metadata and snapshot differences; integration and transformations; missingness, uncertainty, quality and EDA; implications for the visualization; reproducibility and references. Figures should have analytical purpose, documented denominators and readable captions. Avoid filler, unverified data and duplicating D4's process reflection. Render and inspect the PDF and verify actual page count. See roadmap M5, exam rubric and evidence protocol.

@@ -2,6 +2,8 @@
 
 Sources: Data viz exam (1).pdf, pp. 1–2; Data viz exam evaluation criteria (2).pdf, pp. 1–3; lecture 1, pp. 5–9. This is a faithful paraphrase of the supplied 2025/2026 material; consult the instructors for updated administrative rules or ambiguities.
 
+**Project-specific update (2026-12-12):** D1 is already complete; D4 is a written report only, replacing the oral examination per the student. The following sections preserve the original course requirements, not the current oral format. Follow [submission.md](../project/submission.md) for this project's actual deliverables.
+
 Project may be individual or in groups of up to four (groups encouraged; email group composition). Topic and visualization format are chosen autonomously. Four deliverables, each assessed up to 8 points (32 raw points; no assumption about conversion to final grade). Formats may include interactive dashboards, infographics, carousels, videos or scientific figures.
 
 ## D1 — Proposal (8)
@@ -31,4 +33,4 @@ Send deliverables to both instructors (addresses are in the official exam PDF), 
 - D1: original brief preserved; departures explicitly justified.
 - D2: every number and figure reproducible; denominators, snapshots and quality limitations documented; rendered PDF <=10 pages.
 - D3: usable, tested, correctly labeled explanatory visualization, meaningful interactions, accessible design, reproducible build.
-- D4: evidence-based process narrative, final demo, challenges and changes, timed 15–20 minute presentation.
+- D4: evidence-based written process narrative, final-solution explanation (with screenshots or figures where useful), challenges and changes. The original 15–20 minute oral format is superseded for this project by the written-only arrangement.
