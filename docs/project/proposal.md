@@ -19,4 +19,4 @@ Harmonize category and actor labels, date variables, launch year, orbit bands an
 
 ## Design and challenges
 Restrained consistent colors, chronological or descending ordering, annotations, limited filters, highlighting and details on demand. Required fields: type, operational status, launch year, actor, orbit class and altitude; derived metrics may include bands, decade, yearly growth and totals. Ensure technical accuracy, accessibility, and balanced interpretation; distinguish measured values from contextual claims.
-Original references: ESA Annual Space Environment Report (2025); CelesTrak SATCAT (Kelso, 2025); Kessler & Cour-Palais (1978), JGR 83(C6), 2637–2646 (proposal lists 83(A6); verify bibliographic details before final submission); Space-Track Catalog (2025); UCS Satellite Database (2024 cited in proposal).
+Original references: ESA Annual Space Environment Report (2025); CelesTrak SATCAT (Kelso, 2025); Kessler & Cour-Palais (1978), JGR 83(A6), 2637–2646 (as cited in the original proposal; verify bibliographic details before final submission); Space-Track Catalog (2025); UCS Satellite Database (2024 cited in proposal).
