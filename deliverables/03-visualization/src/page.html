@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How high is an orbit? · Orbital Atlas</title>
+<meta name="description" content="Compare the heights of payloads and debris in low Earth orbit. Choose an altitude band and see what a single midpoint leaves out.">
+<link rel="icon" href="data:,">
+<style>
+<!-- style -->
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#band">Skip to the band explorer</a>
+<header class="wrap">
+  <a class="brand" href="#top">
+    <svg width="44" height="34" viewBox="0 0 44 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="21" cy="17" r="13"/><ellipse cx="22" cy="17" rx="22" ry="7" transform="rotate(-32 22 17)"/>
+      <circle cx="39" cy="5" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+    Orbital Atlas
+  </a>
+  <nav aria-label="Chapters"><a href="#peaks">Midpoints</a><a href="#band">Explore a band</a><a href="#groups">Groups</a><a href="#edge">Boundary</a><a href="#methods">Methods</a></nav>
+</header>
+<main>
+<div class="hero wrap">
+  <div>
+    <div class="label">Low Earth orbit <i></i> 05 October 2026</div>
+    <h1>How high is<br> <em>an orbit?</em></h1>
+    <p>Which heights look most crowded in low Earth orbit? Each path has a lowest and a highest point. What do we miss when we plot just one height?</p>
+  </div>
+  <figure><!-- graphic --><figcaption>Schematic · orbit exaggerated for clarity</figcaption></figure>
+</div>
+
+<section class="wrap" id="peaks">
+  <h2><span>01</span> Where the midpoints gather</h2>
+  <p>Take the height halfway between the two extremes. One 100 km band holds three in five payload midpoints. The debris peak sits higher and holds only one in four.</p>
+  <p class="note">Shares of each population entirely below 2,000 km · All payload operating statuses included</p>
+  <div class="pair" id="profiles"></div>
+  <div class="readout"><span id="probe" aria-live="polite"></span><a id="take" href="#band">Explore this band ↓</a></div>
+  <p class="note">Point to inspect a band (dashed box). Click, tap or use the arrow keys to select it in the explorer (gold strip).</p>
+  <details><summary>Exact midpoint counts by altitude</summary><div id="bins"></div></details>
+</section>
+<div class="wash">
+<section class="wrap" id="band" tabindex="-1">
+  <h2><span>02</span> Open up the midpoint</h2>
+  <p>The altitude difference between perigee and apogee is the orbit’s <strong>span</strong>. The median span is just <strong class="payload">2 km for payloads</strong>. For <strong class="debris">debris it’s 98 km</strong>, almost the width of a bar above.</p>
+  <div class="tools">
+    <div class="switch" role="group" aria-label="Show grouped medians">
+      <button id="points" aria-pressed="false">• Midpoints</button><button id="lines" aria-pressed="true">― Intervals</button>
+    </div>
+    <span class="note">Each row groups about 1% of one population, ranked from low to high midpoint. Dots mark median midpoints. Lines connect median lowest and highest points.</span>
+  </div>
+  <div id="ranks" class="pair"></div>
+  <p class="note">Drag across either plot or choose the two edges in 10 km steps. The gold strip marks your band. The plots summarise groups, while the counts use individual records.</p>
+  <div class="controls">
+    <label>From <select id="lo" aria-label="From altitude in kilometres, included"></select></label>
+    <label>to <select id="hi" aria-label="To altitude in kilometres, excluded"></select> km</label>
+    <div class="presets">
+      <button data-range="400,500">400–500</button><button data-range="700,900">700–900</button><button data-range="0,2000">Full range</button>
+    </div>
+  </div>
+  <div aria-live="polite" aria-atomic="true" id="answer"></div>
+  <p class="note">The small diagrams illustrate the rules. Include the lower edge and exclude the upper. Touching the lower edge counts as reaching. The three counts overlap, so adding them would count some orbits more than once.</p>
+  <details><summary>Read the 100 grouped rows per population</summary><div class="pair" id="rows"></div></details>
+  <details><summary>Does reaching a band mean spending much time there?</summary>
+  <p>Consider the fixed 700–900 km example. Of 9,825 debris records, 6,688 reach that band (68.1%) and 4,669 have midpoints there (47.5%). A simple model gives an average of <strong>46.6% of a period</strong> inside the band. The midpoint share comes close to that average even though it misses many of the paths that enter.</p>
+  <p>This estimate assumes a fixed ellipse for each object. It cannot say which objects were there together. See <a href="#model">how the model works</a>.</p></details>
+</section>
+</div>
+<section class="wrap" id="groups">
+  <h2><span>03</span> What shapes a peak?</h2>
+  <p>Of the 10,511 payloads in the 400–500 km midpoint band, 9,636 have names starting with <strong>STARLINK-</strong>. How much of the pattern survives if we leave those names out?</p>
+  <p>For debris, try removing the largest group associated with one launch. The first eight characters of its international designation are <strong>1999-025</strong>. They tell us which launch is associated with each piece, leaving open when and how it broke away.</p>
+  <div class="pair" id="comparisons"></div>
+  <p class="note">These switches affect only the two charts here. When a group is omitted, the outline preserves the original shares and the bars use the remaining population. A name prefix cannot establish ownership or complete constellation membership. Neither test simulates what would have happened without a launch.</p>
+  <details><summary>Compare counts with and without each group</summary><div class="pair" id="omissions"></div></details>
+</section>
+
+<section class="wrap" id="edge">
+  <h2><span>04</span> A line at 2,000 km</h2>
+  <p>Across all object types, <strong>28,340</strong> paths stay below 2,000 km. Another <strong>2,483</strong> cross that boundary. Count every path that reaches below the line and the total becomes <strong>30,823</strong>.</p>
+  <div id="crossing"></div>
+  <p>Debris adds the most objects. Rocket bodies change the most in proportion to their starting count. Of the 597 that cross, just 31 have a midpoint below the line.</p>
+  <p class="note">The dark lines show percentage increases on a shared 0–100% scale. A further 806 candidates lack usable, unflagged heights. They remain outside both counts.</p>
+  <details id="model"><summary>Model · How long do crossing rocket bodies spend below the line?</summary>
+    <p>For each of those 597 rocket bodies, estimate the share of one period below 2,000 km. The median is <strong>5.18%</strong>. For 473 it’s less than a tenth. A path can briefly dip into low Earth orbit and still count as one full crossing.</p>
+    <div id="fractions"></div>
+    <details><summary>Time estimates by five percentage points</summary><div id="time-data"></div></details>
+    <p>Assume a spherical Earth of radius 6,378 km and two bodies moving under gravity alone. An object moves faster near perigee. To account for that, use Kepler’s equation to convert a height threshold to a fraction of a period.</p>
+    <p class="note">With midpoint m, half-span b and threshold h between the endpoints, take E = arccos((m − h) / b) and e = b / (6,378 + m), with heights in km. The fraction below h is (E − e sin E) / π. Use zero at or below perigee and one at or above apogee. For a circle count only heights strictly below h. Subtract the fractions at two edges for a band and average over objects for a population mean.</p>
+    <p class="note">This model ignores drag, manoeuvres, other forces and differences in observation dates. Extreme apogees make the approximation especially uncertain. These are idealised periods. Actual time spent in a region is unobserved. <a href="https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/elliptical-orbits.html">Kepler’s equation and elliptical orbits</a></p>
+  </details>
+</section>
+
+<section class="wrap" id="history">
+  <h2><span>05</span> More payloads to account for</h2>
+  <div class="pair">
+    <div><p>The catalogue links 2,664 payloads to launches in 2016–20 and 14,317 in 2021–25. That’s more than five times as many in the next five years. A single launch can carry many payloads.</p>
+    <p class="note">Here we count all payload records by recorded launch year, including those that later returned and those beyond Earth orbit. The partial year 2026 is left out. This series cannot tell us how many satellites operated or occupied low Earth orbit each year.</p></div>
+    <div id="annual"></div>
+  </div>
+  <p class="closing">Keeping an altitude band usable means looking beyond the satellites with midpoints there. Which other paths pass through? How long do they stay? An altitude chart can help us ask those questions. Calculating the chance of a collision would also require knowing where objects are along their paths and when.</p>
+</section>
+<section class="wrap" id="methods">
+  <h2>Sources &amp; counting rules</h2>
+  <div class="pair">
+    <div><h3>Catalogue snapshot</h3>
+    <p><a href="https://celestrak.org/satcat/satcat-format.php">CelesTrak SATCAT</a> · 5 October 2026. All counts come from this frozen file. Of 70,882 records, 34,907 are Earth-orbit candidates with a launch by that date and no recorded decay or decayed status. Docked objects are excluded.</p>
+    <p>Of these, 332 lack one or both heights and another 474 have flagged elements. Of 34,101 classified paths, 3,278 stay at or above 2,000 km. A crossing has perigee below and apogee at or above that line. Rocket bodies and unknown types enter the boundary comparison only.</p>
+    <p>Coverage is uneven. Of 806 exclusions, 763 carry the US owner code. The catalogue can miss objects and heights may be stale or rounded. This is a count of records, with no common observation time or estimate of physical density.</p></div>
+    <div><h3>Reading the heights</h3>
+    <p>For lowest height p, highest height a and a band from L up to U, staying requires p ≥ L and a &lt; U. The midpoint test is L ≤ (p + a) / 2 &lt; U. Reaching requires p &lt; U and a ≥ L. The midpoint is a geometric summary. Different band edges can move a peak.</p>
+    <p>Rank rows sort by midpoint and then catalogue number. Each of the three heights is summarised separately in each hundredth of the ranking. A line need not describe any one object.</p>
+    <p>ESA’s <a href="https://www.sdo.esoc.esa.int/environment_report/">Space Environment Report</a>, issue 10.1, 8 September 2026, pp. 22 and 27–28, distinguishes entry counts from time weighting. ESA uses its own regional definitions. No ESA time series is combined with this snapshot.</p>
+    <p><a href="https://github.com/EnmadoKairos/Data_Visualization/tree/implementation/orbital-congestion/results/evidence">Tables and evidence register</a> · <a href="https://github.com/EnmadoKairos/Data_Visualization/blob/implementation/orbital-congestion/docs/project/methodology.md">Full methodology</a></p></div>
+  </div>
+</section>
+</main>
+<footer class="wrap">Orbital Atlas · MSc Data Visualization <a href="#top">Back to top ↑</a></footer>
+<noscript><p class="notice">Enable JavaScript for the charts and band explorer. The article and counting rules are available without it.</p></noscript>
+<p id="error" class="notice" hidden>Charts unavailable. Reopen the complete offline edition. The methods and article remain available.</p>
+<script type="application/json" id="evidence"><!-- data --></script>
+<script>
+<!-- logic -->
+<!-- view -->
+</script>
+</body>
+</html>
