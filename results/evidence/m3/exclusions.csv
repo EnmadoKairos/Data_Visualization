@@ -1,0 +1,5 @@
+population,group,candidates,missing,invalid,flagged_valid,excluded,primary
+all,US,18358,301,0,462,763,15766
+all,other,16549,31,0,12,43,12574
+payload,US,13779,73,0,417,490,12735
+payload,other,6246,25,0,11,36,4735

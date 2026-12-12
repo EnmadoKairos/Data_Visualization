@@ -50,3 +50,9 @@ The student approved all six M2 rules. Preserve earlier evidence and add orthogo
 The first expanded CI run (49009959618) passed every computation. The only evidence difference on Ubuntu was the PNG (55,151 vs 54,294 bytes). Match the Windows reference environment to keep exact regeneration checks, including image encoding. No relaxation of numeric comparisons.
 
 Windows runner 49010175658 lacked the pinned Python release. Return to Ubuntu with exact Python pins. Check each RGB pixel independently of PNG compression and keep byte-level Git comparison of tables.
+
+## M3 analysis • 2026-12-12
+
+CI run 49010292429 verified all tables and every diagnostic pixel with the pinned environment. Compare equal-width bands, then separate radial reach from midpoint and idealized time. Test the supplied 400–500 and 700–900 km hypotheses with different widths, shared inclination, dominant-name and designator exclusions. The payload peak moves after dropping the STARLINK- prefix. The debris peak moves after excluding 1999-025, with substantial concentration remaining. Use only a prefix diagnostic for the former and launch groups for the latter. No event attribution inferred.
+
+Rendered two explanatory concepts and a diagnostic sheet. A compares midpoints with grouped apsidal intervals. B contrasts crossing counts and modeled time. The time formula passed numerical area integration checks. Keep modeling subordinate to the measurements.

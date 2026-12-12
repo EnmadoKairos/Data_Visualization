@@ -25,3 +25,7 @@ Executed all five [root commands](../../README.md#run-locally) using the existin
 ## M2 review corrections • 2026-12-12
 
 The student approved M2 and authorized M3. The complete local pipeline passed with 20 tests. Existing evidence regenerated unchanged. See parameter_states.csv for disaggregated exclusions. Next check ESA availability and proceed with M3.
+
+## M3 analysis and prototypes • 2026-12-12
+
+Generated 13 compact analytical tables and three PNG studies. Nine new analytical tests passed in isolation. ESA data acquisition is deferred, as explained in [the feasibility review](esa-feasibility.md). Next finish the register, review editorial direction and verify the full clean pipeline.

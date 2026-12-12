@@ -1,0 +1,5 @@
+start,end,payloads,designator_groups,median_per_group,groups_ge10,payloads_in_ge10,without_starlink
+2016,2020,2664,482,1,51,1849,1711
+2021,2025,14317,1090,3,422,12905,4527
+2019,2019,453,97,1,10,266,333
+2025,2025,4492,313,9,154,4089,1323

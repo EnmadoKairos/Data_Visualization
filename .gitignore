@@ -18,3 +18,7 @@ __pycache__/
 !/results/evidence/*.csv
 !/results/evidence/*.json
 !/results/evidence/coverage.png
+!/results/evidence/m3/
+/results/evidence/m3/*
+!/results/evidence/m3/*.csv
+!/results/evidence/m3/*.png
