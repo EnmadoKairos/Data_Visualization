@@ -2,7 +2,7 @@
 \usepackage{atlas}
 \newcommand{\series}{D4\quad / \quad WRITTEN PROCESS REPORT}
 \hypersetup{pdftitle={How high is an orbit? Designing a comparison the reader can question}}
-\newcommand{\recordurl}{\rooturl/blob/7c5826b61cd6d4da6640e9fbd7d733ce9c690d20}
+\newcommand{\recordurl}{\rooturl/blob/351c487330a29780089902407fdf49abfbf91b98}
 \graphicspath{{../03-visualization/review/}{../../results/evidence/m3/}{images/}}
 % Viewports in original browser pixels, from the lower left. Labels are
 % separate vector overlays. The original capture files are never edited.
@@ -18,7 +18,7 @@
 \byline
 \lead{The March proposal began with a question about change over time. The finished article asks readers to change a definition while keeping the objects fixed. The shift began with a problem in the dates needed for the proposed line chart.}
 
-\shot{desktop}{79 443 1288 877}{\markat{53}{12}{A}\markat{58}{19}{B}}
+\shot{desktop}{79 443 1288 877}{\markat{42}{13}{A}\markat{53}{11}{B}}
 \note{Opening screen}{A \enspace A question about shared use sets the scale of the problem. \quad B \enspace Two labelled extremes introduce the vocabulary before either term appears on an axis. The ellipse exaggerates the difference in height.}
 
 \head{A question for an interested reader}
@@ -37,14 +37,14 @@ Two distributions lead into a comparison of paths. The reader chooses an altitud
 The workflow lecture [2] calls the brief, data work and editorial decisions \emph{hidden thinking}. Here a decision about a date field determined whether a whole chart was possible. The March brief proposed showing the changing mix of operational satellites, inactive objects and debris, with an annotated chronology of significant events.
 
 \head{The wrong date can still be a valid date}
-The project uses the CelesTrak Satellite Catalog (SATCAT), a file of objects that includes recorded decays [3]. An audit found 3,531 debris records with a Fengyun 1C name prefix. All carry a launch date of 10 May 1999. ESA dates the fragmentation to 11 January 2007 [4]. Plotting those records from launch would let the reader see debris from a breakup before it occurred. A date parser would accept every one of the dates.
+The project uses the CelesTrak Satellite Catalog (SATCAT), a file of objects that includes recorded decays [3]. An audit found 3,531 debris records with a Fengyun 1C name prefix. All carry a launch date of 10 May 1999. The European Space Agency (ESA) dates the fragmentation to 11 January 2007 [4]. Plotting those records from launch would let the reader see debris from a breakup before it occurred. A date parser would accept every one of the dates.
 
-Even with correct birth dates, the 5 October 2026 catalogue gives no history of earlier altitudes. Applying today's orbital selection to the past would describe a selected group of survivors. The feasibility review checked ESA's annual views and their data route. Differences in coverage and regional rules remained, and the review established no aligned numerical export suitable for reuse. The historical line remained a proposal.
+Even with correct birth dates, the 5 October 2026 catalogue gives no history of earlier altitudes. Using only orbits selected in 2026 would leave out earlier objects that had already decayed. ESA counts paths intersecting its region at reference dates and also reports period-weighted equivalents [4]. Neither series measures annual entries. Coverage and boundaries differ. The review found no aligned numerical export, so the historical line remained a proposal.
 
 \head{The join that seemed to work}
 The Union of Concerned Scientists (UCS) lists operational satellites. Every distinct catalogue number in its May 2023 workbook appeared in SATCAT. That looked promising for the proposed operator ranking. After exact repeats were removed, however, 55 number matches led to nonpayload records. A second identifier, the international designator, also exposed conflicts. Even a consistent link between dates could say little about who operated a satellite years later.
 
-The resulting dataset keeps the two source dates and the reasons for withholding links. The website avoids a contemporary operator league table. This is a material loss from the proposal. It leaves questions about control of infrastructure open, but prevents readers from assigning the responsibility of an operator to a catalogue ownership code.
+The resulting dataset keeps the two source dates and the reasons for withholding links. The website avoids a contemporary operator league table. This is a material loss from the proposal. It leaves questions about control of infrastructure open, but keeps a catalogue owner code from being mistaken for evidence of who controlled an object.
 
 \examplebox{\textbf{What survived the original brief?}\par
 The altitude comparison became the central view. The actor question survived as a test of dependence on particular labels. Chronology survived as a comparison of payload records by launch year. The event timeline became evidence for the limits of the data.}
@@ -58,7 +58,7 @@ The altitude comparison became the central view. The actor question survived as 
 The first study paired histograms with strips of ranked intervals. The median span was 2 km for payloads and 98 km for debris. That contrast made the limitation of a single height visible without first teaching a model. The static study already contained the essential move from a point to a line. It left the reader to imagine how a different altitude band would change the counts.
 
 \shot{altitude}{30 348 1385 620}{\markat{51}{16}{A}}
-\note{M3 study A}{Detail from the exploratory figure. A \enspace The two panels have equal heights despite unequal populations. The static prototype relied on its caption to explain the rows. The final graphic adds an explicit rank axis and exact grouped tables.}
+\note{M3 study A}{Payloads at left and debris at right. Altitude increases to the right in km. A \enspace Equal panel heights hide the difference in population. Rows show grouped median endpoints in midpoint order. The article adds rank labels and exact tables.}
 
 \head{B \quad Start with the boundary}
 A second study offered two totals, 28,340 and 30,823. Both describe the region below 2,000 km. The first includes only paths entirely below the boundary, the second every path reaching below it. Starting here would make the stakes of the definition immediate. It would also ask a new reader to distinguish a catalogue selection from a brief passage, then confront a model of time spent inside.
@@ -102,7 +102,7 @@ Using the same number of rows for unequal populations makes widths easier to com
 \footline{Course concepts [2] \enspace / \enspace Browser captures W01 and W02 \enspace / \enspace profiles.csv}
 
 \spread{INTERACTION}{Three questions about one interval}
-\lead{Leave the gold strip where it is. Read down the debris column. The records stay fixed while the meaning of inclusion changes three times.}
+\lead{Leave the gold strip where it is. Read down the debris column. The records stay fixed while three rules determine which ones count.}
 
 \shot{selection}{90 64 1275 424}{\markat{27}{26}{A}\markat{93}{18}{B}\markat{26}{3}{C}}
 \note{The explorer}{A \enspace The edges are editable. A reader can also drag across either rank plot or use a preset. \quad B \enspace The denominator stays at 9,825. \quad C \enspace An interval can reach the gold band even with its midpoint outside.}
@@ -113,7 +113,7 @@ A path \emph{stays} if its lowest point is at least 700 km and its highest is be
 Displaying all three answers at once removes the need to remember a result after a toggle. To see the other contrast, choose 400--500 km. The payload counts are 10,336, 10,511 and 10,746. Each comparison is within one band. The two presets deliberately have different widths.
 
 \head{Changing the display and changing the question}
-The course distinguishes presentation adjustments from data adjustments [2]. The midpoint switch changes presentation. It opens lines around the existing marks, with the axis held still, and leaves the counts alone. Changing a band changes the membership tests themselves. The article exposes both operations so that readers can separate what the graphic hides from what the data exclude.
+The course distinguishes presentation adjustments from data adjustments [2]. Choosing Intervals after Midpoints reveals lines around the dots. The axis stays fixed and the counts stay the same. Changing a band changes the membership tests themselves. The article exposes both operations so that readers can separate what the graphic hides from what the data exclude.
 
 \head{Why the browser needs paired heights}
 A path extending across two adjacent bins would contribute to both reach counts. Adding those counts for their union would count the path twice. The single-file edition stores joint counts of lowest and highest heights in 10 km cells. At an edge divisible by ten, comparing a height to the edge gives the same answer before and after rounding the height down to its cell. Midpoints are grouped separately because averaging rounded endpoints could shift a midpoint into the wrong cell.
@@ -128,7 +128,7 @@ A path extending across two adjacent bins would contribute to both reach counts.
 \end{minipage}\hfill
 \begin{minipage}[t]{.35\linewidth}\vspace{13pt}
 {\sffamily\small
-\cue{A}The tall outline preserves the original 400--500 km peak. The fill measures the smaller group that remains after the omission.
+\cue{A}The tall outline preserves the original 400--500 km peak. The filled bars show shares of the remaining payloads.
 
 \medskip
 \cue{B}The new maximum is at 500--600 km. Its label sits above the grid, away from the original outline.\par}
@@ -142,7 +142,7 @@ The parallel debris control uses \texttt{1999-025}, the largest group by launch 
 \head{Bringing the boundary back}
 The next chapter broadens the comparison to all object types. Including crossings adds 1,736 debris records but only 597 rocket bodies. Relative to the 992 rocket bodies that stayed below the line, those 597 are a 60.2\% increase. A table with small bars places absolute counts and relative change together. Each answers a different version of the question about which group changes most.
 
-A disclosure offers an idealised calculation for the curious reader. Under fixed two-body motion, 473 of the 597 crossing rocket bodies spend less than a tenth of a period below 2,000 km. A brief passage still counts as a crossing. Modelling only appears after that geometric point is clear, and no display claims to locate objects simultaneously.
+An optional calculation shows why the increase can mislead. For 473 of the 597 crossing rocket bodies, a fixed two-body ellipse puts less than a tenth of one period below 2,000 km. The table counts a brief passage in full. An open question about duration leads into the model, whose estimates cannot locate objects simultaneously.
 
 \footline{Browser capture W03 \enspace / \enspace Boundary W04--W05 \enspace / \enspace ESA context [4]}
 
@@ -183,7 +183,7 @@ Placed after the crossing example, that rise prompts a more precise sustainabili
 Ask a reader to explain why the debris count can be 2,662 and 6,688 without changing the band. Then ask what one line in the rank plot represents. A correct answer to the first question alongside an individual-orbit interpretation of the second would identify a specific weakness in the grouping explanation. The next comparison could test a single worked rank against the existing caption. No human usability study or screen-reader session has been conducted.
 
 \head{Decisions and assistance}
-The students supplied the March proposal. The supervising student approved the analytical conventions, the midpoint narrative with the boundary extension, and the M4 review checkpoint. OpenAI Codex assisted with the audit, software, analysis, design, tests, report drafting and compilation. Independent checks reported by the student concern implementation and evidence. They supply no audience results. Course-specific disclosure requirements still need student confirmation.
+The students supplied the March proposal. The supervising student approved the counting rules, editorial direction, interactive article and earlier report versions. OpenAI Codex carried out the data audit, programming, analysis, graphic design, testing, drafting and compilation under supervision. The student also reported separate AI-assisted reviews of the evidence and implementation. This report attributes no such analyses or tests to the students personally.
 
 \head{Sources and project record}
 {\small
@@ -191,9 +191,9 @@ The students supplied the March proposal. The supervising student approved the a
 
 [2] \emph{Data Visualisation}, MSc Data Science, 2025--26. Lectures 3 (foundations), 4 (workflow), 5 (representation) and 7 (interactivity and composition). \href{\recordurl/docs/course/README.md}{Course notes and source index}.
 
-[3] \href{\recordurl/docs/project/decisions.md}{Project decisions}, \href{\recordurl/docs/project/m3-review.md}{prototype comparison} and \href{\snapshot/deliverables/03-visualization}{D3 edition 7c5826b}. CelesTrak SATCAT, 5 October 2026, and UCS Satellite Database, 1 May 2023. \href{\snapshot/results/evidence}{Underlying analytical tables}.
+[3] \href{\recordurl/docs/project/decisions.md}{Project decisions}, \href{\recordurl/docs/project/m3-review.md}{prototype comparison} and \href{\snapshot/deliverables/03-visualization}{D3 edition 351c487}. CelesTrak SATCAT, 5 October 2026, and UCS Satellite Database, 1 May 2023. \href{\snapshot/results/evidence}{Underlying analytical tables}.
 
 [4] ESA Space Debris Office. \href{\esaurl}{ESA's Annual Space Environment Report}, issue 10.1, 8 September 2026, pp.~22, 27--28 and 79. \href{\recordurl/docs/project/esa-feasibility.md}{Historical data review}.\par}
 
-\footline{Launch context W06 \enspace / \enspace Report edition \commit{7c5826b}{7c5826b61cd6d4da6640e9fbd7d733ce9c690d20} \enspace / \enspace Repository links [3]}
+\footline{Launch context W06 \enspace / \enspace Report edition \commit{351c487}{351c487330a29780089902407fdf49abfbf91b98} \enspace / \enspace Repository links [3]}
 \end{document}

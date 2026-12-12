@@ -33,6 +33,8 @@ class Panel:
         put(x, self.h-y, str(msg))
 
     def rect(self, x, y, w, h, color):
+        if w == 0 or h == 0:  # Degenerate fills appear as hairlines in some PDF viewers.
+            return
         self.c.setFillColor(HexColor(color))
         self.c.rect(x, self.h-y-h, w, h, fill=1, stroke=0)
 
