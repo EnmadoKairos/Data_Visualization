@@ -52,6 +52,7 @@ class FixtureTests(unittest.TestCase):
             "contained", "crossing", "above", "crossing", "flagged_elements",
             "invalid_apsides", "invalid_apsides", "invalid_apsides", "contained"])
         self.assertEqual(list(m.altitude_lower_km.dropna()), [1100, 500])
+        self.assertEqual(list(m.geometry_review.iloc[4:8]), ["flagged", "missing", "invalid", "invalid"])
         counts = sensitivity(m).set_index("rule").selected
         self.assertEqual(list(counts.loc[["contained", "inclusive", "midpoint", "perigee",
                                          "allow_flagged"]]), [2, 4, 3, 4, 3])
@@ -144,6 +145,9 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(checks["ucs_consistent"], 7177)
         self.assertEqual(checks["ucs_actors"], 6754)
         self.assertEqual(checks["leo"], 28340)
+        self.assertEqual(self.m[self.m.candidate].geometry_review.value_counts().to_dict(),
+                         {"missing": 332, "flagged": 474, "eligible": 34101})
+        self.assertEqual((self.m.geometry_review.eq("missing") & self.m.elements_flag).sum(), 327)
         self.assertTrue(self.m.loc[self.m.ucs_link != "consistent", "ucs_row"].isna().all())
         self.assertEqual(self.u.ucs_row.nunique(), 7560)
         self.assertEqual(checks | {"rules": RULES,

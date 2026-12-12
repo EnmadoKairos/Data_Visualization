@@ -4,8 +4,8 @@ Run `python -m src.data.build_master` from the repository root. Files here excep
 
 | Output | Grain and role |
 |---|---|
-| objects_master.csv | 70,882 × 58. One SATCAT row per NORAD number, with nullable UCS enrichment. |
-| ucs_rows.csv | 7,560 × 100. One Sheet1 row per record, including repeats, rejected links and raw columns. |
+| objects_master.csv | 70,882 × 64. One SATCAT row per NORAD number, with nullable UCS enrichment. |
+| ucs_rows.csv | 7,560 × 105. One Sheet1 row per record, including repeats, rejected links and raw columns. |
 | ucs_actors.csv | 546 combinations of trimmed country and operator/owner labels in the 6,754 eligible UCS LEO listings. |
 | ucs_countries.csv | 92 country labels in the same listings. |
 | manifest.json | Input hashes, rules, row counts, ingestion/output types and SHA-256 for all ten generated CSV files, including the six public aggregates. |

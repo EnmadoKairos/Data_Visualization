@@ -37,3 +37,9 @@ Each public CSV is under [results/evidence](../../results/evidence/). Local tabl
 ## Validation and limits
 
 Tests independently count raw CSV types, midpoint bands and owners, perturb status and geometry without changing annual counts, check source layouts, malformed dates, ambiguous identifiers, linkage, partitions and saved CSV schemas and hashes. The pipeline has no live download step. To propose another snapshot, document its rights and acquisition first, then repeat feasibility checks before changing the locked expectations. Keep D1 historical. The M3 story remains open.
+
+## Assignment 2 review correction
+
+The student approved the M2.1 scope, flags, status, linkage and history rules. Original partitions and evidence remain stable. The historical field name invalid_apsides means **unusable**, including missing pairs. Use the new [parameter matrix](../../results/evidence/parameter_states.csv) for precise distinctions. For each of perigee, apogee, inclination and period the _state suffix identifies missing (blank), invalid (present but unparseable, nonfinite or outside the valid range) or valid. A missing component takes precedence for apsides_state. A complete reversed pair is invalid. The individual states retain simultaneous issues. SATCAT elements_flag is an independent source qualifier. geometry_review prioritizes outside, missing, invalid, flagged then eligible. Do not apply SATCAT flags to UCS. Estimated UCS values and period consistency warnings are separate concepts.
+
+Of 34,907 candidates, 327 are missing and flagged, five missing and unflagged, zero invalid complete pairs and 474 valid but flagged. Of 7,560 UCS listings, seven pairs are missing and one is reversed. Only populated strata appear. Run python -m src.data.quality to reproduce.

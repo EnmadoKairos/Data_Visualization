@@ -21,3 +21,7 @@ Executed all five [root commands](../../README.md#run-locally) using the existin
 - Review strict containment, the element-flag exclusion and ±1-day linkage tolerance. They are documented, reversible recommendations. No new input required for the proposed snapshot work.
 - M3 candidates only. Test whether crossing orbits change the apparent role of rocket bodies, whether midpoint bins conceal broad excursions, and whether owner comparisons survive uneven element coverage. Assess differing status denominators and the time gap to UCS before deciding on a narrative.
 - A historical LEO population would require dated evidence. Decide whether that merits separately scoped data acquisition. Original download timestamps and redistribution rights remain unverified. Confirm permissions before any new raw sharing. Confirm course AI policy, examination date and deadline before submission. This implementation and documentation were AI-assisted and require student review.
+
+## M2 review corrections • 2026-12-12
+
+The student approved M2 and authorized M3. The complete local pipeline passed with 20 tests. Existing evidence regenerated unchanged. See parameter_states.csv for disaggregated exclusions. Next check ESA availability and proceed with M3.

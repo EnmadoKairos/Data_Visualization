@@ -42,3 +42,7 @@ Preserve snapshot bytes across checkouts with Git text conversion disabled for r
 - Prefer contained orbits for composition. Including the 2,000 km endpoint adds two, midpoint adds 359 and perigee adds 2,483. The latter includes 597 extra rocket bodies. Keep the question of traversal separate from containment. Midpoint bins describe a proxy, since 5,531 contained records span at least a full bin width.
 - Use CelesTrak's broad active codes, with a plus-only comparison. Preserve the 1,104 unknowns in the 17,470 payload denominator. Keep historical UCS and SATCAT attribution separate. The exact-day link rule retains 6,670, ±1 day 7,177, and removing the gap limit for comparable dates 7,240. Favor the middle rule to tolerate date conventions while quarantining larger disagreements.
 - Maintain local row ledgers and version only compact analytical results. First malformed-ID test failed during fixture creation due to integer dtype. Reproduced the mixed workbook column and reran successfully. Independent CSV counts verify the type totals, band counts and owner counts.
+
+## Assignment 2 • review corrections • 2026-12-12
+
+The student approved all six M2 rules. Preserve earlier evidence and add orthogonal measurement state and element flags. The old invalid_apsides group pooled missing and invalid pairs. Preserve that compatibility field, use geometry_review for new work. Share the tested CPython version and core dependencies with CI, with notebook dependencies optional. Regenerate all quality tables, the chart and master and check evidence in CI.

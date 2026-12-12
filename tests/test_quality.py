@@ -39,6 +39,17 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(f.eccentricity_proxy.iloc[3], 0)
         self.assertLess(f.period_error_fraction.iloc[3], .01)
         self.assertEqual(f.reversed_apsides.sum(), 1)
+        self.assertEqual(list(f.apsides_state),
+                         ["invalid", "invalid", "invalid", "valid", "missing", "invalid"])
+        self.assertEqual(f.period_state.iloc[4], "missing")
+        self.assertEqual(f.inclination_state.iloc[5], "invalid")
+
+    def test_partial_and_malformed_pairs(self):
+        f = orbit_checks(pd.Series([" ", "bad", "inf", "42"]), pd.Series(["x", 12, 42, 42]),
+                         pd.Series([None, 0, 180, 181]), pd.Series([1, 0, None, "NaN"]))
+        self.assertEqual(list(f.apsides_state), ["missing", "invalid", "invalid", "valid"])
+        self.assertEqual(f.apogee_state.iloc[0], "invalid")
+        self.assertEqual(list(f.period_state), ["valid", "invalid", "missing", "invalid"])
 
     def test_quality_partitions(self):
         s, u, d = read_inputs()

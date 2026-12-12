@@ -33,6 +33,9 @@ def classify(s, f):
         "flagged_elements", "contained", "crossing"], default="above")
     return pd.DataFrame(dict(
         object_type=kind, payload_status=activity, geometry_eligible=geometry,
+        geometry_review=np.select(
+            [~f.candidate, ~f.apsides_valid, f.elements_flag],
+            ["outside", f.apsides_state, "flagged"], default="eligible"),
         partition=region, leo=contained,
         altitude_lower_km=((f.midpoint_km.where(contained) // WIDTH) * WIDTH).astype("Int64"),
         owner_code=label(s.OWNER).fillna("unknown"),

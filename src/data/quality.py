@@ -53,11 +53,21 @@ def orbit_checks(low, high, inc, period):
     p, a, i, t = [pd.to_numeric(x, errors="coerce").astype(float)
                   for x in (low, high, inc, period)]
     valid = np.isfinite(p) & np.isfinite(a) & (p > 0) & (a >= p)
+    def state(raw, ok):
+        return np.select([label(raw).isna(), ~ok], ["missing", "invalid"], default="valid")
+
+    p_state = state(low, np.isfinite(p) & (p > 0))
+    a_state = state(high, np.isfinite(a) & (a > 0))
+    pair = np.select([(p_state == "missing") | (a_state == "missing"), ~valid],
+                     ["missing", "invalid"], default="valid")
     mid = ((a + p) / 2).where(valid)
     # Broad unit/consistency check only. Rounded JPL constants, spherical Earth.
     expected = 2 * np.pi * np.sqrt((6378 + mid)**3 / 398600) / 60
     return pd.DataFrame(dict(
         perigee_km=p, apogee_km=a, midpoint_km=mid,
+        perigee_state=p_state, apogee_state=a_state, apsides_state=pair,
+        inclination_state=state(inc, i.between(0, 180)),
+        period_state=state(period, np.isfinite(t) & (t > 0)),
         apsides_valid=valid, reversed_apsides=a < p,
         inclination_deg=i.where(i.between(0, 180)),
         bad_inclination=label(inc).notna() & ~i.between(0, 180),
@@ -78,7 +88,7 @@ def sat_checks(s, snapshot):
         future_decay=decay.gt(snapshot), no_decay=no_decay, earth_orbit=earth_orbit,
         candidate=earth_orbit & no_decay & launch.le(snapshot)
         & ~s.OPS_STATUS_CODE.fillna("").eq("D"),
-        elements_flag=s.DATA_STATUS_CODE.notna(),
+        elements_flag=label(s.DATA_STATUS_CODE).notna(),
         status_unknown=label(s.OPS_STATUS_CODE).fillna("?").eq("?"),
         rcs_missing=s.RCS.isna(),
     ))
@@ -243,7 +253,15 @@ def diagnostics(s, u, dates_by_source):
                 gap_gt_1=j.launch_gap_days.gt(1), exact_day=j.launch_gap_days.eq(0),
                 one_day=j.launch_gap_days.eq(1)).items()}),
     }
-    return summary, {"coverage": strata(s, sf), "ucs_coverage": workbook_strata(u, uf, j),
+    states = []
+    for source, frame in [("satcat_candidates", c), ("ucs_all", uf)]:
+        flag = frame.elements_flag.map({True: "flagged", False: "clear"}) if source == "satcat_candidates" else "not_applicable"
+        for field in ("perigee", "apogee", "apsides", "inclination", "period"):
+            table = frame.assign(flag=flag, state=frame[field + "_state"])
+            counts_by_state = table.groupby(["flag", "state"]).size().reset_index(name="rows")
+            states.append(counts_by_state.assign(source=source, parameter=field))
+    return summary, {"parameter_states": pd.concat(states, ignore_index=True),
+                     "coverage": strata(s, sf), "ucs_coverage": workbook_strata(u, uf, j),
                      "fields": pd.concat([inventory(s, "satcat"), inventory(u, "ucs")])}
 
 
