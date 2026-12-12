@@ -27,3 +27,7 @@ Follow [roadmap.md](roadmap.md): M0 establish runtime and baseline; M1 data qual
 Started clean on implementation/orbital-congestion at b8934557cd595e1d512175c0b86a95a441f278b8. Windows 11 build 22631, PowerShell, Git 2.54.0.windows.1. System Python 3.15.2 lacked pandas. Switched to the bundled CPython 3.12.16 with pandas 3.0.1, numpy 2.3.5 and openpyxl 3.1.5. No notebooks required. From the root, `python -m unittest discover -s tests -v` passed 6/6 and `python -m src.data.audit` verified all three hashes and generated the local summary. Prior CI links above are historical evidence only.
 
 SATCAT 70,882 × 17, UCS Sheet1 7,560 × 68 (header row 1, hidden Sheet2/3 report A1 only). See B01. Investigate duplicate identity, blank codes and orbital coverage before joining.
+
+## M1 passed • 2026-12-12
+
+See [source review](source-review.md), [quality results](../../results/evidence/quality.json) and claims Q01–QF01. Ran quality diagnostics and inspected the rendered coverage chart. Nine tests passed. Reviewed ESA issue 10.1 using pypdfium2 5.13.0 and examined workbook structure read-only. Link conflicts, element flags and the RCS cutoff preclude several naive joins and comparisons. Proceed to count reconciliation and definition sensitivity. Redistribution rights and original capture timestamps remain unresolved.

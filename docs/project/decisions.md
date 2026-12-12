@@ -28,3 +28,10 @@ Use this file to record decisions that may matter later for the final written re
 ## M0 • 2026-12-12 • baseline b893455
 
 Preserve snapshot bytes across checkouts with Git text conversion disabled for raw files. Run from a compatible scientific Python environment after the system interpreter failed imports. Audit overlap B01 hides nine excess UCS rows. Defer matching until duplicate content and cross-source identifiers have been checked. Keep the full audit JSON local and version compact evidence.
+
+## M1 • 2026-12-12 • after 0cd2f1b
+
+- The M1 [source review](source-review.md) records source checks and alternatives. A key-only join failed the consistency test despite B01. Reject first-row selection for conflicting keys. Use conservative links as a separate enrichment layer.
+- Strict dates replace permissive parsing in scientific transformations. A year parsed as 0018 and a named debris cohort carrying parent dates demonstrate distinct risks. Drop historical LEO reconstruction from this input set.
+- Withhold flagged orbital values by default and measure the cost in M2. Preserve unknown status, restrict active counts to PAY, and keep RCS out of cross-cohort comparisons (Q01). Independent period checks argue against substituting UCS orbits.
+- These are agent recommendations for review. No additional dataset, public site or editorial thesis selected.

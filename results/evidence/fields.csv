@@ -1,0 +1,86 @@
+source,field,rows,blank,distinct,trimmed,types
+satcat,OBJECT_NAME,70882,0,29540,1,str
+satcat,OBJECT_ID,70882,0,70882,0,str
+satcat,NORAD_CAT_ID,70882,0,70882,0,str
+satcat,OBJECT_TYPE,70882,0,4,0,str
+satcat,OPS_STATUS_CODE,70882,16524,7,0,str
+satcat,OWNER,70882,0,130,0,str
+satcat,LAUNCH_DATE,70882,0,6006,0,str
+satcat,LAUNCH_SITE,70882,0,38,0,str
+satcat,DECAY_DATE,70882,35225,15140,0,str
+satcat,PERIOD,70882,2052,8254,0,str
+satcat,INCLINATION,70882,2062,6912,0,str
+satcat,APOGEE,70882,2052,6576,0,str
+satcat,PERIGEE,70882,2052,3806,0,str
+satcat,RCS,70882,37951,10800,0,str
+satcat,DATA_STATUS_CODE,70882,69523,2,0,str
+satcat,ORBIT_CENTER,70882,0,16,0,str
+satcat,ORBIT_TYPE,70882,0,4,0,str
+ucs,"Name of Satellite, Alternate Names",7560,0,7537,3621,str
+ucs,Current Official Name of Satellite,7560,0,7525,3553,int str
+ucs,Country/Org of UN Registry,7560,1,68,1,str
+ucs,Country of Operator/Owner,7560,0,104,1,str
+ucs,Operator/Owner,7560,0,665,23,str
+ucs,Users,7560,0,17,3,str
+ucs,Purpose,7560,0,30,3,str
+ucs,Detailed Purpose,7560,6306,53,1,str
+ucs,Class of Orbit,7560,0,5,0,str
+ucs,Type of Orbit,7560,651,10,0,str
+ucs,Longitude of GEO (degrees),7560,3,454,0,float int str
+ucs,Perigee (km),7560,7,793,0,int
+ucs,Apogee (km),7560,7,784,0,int str
+ucs,Eccentricity,7560,11,1874,0,float int
+ucs,Inclination (degrees),7560,4,454,0,float int
+ucs,Period (minutes),7560,56,578,0,float int
+ucs,Launch Mass (kg.),7560,245,595,0,float int
+ucs,Dry Mass (kg.),7560,6794,203,0,float int str
+ucs,Power (watts),7560,6981,152,0,float int str
+ucs,Date of Launch,7560,1,1224,0,datetime str
+ucs,Expected Lifetime (yrs.),7560,2110,28,0,float int
+ucs,Contractor,7560,0,568,47,str
+ucs,Country of Contractor,7560,0,99,2,str
+ucs,Launch Site,7560,0,40,7,str
+ucs,Launch Vehicle,7560,0,163,7,str
+ucs,COSPAR Number,7560,0,7551,1451,str
+ucs,NORAD Number,7560,0,7551,0,int str
+ucs,Comments,7560,5475,1334,49,str
+ucs,Unnamed: 28,7560,7556,3,0,str
+ucs,Source Used for Orbital Data,7560,924,184,11,str
+ucs,Source,7560,4274,1502,3,str
+ucs,Source.1,7560,6835,69,0,str
+ucs,Source.2,7560,5728,716,1,str
+ucs,Source.3,7560,6434,361,0,str
+ucs,Source.4,7560,6831,143,0,str
+ucs,Source.5,7560,7007,47,0,str
+ucs,Source.6,7560,7056,11,0,str
+ucs,Unnamed: 37,7560,7076,1,0,str
+ucs,Unnamed: 38,7560,7076,1,0,str
+ucs,Unnamed: 39,7560,7076,1,0,str
+ucs,Unnamed: 40,7560,7076,1,0,str
+ucs,Unnamed: 41,7560,7076,1,0,str
+ucs,Unnamed: 42,7560,7076,1,0,str
+ucs,Unnamed: 43,7560,7076,1,0,str
+ucs,Unnamed: 44,7560,7076,1,0,str
+ucs,Unnamed: 45,7560,7076,1,0,str
+ucs,Unnamed: 46,7560,7076,1,0,str
+ucs,Unnamed: 47,7560,7076,1,0,str
+ucs,Unnamed: 48,7560,7076,1,0,str
+ucs,Unnamed: 49,7560,7076,1,0,str
+ucs,Unnamed: 50,7560,7076,1,0,str
+ucs,Unnamed: 51,7560,7076,1,0,str
+ucs,Unnamed: 52,7560,7076,1,0,str
+ucs,Unnamed: 53,7560,7075,1,0,str
+ucs,Unnamed: 54,7560,7075,1,0,str
+ucs,Unnamed: 55,7560,7075,1,0,str
+ucs,Unnamed: 56,7560,7075,1,0,str
+ucs,Unnamed: 57,7560,7075,1,0,str
+ucs,Unnamed: 58,7560,7075,1,0,str
+ucs,Unnamed: 59,7560,7075,1,0,str
+ucs,Unnamed: 60,7560,7072,3,0,str
+ucs,Unnamed: 61,7560,7072,3,0,str
+ucs,Unnamed: 62,7560,7073,2,0,str
+ucs,Unnamed: 63,7560,7075,1,0,str
+ucs,Unnamed: 64,7560,7075,1,0,str
+ucs,Unnamed: 65,7560,7075,1,0,str
+ucs,Unnamed: 66,7560,7073,2,0,str
+ucs,Unnamed: 67,7560,7075,1,0,str
