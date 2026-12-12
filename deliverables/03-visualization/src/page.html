@@ -64,7 +64,7 @@
   <p class="note">The small diagrams illustrate the rules. Include the lower edge and exclude the upper. Touching the lower edge counts as reaching. The three counts overlap, so adding them would count some orbits more than once.</p>
   <details><summary>Read the 100 grouped rows per population</summary><div class="pair" id="rows"></div></details>
   <details><summary>Does reaching a band mean spending much time there?</summary>
-  <p>Consider the fixed 700–900 km example. Of 9,825 debris records, 6,688 reach that band (68.1%) and 4,669 have midpoints there (47.5%). A simple model gives an average of <strong>46.6% of a period</strong> inside the band. The midpoint share comes close to that average even though it misses many of the paths that enter.</p>
+  <p>Consider the fixed 700–900 km example. Of 9,825 debris records, 6,688 reach that band (68.1%) and 4,669 have midpoints there (47.5%). A simple model gives an average of <strong>46.6% of a period</strong> inside the band. The midpoint share comes close to that average even though it misses many of the paths that reach the band.</p>
   <p>This estimate assumes a fixed ellipse for each object. It cannot say which objects were there together. See <a href="#model">how the model works</a>.</p></details>
 </section>
 </div>
@@ -79,7 +79,7 @@
 
 <section class="wrap" id="edge">
   <h2><span>04</span> A line at 2,000 km</h2>
-  <p>Across all object types, <strong>28,340</strong> paths stay below 2,000 km. Another <strong>2,483</strong> cross that boundary. Count every path that reaches below the line and the total becomes <strong>30,823</strong>.</p>
+  <p>Across all object types, <strong>28,340</strong> paths stay below 2,000 km. Another <strong>2,483</strong> rise from below to touch or cross that boundary. Count every path that reaches below the line and the total becomes <strong>30,823</strong>.</p>
   <div id="crossing"></div>
   <p>Debris adds the most objects. Rocket bodies, the stages left behind by launch vehicles, show the largest proportional increase. Of the 597 that cross, just 31 have a midpoint below the line.</p>
   <p class="note">The dark lines show percentage increases on a shared 0–100% scale. A further 806 candidates lack usable, unflagged heights. They remain outside both counts.</p>
@@ -107,12 +107,12 @@
   <div class="pair">
     <div><h3>Catalogue snapshot</h3>
     <p><a href="https://celestrak.org/satcat/satcat-format.php">CelesTrak SATCAT</a> · 5 October 2026. All counts come from this frozen file. Of 70,882 records, 34,907 are Earth-orbit candidates with a launch by that date and no recorded decay or decayed status. Docked objects are excluded.</p>
-    <p>Of these, 332 lack one or both heights and another 474 have flagged elements. Of 34,101 classified paths, 3,278 stay at or above 2,000 km. A crossing has perigee below and apogee at or above that line. Rocket bodies and unknown types enter the boundary comparison only.</p>
-    <p>Coverage is uneven. Of 806 exclusions, 763 carry the US owner code. The catalogue can miss objects and heights may be stale or rounded. This is a count of records, with no common observation time or estimate of physical density.</p></div>
+    <p>Of these, 332 lack one or both heights. Another 474 have both heights but carry an element warning. Of 34,101 classified paths, 3,278 stay at or above 2,000 km. A crossing has perigee below and apogee at or above that line. Rocket bodies and unknown types enter the boundary comparison only.</p>
+    <p>Coverage is uneven. Of 806 exclusions, 763 carry the US owner code. The code alone cannot identify an operator. The catalogue can miss objects and heights may be stale or rounded. This is a count of records, with no common observation time or estimate of physical density.</p></div>
     <div><h3>Reading the heights</h3>
     <p>For lowest height p, highest height a and a band from L up to U, staying requires p ≥ L and a &lt; U. The midpoint test is L ≤ (p + a) / 2 &lt; U. Reaching requires p &lt; U and a ≥ L. The midpoint is a geometric summary. Different band edges can move a peak.</p>
     <p>Rank rows sort by midpoint and then catalogue number. Each of the three heights is summarised separately in each hundredth of the ranking. A line need not describe any one object.</p>
-    <p>ESA’s <a href="https://github.com/EnmadoKairos/Data_Visualization/blob/2ca66a0ea5e8a725f26ad3a2604080315a0577c6/data/raw/esa/Space_Environment_Report_2026.pdf">Space Environment Report</a>, issue 10.1, 8 September 2026, pp. 22 and 27–28, distinguishes entry counts from time weighting. ESA uses its own regional definitions. No ESA time series is combined with this snapshot.</p>
+    <p>ESA’s <a href="https://github.com/EnmadoKairos/Data_Visualization/blob/2ca66a0ea5e8a725f26ad3a2604080315a0577c6/data/raw/esa/Space_Environment_Report_2026.pdf">Space Environment Report</a>, issue 10.1, 8 September 2026, pp. 22 and 27–28, compares two measures at reference dates. One counts objects whose orbits lie in or intersect the protected region. The other weights each by the fraction of a period inside. Neither counts annual entry events. No ESA time series is combined with this snapshot.</p>
     <p><a href="https://github.com/EnmadoKairos/Data_Visualization/tree/implementation/orbital-congestion/results/evidence">Tables and evidence register</a> · <a href="https://github.com/EnmadoKairos/Data_Visualization/blob/implementation/orbital-congestion/docs/project/methodology.md">Full methodology</a></p></div>
   </div>
 </section>

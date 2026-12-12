@@ -2,7 +2,8 @@
 const $ = id => document.getElementById(id)
 const all = selector => document.querySelectorAll(selector)
 const fmt = x => x.toLocaleString('en-US')
-const share = (n, d) => n && n / d < .0005 ? '<0.1%' : (100 * n / d).toFixed(1) + '%'
+const share = (n, d) => n && n / d < .0005 ? '<0.1%' :
+  n < d && n / d >= .9995 ? '>99.9%' : (100 * n / d).toFixed(1) + '%'
 const band = (lo, hi) => fmt(lo) + '–' + fmt(hi) + ' km'
 const types = ['payload', 'debris']
 const names = {payload:'Payloads', debris:'Debris', rocket_body:'Rocket bodies', unknown:'Unknown'}

@@ -1,14 +1,15 @@
 // Run from a local checkout. Only the single generated file is served.
-const { chromium } = require('playwright')
+const { chromium, firefox } = require('playwright')
 const { createServer } = require('node:http')
 const { readFileSync, mkdirSync, existsSync } = require('node:fs')
 const { resolve } = require('node:path')
 const { pathToFileURL } = require('node:url')
 const assert = require('node:assert/strict')
 const {bandCounts,binsFor} = require('../src/counts.js')
-const out = resolve(__dirname, '../.test-output')
+const gecko = process.env.ENGINE === 'firefox'
+const out = resolve(__dirname, '../.test-output', gecko ? 'firefox' : '.')
 mkdirSync(out,{recursive:true})
-const file = resolve(__dirname,'../index.html')
+const file = process.argv[2] ? resolve(process.argv[2]) : resolve(__dirname,'../index.html')
 const html = readFileSync(file)
 const server = createServer((req,res) => {
   if(req.url !== '/') return res.writeHead(404).end()
@@ -18,9 +19,9 @@ const server = createServer((req,res) => {
 async function run() {
   const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
   const executablePath = process.env.BROWSER_PATH || (existsSync(chrome) ? chrome : undefined)
-  const browser = await chromium.launch({executablePath})
+  const browser = gecko ? await firefox.launch() : await chromium.launch({executablePath})
   try {
-    console.log('Chromium', browser.version())
+    console.log(gecko ? 'Firefox' : 'Chromium', browser.version())
     const page = await browser.newPage({viewport:{width:1366,height:960}})
     const errors = [], requests = []
     page.on('pageerror',e=>errors.push(e.message))
@@ -59,6 +60,7 @@ async function run() {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true)
     }
     await check(700,900)
+    assert.match(await el('#methods').textContent(), /Neither counts annual entry events/)
     await layout()
     await snap('desktop')
     await chapter('peaks')
@@ -106,6 +108,7 @@ async function run() {
     await plot.click({position:{x:43+(box.width-63)*.225,y:82}})
     await plot.hover({position:{x:43+(box.width-63)*.325,y:82}})
     await check(400,500)
+    assert.match(await el('#take').innerText(),/400–500/)
     for (const k of ['payload','debris']) {
       const slider=el('#profile-'+k)
       const bins=binsFor(d[k],10)
@@ -126,6 +129,9 @@ async function run() {
       await el('[data-range="'+preset+'"]').click()
       await check(...preset)
     }
+    await el('#hi').selectOption('1950')
+    await check(0,1950)
+    assert.equal(await el('#answer .payload small').first().textContent(),'>99.9%')
     await el('#hi').selectOption('100')
     await check(0,100)
     assert.match(await el('#answer p').innerText(),/No selected paths/)
@@ -169,8 +175,10 @@ async function run() {
     await snap('phone-selection')
     await chapter('edge')
     await snap('phone-edge')
-    assert.deepEqual(requests,[url,pathToFileURL(file).href])
-    const mobile=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
+    // Firefox can load file: without emitting a network request.
+    assert.equal(page.url(),pathToFileURL(file).href)
+    assert.deepEqual(requests.filter(r=>r!==page.url()),[url])
+    const mobile=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:gecko ? undefined : true,reducedMotion:'reduce'})
     mobile.on('pageerror',e=>errors.push(e.message))
     await mobile.goto(url)
     await mobile.locator('.skip').press('Enter')
