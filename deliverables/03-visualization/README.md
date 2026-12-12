@@ -1,6 +1,6 @@
 # How high is an orbit?
 
-**D3 • M4 review edition** · [Open the offline edition](index.html) · [Browser captures](review/) · [Scientific definitions](../../docs/project/methodology.md) · [Evidence register](../../results/evidence/claims.csv)
+**D3 • M5–M6 report edition** · [Open the offline edition](index.html) · [Browser captures](review/) · [Scientific definitions](../../docs/project/methodology.md) · [Evidence register](../../results/evidence/claims.csv)
 
 Download or open **index.html** locally in a modern browser with JavaScript enabled. GitHub's file viewer shows source. The single file contains all SVG, styles, data and logic. Only outgoing source links need the internet. This is a review copy. No public deployment.
 
@@ -75,5 +75,7 @@ npm run browser
 - [Browser test](tests/browser.cjs) checks the loopback and file routes, requests, errors, probes, linked shading, counts, endpoint constraints, presets, empty results, reverse drags, switches, keyboard and emulated touch, motion preference, details, yearly and crossing values, and disabled JS and malformed-data notices. It examines widths 320, 390, 600, 741, 768, 1024 and 1366 CSS pixels. Two axe scans cover the filtered desktop state and narrow expanded tables.
 - On 12 December 2026, Chrome 158.0.8127.108 and Edge 159.0.4402.55 passed locally on Windows. The two scans in each run reported zero violations. The captures are from headless Chrome at 1366 × 960 and 390 × 844. Visual review caught overlapping omission labels. Moving the filtered label to the chart margin kept the full outline visible. Review also exposed a risk of changing a selection while pointing towards the explore link. Hover now previews separately.
 - These tests use Chromium. No physical phone, Safari, Firefox, screen reader session or audience study. Automated checks cannot establish comprehension or full accessibility. Narrow layouts trade simultaneous comparison for readable axes. Tiny spans and very small bars may occupy less than a pixel. Exact tables remain available. On a phone the two edge menus are more precise than a drag.
+
+After independent M4 approval, the report edition clarifies the shared-use question, defines the object types, keys the preview and selection separately, identifies the project team and links to the repository copy of ESA issue 10.1 and the current Kepler page. Attribution follows the four-page March proposal and the course index. The earlier Chrome and Edge checks describe M4. Chrome was rerun for the refreshed captures. Embedded analytical JSON is unchanged.
 
 The work is AI-assisted and awaits student review. The [checkpoint](../../docs/project/status.md) records scientific and course limitations.

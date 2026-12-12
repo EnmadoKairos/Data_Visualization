@@ -27,7 +27,7 @@
   <div>
     <div class="label">Low Earth orbit <i></i> 05 October 2026</div>
     <h1>How high is<br> <em>an orbit?</em></h1>
-    <p>Which heights look most crowded in low Earth orbit? Each path has a lowest and a highest point. What do we miss when we plot just one height?</p>
+    <p>Keeping low Earth orbit usable means sharing it with objects already there. Which heights look most crowded, and what do we miss when we plot just one height per orbit?</p>
   </div>
   <figure><!-- graphic --><figcaption>Schematic · orbit exaggerated for clarity</figcaption></figure>
 </div>
@@ -35,10 +35,10 @@
 <section class="wrap" id="peaks">
   <h2><span>01</span> Where the midpoints gather</h2>
   <p>Take the height halfway between the two extremes. One 100 km band holds three in five payload midpoints. The debris peak sits higher and holds only one in four.</p>
-  <p class="note">Shares of each population entirely below 2,000 km · All payload operating statuses included</p>
+  <p class="note">Payloads are objects sent up to perform a task, including satellites that have since stopped working. Debris includes fragments and other discarded objects. Each chart shows shares of its own group entirely below 2,000 km.</p>
   <div class="pair" id="profiles"></div>
   <div class="readout"><span id="probe" aria-live="polite"></span><a id="take" href="#band">Explore this band ↓</a></div>
-  <p class="note">Point to inspect a band (dashed box). Click, tap or use the arrow keys to select it in the explorer (gold strip).</p>
+  <p class="note"><span class="key preview"></span>Point to preview a band. <span class="key selection"></span>Click, tap or use the arrow keys to select it. Moving the pointer alone keeps your selection.</p>
   <details><summary>Exact midpoint counts by altitude</summary><div id="bins"></div></details>
 </section>
 <div class="wash">
@@ -81,7 +81,7 @@
   <h2><span>04</span> A line at 2,000 km</h2>
   <p>Across all object types, <strong>28,340</strong> paths stay below 2,000 km. Another <strong>2,483</strong> cross that boundary. Count every path that reaches below the line and the total becomes <strong>30,823</strong>.</p>
   <div id="crossing"></div>
-  <p>Debris adds the most objects. Rocket bodies change the most in proportion to their starting count. Of the 597 that cross, just 31 have a midpoint below the line.</p>
+  <p>Debris adds the most objects. Rocket bodies, the stages left behind by launch vehicles, show the largest proportional increase. Of the 597 that cross, just 31 have a midpoint below the line.</p>
   <p class="note">The dark lines show percentage increases on a shared 0–100% scale. A further 806 candidates lack usable, unflagged heights. They remain outside both counts.</p>
   <details id="model"><summary>Model · How long do crossing rocket bodies spend below the line?</summary>
     <p>For each of those 597 rocket bodies, estimate the share of one period below 2,000 km. The median is <strong>5.18%</strong>. For 473 it’s less than a tenth. A path can briefly dip into low Earth orbit and still count as one full crossing.</p>
@@ -89,7 +89,7 @@
     <details><summary>Time estimates by five percentage points</summary><div id="time-data"></div></details>
     <p>Assume a spherical Earth of radius 6,378 km and two bodies moving under gravity alone. An object moves faster near perigee. To account for that, use Kepler’s equation to convert a height threshold to a fraction of a period.</p>
     <p class="note">With midpoint m, half-span b and threshold h between the endpoints, take E = arccos((m − h) / b) and e = b / (6,378 + m), with heights in km. The fraction below h is (E − e sin E) / π. Use zero at or below perigee and one at or above apogee. For a circle count only heights strictly below h. Subtract the fractions at two edges for a band and average over objects for a population mean.</p>
-    <p class="note">This model ignores drag, manoeuvres, other forces and differences in observation dates. Extreme apogees make the approximation especially uncertain. These are idealised periods. Actual time spent in a region is unobserved. <a href="https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/elliptical-orbits.html">Kepler’s equation and elliptical orbits</a></p>
+    <p class="note">This model ignores drag, manoeuvres, other forces and differences in observation dates. Extreme apogees make the approximation especially uncertain. These are idealised periods. Actual time spent in a region is unobserved. <a href="https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/elliptical-orbits/">Kepler’s equation and elliptical orbits</a></p>
   </details>
 </section>
 
@@ -112,12 +112,12 @@
     <div><h3>Reading the heights</h3>
     <p>For lowest height p, highest height a and a band from L up to U, staying requires p ≥ L and a &lt; U. The midpoint test is L ≤ (p + a) / 2 &lt; U. Reaching requires p &lt; U and a ≥ L. The midpoint is a geometric summary. Different band edges can move a peak.</p>
     <p>Rank rows sort by midpoint and then catalogue number. Each of the three heights is summarised separately in each hundredth of the ranking. A line need not describe any one object.</p>
-    <p>ESA’s <a href="https://www.sdo.esoc.esa.int/environment_report/">Space Environment Report</a>, issue 10.1, 8 September 2026, pp. 22 and 27–28, distinguishes entry counts from time weighting. ESA uses its own regional definitions. No ESA time series is combined with this snapshot.</p>
+    <p>ESA’s <a href="https://github.com/EnmadoKairos/Data_Visualization/blob/2ca66a0ea5e8a725f26ad3a2604080315a0577c6/data/raw/esa/Space_Environment_Report_2026.pdf">Space Environment Report</a>, issue 10.1, 8 September 2026, pp. 22 and 27–28, distinguishes entry counts from time weighting. ESA uses its own regional definitions. No ESA time series is combined with this snapshot.</p>
     <p><a href="https://github.com/EnmadoKairos/Data_Visualization/tree/implementation/orbital-congestion/results/evidence">Tables and evidence register</a> · <a href="https://github.com/EnmadoKairos/Data_Visualization/blob/implementation/orbital-congestion/docs/project/methodology.md">Full methodology</a></p></div>
   </div>
 </section>
 </main>
-<footer class="wrap">Orbital Atlas · MSc Data Visualization <a href="#top">Back to top ↑</a></footer>
+<footer class="wrap"><div>Andrea Sanfilippo &amp; Caterina Tettamanti<br>Data Visualisation · MSc Data Science · 2025/26<br>AI-assisted analysis, design and implementation</div> <a href="#top">Back to top ↑</a></footer>
 <noscript><p class="notice">Enable JavaScript for the charts and band explorer. The article and counting rules are available without it.</p></noscript>
 <p id="error" class="notice" hidden>Charts unavailable. Reopen the complete offline edition. The methods and article remain available.</p>
 <script type="application/json" id="evidence"><!-- data --></script>

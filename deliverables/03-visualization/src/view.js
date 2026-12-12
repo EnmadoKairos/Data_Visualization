@@ -95,7 +95,7 @@ function probe(i) {
     plot.setAttribute('aria-valuetext',label+', '+value)
     return `<span class="${k}">${value}</span>`
   })
-  $('probe').innerHTML = `<strong>${label}</strong>` + values.join('')
+  $('probe').innerHTML = `<strong>Preview · ${label}</strong>` + values.join('')
 }
 
 function drawRank(k) {

@@ -63,6 +63,11 @@ section>p:not(.note,.closing) {font-size:19px}
 #band:focus {outline:0}
 .readout,.controls,.tools {border-block:1px solid var(--rule); padding:14px 0; gap:16px; flex-wrap:wrap; margin:20px 0 12px}
 .readout {font-size:16px}
+.key {display:inline-block; width:15px; height:15px; vertical-align:-2px; margin-right:6px}
+.preview {border:1.5px dashed var(--ink)}
+.selection {background:var(--band); border:1px solid #856e31; margin-left:12px}
+footer {gap:16px}
+footer a {white-space:nowrap}
 #probe {display:flex; flex-wrap:wrap; gap:4px 20px}
 .readout a {font-weight:bold}
 details {margin-top:22px; border-top:1px solid var(--rule)}
