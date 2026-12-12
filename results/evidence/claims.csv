@@ -1,0 +1,2 @@
+claim_id,status,analytical_question,statement,source_snapshot,population,numerator_or_statistic,denominator,filters,units,definition_version,artifact_path,reproduction_command,caveat,sensitivity_check,used_in,review_status
+B01,validated,How many distinct keys overlap?,All unique UCS NORAD keys occur in SATCAT,UCS 2023-05-01 and SATCAT 2026-10-05,UCS distinct valid IDs,7551,7551,positive integer intersection,IDs,M0,results/audit/summary.json#join_diagnostic,python -m src.data.audit,Overlap alone cannot establish identity,Compare designators in M1,none,agent checked

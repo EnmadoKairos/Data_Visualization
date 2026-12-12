@@ -24,3 +24,7 @@ Use this file to record decisions that may matter later for the final written re
 - Prioritize original, question-driven EDA and considered visual/editorial choices, not novelty for its own sake. Natural, specific, student-reviewable English; no fabricated human experiences or process history.
 - Both v0.2 audit CI runs passed (links in status.md). Scientific interpretation of audit results remains pending.
 - Added roadmap, editorial charter, evidence register protocol and agent launch brief. Optional research avenues are hypotheses, not approved findings or mandatory scope expansion. No scientific mapping, external source or implementation framework selected in this commit.
+
+## M0 • 2026-12-12 • baseline b893455
+
+Preserve snapshot bytes across checkouts with Git text conversion disabled for raw files. Run from a compatible scientific Python environment after the system interpreter failed imports. Audit overlap B01 hides nine excess UCS rows. Defer matching until duplicate content and cross-source identifiers have been checked. Keep the full audit JSON local and version compact evidence.

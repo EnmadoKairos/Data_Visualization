@@ -1,0 +1,3 @@
+data/raw/** -text
+results/evidence/** text eol=lf
+results/evidence/*.png binary
