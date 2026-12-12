@@ -6,3 +6,7 @@ Run the [root commands](../README.md) to regenerate evidence. [claims.csv](evide
 - M2 via `python -m src.data.build_master` generates reconciliation.json, partition.csv, composition.csv, altitude.csv, owner_payload.csv, sensitivity.csv and annual_events.csv. [Counting rules](../docs/project/methodology.md) and [local files](../data/processed/README.md).
 
 The coverage plot uses Pillow's bundled default font. Use the tested version to reproduce its bytes. No object-level exports, external source copies or private credentials belong in evidence/.
+
+## M3 review
+
+After the M2 commands, run `python -m src.research.discovery` and `python -m src.research.figures`. The [13 CSVs and three figures](evidence/m3/) are explained in the [output dictionary](../docs/project/methodology.md) and [concept comparison](../docs/project/m3-review.md). Run `python -m src.data.verify_images` in a Git checkout to compare all four PNGs to the committed pixels. The historical M2 evidence is retained. The additive parameter_states.csv records the M2 correction by source, status flag and measurement state.

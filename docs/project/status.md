@@ -1,6 +1,6 @@
-# M2 review checkpoint • 12 December 2026
+# M3 review checkpoint • 12 December 2026
 
-**M0–M2 complete. Await student review before M3.** D1 is preserved. No substantive editorial exploration, site, exam reports, slides or submission were undertaken. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
+**M0–M3 complete. Stop for student review.** [Discoveries and concept comparison](m3-review.md) · [D2 working notes](../../deliverables/02-technical-report/m3-notes.md). D1 is preserved. No website, final reports or submission. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
 
 ## M0 — 0cd2f1b
 
@@ -16,7 +16,7 @@ Replaced the template with [the builder](../../src/data/build_master.py). The [f
 
 Executed all five [root commands](../../README.md#run-locally) using the existing runtime. The final 19 tests passed locally and in a clean single-branch clone of 5e89311. Verified matching SHA-256 for 18 files across builds (audit JSON, four local CSVs, manifest, five generated M1 and seven generated M2 evidence files). Tracked evidence regenerated with no changes. The first hash comparison also included the manually maintained claims register, which was being edited and had local line-ending differences. Excluded it from generated-file comparison and checked separately. No fresh package installation or remote CI result is implied.
 
-## Next review
+## Original M2 review questions (superseded below)
 
 - Review strict containment, the element-flag exclusion and ±1-day linkage tolerance. They are documented, reversible recommendations. No new input required for the proposed snapshot work.
 - M3 candidates only. Test whether crossing orbits change the apparent role of rocket bodies, whether midpoint bins conceal broad excursions, and whether owner comparisons survive uneven element coverage. Assess differing status denominators and the time gap to UCS before deciding on a narrative.
@@ -29,3 +29,9 @@ The student approved M2 and authorized M3. The complete local pipeline passed wi
 ## M3 analysis and prototypes • 2026-12-12
 
 Generated 13 compact analytical tables and three PNG studies. Nine new analytical tests passed in isolation. ESA data acquisition is deferred, as explained in [the feasibility review](esa-feasibility.md). Next finish the register, review editorial direction and verify the full clean pipeline.
+
+## M3 closed • 12 December 2026
+
+At 52f82d9 the full [GitHub run](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/49011062400) succeeded. The working checkout and a fresh single-branch clone passed 29 tests and all eight root commands. Compared 35 generated files byte for byte on Windows (the original 18, one additional measurement-state table, 13 M3 tables and three PNGs). CI regenerated the data under CPython 3.12.16 on Ubuntu with the same direct dependencies and compared all four decoded images. The [claims register](../../results/evidence/claims.csv) has 47 entries including three exploratory figures.
+
+Recommend concept A and keep B as a short boundary example. The main open choice is whether modeled time earns space in the public narrative. It is optional and cannot establish actual instantaneous presence. [ESA access](esa-feasibility.md) did not support importing an aligned historical series. No new external data, attribution assumptions, release, site or final exam reports. Student review precedes M4. Confirm course AI policy before submission. The analysis, code, figures and working notes were AI-assisted.

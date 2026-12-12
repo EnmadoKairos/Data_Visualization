@@ -1,5 +1,5 @@
 # Orbital congestion in Low Earth Orbit
-Data Visualization course project · M2 review checkpoint
+Data Visualization course project · M3 review checkpoint
 
 ## Objective
 Develop a reproducible, web-based explanatory visualization for informed non-specialists about orbital population growth, object composition, altitude concentration and the actors shaping a shared orbital environment. The project communicates observed congestion and its sustainability implications, not modeled collision probabilities.
@@ -30,7 +30,7 @@ Develop a reproducible, web-based explanatory visualization for informed non-spe
 - `tests/`: automated smoke and integrity checks.
 
 ## Run locally
-From the repository root, use Python 3.12 (tested with 3.12.16). Install the narrower tested requirements for M0–M2 in a virtual environment. The broader requirements.txt remains available for notebooks.
+From the repository root, use Python 3.12 (tested with 3.12.16). Install the tested requirements for M0–M3 in a virtual environment. The broader requirements.txt remains available for notebooks.
 
 ```bash
 python -m venv .venv
@@ -41,12 +41,15 @@ python -m src.data.audit
 python -m src.data.quality
 python -m src.data.coverage_plot
 python -m src.data.build_master
+python -m src.research.discovery
+python -m src.research.figures
+python -m src.data.verify_images
 ```
 
-All inputs are local. The audit verifies the manifest and writes results/audit/summary.json. The [source review](docs/project/source-review.md) explains why the raw key overlap needs qualification. Inspect the [M2 rules](docs/project/methodology.md), [evidence register](results/evidence/claims.csv), [tracked aggregates](results/README.md) and [local outputs](data/processed/README.md). Regeneration on the tested environment should give a clean `git diff -- results/evidence`. The claims register is maintained manually.
+All inputs are local. The audit verifies the manifest and writes results/audit/summary.json. The [source review](docs/project/source-review.md) explains why the raw key overlap needs qualification. Inspect the [M2 rules](docs/project/methodology.md), [evidence register](results/evidence/claims.csv), [tracked aggregates](results/README.md) and [local outputs](data/processed/README.md). Regeneration on the reference Windows runtime gives a clean `git diff -- results/evidence`. Other platforms may encode PNGs differently. CI checks table contents and decoded pixels. The claims register is maintained manually.
 
 ## Current status
-M0–M2 are complete and awaiting [review](docs/project/status.md). Canonical files are regenerated locally. D1 remains historical. Editorial selection, D2 (technical report, maximum 10 pages), D3 (interactive web visualization) and D4 (written process report only) remain future work.
+M0–M3 are complete. Read the [M3 editorial review and figures](docs/project/m3-review.md), [ESA access findings](docs/project/esa-feasibility.md) and [handoff](docs/project/status.md). D1 remains historical. D2 has working notes only. D3 and written D4 have not been implemented.
 
 ## Source material
 This repository is public at the time of reorganization. Course documents are represented by attributed, paraphrased study notes; original lecture PDFs remain with the course materials. The three pre-existing raw files retain their original bytes.
