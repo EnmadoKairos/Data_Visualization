@@ -70,7 +70,7 @@ def process_checks(doc):
         for value in values:
             assert re.search(r'(?<!\d)'+re.escape(str(value))+r'(?!\d)', text), (i, value)
 
-    assert [len(p.images) for p in doc.pages] == [1, 0, 1, 2, 1, 1, 1, 0]
+    assert [len(p.images) for p in doc.pages] == [1, 0, 1, 2, 2, 1, 1, 0]
     q = json.loads((DATA / 'quality.json').read_text())
     check(2, q['catalog_launch_dates_fengyun_prefix']['1999-05-10'],
           q['independent_checks_after_exact_repeats']['not_payload'])
@@ -81,6 +81,8 @@ def process_checks(doc):
                      if int(r['upper'])-int(r['lower']) == 100))
         r = row('m3/contrasts', kind=k, rule='primary')
         check(5, r['whole'], r['midpoint'], r['touches'])
+    group = row('m3/ribbons', kind='debris', slice='49')
+    check(4, int(group['slice']) + 1, group['n'], group['midpoint_km'])
     check(5, int(r['midpoint'])-int(r['whole']), int(r['touches'])-int(r['midpoint']))
     r = row('m3/contrasts', kind='payload', rule='no_starlink')
     rb = row('m3/boundary', kind='rocket_body')

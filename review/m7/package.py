@@ -35,7 +35,7 @@ def main():
     if not check:
         with zipfile.ZipFile(ARCHIVE, 'w') as archive:
             for name, source in FILES.items():
-                entry = zipfile.ZipInfo(name, date_time=(2026, 12, 12, 0, 0, 0))
+                entry = zipfile.ZipInfo(name, date_time=(2026, 12, 22, 0, 0, 0))
                 entry.create_system = 0
                 entry.external_attr = 32
                 archive.writestr(entry, source.read_bytes())

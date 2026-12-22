@@ -47,6 +47,18 @@ jobs:
           python deliverables/02-technical-report/figures.py
           git diff --exit-code --stat -- deliverables/02-technical-report/figures
           python deliverables/reports.py --check
+      - name: Recount records and verify the examination archive
+        run: |
+          python review/m7/recount.py
+          python review/m7/package.py --check
+          unzip -q deliverables/candidate/Orbital-Atlas.zip -d "$RUNNER_TEMP/atlas"
+      - name: Test the extracted article in Chrome and Firefox
+        working-directory: deliverables/03-visualization
+        run: |
+          article="$RUNNER_TEMP/atlas/D3-Orbital-Atlas.html"
+          BROWSER_PATH="$(command -v google-chrome)" node tests/browser.cjs "$article"
+          node node_modules/playwright/cli.js install firefox
+          ENGINE=firefox node tests/browser.cjs "$article"
       - uses: actions/upload-artifact@v4
         with:
           name: raw-data-audit
