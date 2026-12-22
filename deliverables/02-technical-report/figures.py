@@ -72,20 +72,24 @@ def coverage():
     statuses = {r["group"]: r for r in read("m3/status", dimension="launch_decade")}
     assert sum(int(x["rows"]) for x in rows) == 34907
     assert sum(int(x["n"]) for x in statuses.values()) == 17470
-    g.label(0, 10, "Launch", INK, bold=True)
-    for x, label, col in [(57, "RCS missing", GRAY), (194, "Geometry excluded", RUST),
-                          (332, "Status unknown", TEAL)]:
-        g.label(x, 10, label, col, 10, bold=True)
+    g.label(0, 10, "Launch", INK, 9.5, bold=True)
+    g.label(82, 10, "Earth n", INK, 9.5, "right", bold=True)
+    g.label(337, 10, "LEO PAY n", INK, 9, "right", bold=True)
+    for x, label, col in [(94, "RCS missing", GRAY), (190, "Geometry excl.", RUST),
+                          (349, "Status unknown", TEAL)]:
+        g.label(x, 10, label, col, 9.5, bold=True)
     for i, r in enumerate(sorted(rows, key=lambda a: a["value"])):
         y = 28+16*i
         g.label(0, y, r["value"]+"s", INK)
         z = statuses[r["value"]]
-        for x, fraction, col in [(57, int(r["missing_rcs"])/int(r["rows"]), GRAY),
-                                 (194, 1-int(r["clear_geometry"])/int(r["rows"]), RUST),
-                                 (332, int(z["unknown"])/int(z["n"]), TEAL)]:
-            g.rect(x, y-7, 83, 7, "#edf0ef")
-            g.rect(x, y-7, fraction*83, 7, col)
-            g.label(x+126, y, f"{fraction:.1%}", INK, 9.2, "right")
+        g.label(82, y, f"{int(r['rows']):,}", INK, 9.2, "right")
+        g.label(337, y, f"{int(z['n']):,}", INK, 9.2, "right")
+        for x, end, fraction, col in [(94, 182, int(r["missing_rcs"])/int(r["rows"]), GRAY),
+                                      (190, 278, 1-int(r["clear_geometry"])/int(r["rows"]), RUST),
+                                      (349, 460, int(z["unknown"])/int(z["n"]), TEAL)]:
+            g.rect(x, y-7, 51, 7, "#edf0ef")
+            g.rect(x, y-7, fraction*51, 7, col)
+            g.label(end, y, f"{fraction:.1%}", INK, 9.2, "right")
     g.save()
 
 

@@ -101,3 +101,8 @@ D2 opens with the three catalogue counts and follows the records through the sel
 D4 starts from the conflict between launch and fragmentation dates. Page 5 shows how the three example orbits lead to the catalogue comparison. Using letters for both orbits and interface annotations caused ambiguity in the first proof. Numbered callouts now identify the controls, denominator and reach count. Browser captures come from [run 51126274172](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51126274172). The original artifact upload omitted the hidden screenshot directory, so the workflow now includes the specific PNGs.
 
 The four-file ZIP keeps editable sources and verification material in the repository. The archive checker compares each entry to its source. Chrome and Firefox tests use the extracted HTML. Reader comprehension remains an open evaluation question.
+
+
+## 22 December 2026 · Final editorial corrections
+
+The final audit identified small problems of interpretation and annotation. D2 Figure 2 displays Earth-candidate and contained-payload sample sizes from the existing tables next to their percentage tracks. The accompanying checks now cover all 16 denominators. D3 makes the hypothetical fixed example explicit, uses “Objects” for the group size in the rank tables and connects the first question to shared orbital space. Pages 4 and 6 of D4 place lettered callouts against their intended features using leader lines. The student identified the discovery that launch dates could not reconstruct historical debris populations as the observation that stood out during the project. Page 8 records that feedback without attributing it to the other author. AI assistance remains disclosed. No analytical results, methods or raw data changed.

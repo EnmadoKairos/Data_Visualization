@@ -33,9 +33,11 @@ contains(1, s['leo'], s['ucs_rows'], s['satcat_records'])
 contains(2, s['candidates'], s['classifiable'], *s['regions'].values(),
          q['candidate']['flagged_elements'], one('fields', source='satcat', field='RCS')['blank'])
 for r in read('coverage', dimension='launch_decade'):
+    contains(2, r['rows'])
     for n in (int(r['missing_rcs']), int(r['rows'])-int(r['clear_geometry'])):
         contains(2, f"{n/int(r['rows']):.1%}")
 for r in read('m3/status', dimension='launch_decade'):
+    contains(2, r['n'])
     contains(2, f"{int(r['unknown'])/int(r['n']):.1%}")
 contains(3, *s['ucs_rows_by_reason'].values(), *s['satcat_by_ucs_link'].values(),
          s['ucs_consistent_exact_day'], s['ucs_consistent_no_date_gap_limit'], s['leo_active_no_ucs_key'],

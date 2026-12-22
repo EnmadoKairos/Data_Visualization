@@ -6,9 +6,9 @@ Download or open **index.html** locally in a modern browser with JavaScript enab
 
 ## Reading the comparison
 
-The [three illustrated paths](review/band.png) use hypothetical heights. Only A stays inside the band, A and B have midpoints there and all three reach it. This example stays fixed when the reader edits the catalogue selection. In the [phone view](review/phone-band.png), the explanation follows the diagram. Row 50 in the debris plot summarises 98 records with a median midpoint of 844.75 km. The omission charts label the original and remaining populations separately.
+The [three illustrated paths](review/band.png) use hypothetical heights. Only A stays inside the band, A and B have midpoints there and all three reach it. The visible caption identifies the paths as hypothetical and explains that the example stays at 700–900 km when the reader edits the catalogue selection. The grouped tables name the number of objects in each row. In the [phone view](review/phone-band.png), the explanation follows the diagram. Row 50 in the debris plot summarises 98 records with a median midpoint of 844.75 km. The omission charts label the original and remaining populations separately.
 
-The 92,122-byte article and [browser views](review/) correspond to web revision 6864980. The captures come from [Chrome on GitHub Actions](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51126274172). The browser history below records earlier editions separately.
+The 92,262-byte article and [browser views](review/) correspond to web revision f39fe51. The captures come from [Chrome on GitHub Actions](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51131282085). The browser history below records earlier editions separately.
 
 ## Run in Windows PowerShell
 

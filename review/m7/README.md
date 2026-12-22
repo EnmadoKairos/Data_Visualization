@@ -4,13 +4,13 @@
 
 ## Current package · 22 December 2026
 
-[Package revision a5e155d](https://github.com/EnmadoKairos/Data_Visualization/commit/a5e155d5218ab566ccdb6fd42a6c6aa89d4b7fc7) · [Verification run](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51127905191) · [D3 captures](../../deliverables/03-visualization/review/)
+[D3 revision f39fe51](https://github.com/EnmadoKairos/Data_Visualization/commit/f39fe513f66953986d09d52d767d59d97bee7f3c) · [D3 verification and capture run](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51131282085) · [D3 captures](../../deliverables/03-visualization/review/) · [Branch workflow runs](https://github.com/EnmadoKairos/Data_Visualization/actions/workflows/audit.yml?query=branch%3Aimplementation%2Forbital-congestion)
 
-The article at 6864980 uses the original catalogue aggregates. The new introductory diagram has three hypothetical paths. The detailed row example uses actual catalogue values from [slice 49](../../results/evidence/m3/ribbons.csv), the fiftieth row. The [independent recount](recount.py) reproduced 2,662, 4,669 and 6,688 of 9,825 for the debris example.
+The final editorial pass preserves the original catalogue aggregates, counting rules and report lengths. The visible caption identifies the hypothetical paths and the fixed band. The actual row example comes from [slice 49](../../results/evidence/m3/ribbons.csv). The [independent recount](recount.py) reproduced 2,662, 4,669 and 6,688 of 9,825 for the debris example.
 
-Both reports were built twice with pdfLaTeX on Linux. Checks covered 160 numerical comparisons in D2, the worked examples and image counts in D4, page geometry and 26 link annotations. The 20 GitHub references were checked against repository revisions and paths. The ZIP contains the two PDFs, a single offline HTML file and plain-text instructions. The [manifest](SHA256SUMS) covers the four sources, ZIP and all 17 proofs. The [workflow](../../.github/workflows/audit.yml) checks the committed PDFs, repeats the raw recount and tests the extracted HTML. It does not compile TeX.
+Both reports were built twice with pdfLaTeX on Linux. Checks covered 176 numerical comparisons in D2, including both new denominator columns, the worked examples and image counts in D4, page geometry and 26 link annotations. The refreshed browser captures were inspected with the report annotations. The ZIP contains the two PDFs, a single offline HTML file and plain-text instructions. The [manifest](SHA256SUMS) covers the four sources, ZIP and all 17 proofs. The [workflow](../../.github/workflows/audit.yml) checks the committed PDFs, repeats the raw recount and tests the extracted HTML. It does not compile TeX.
 
-Run 51127905191 passed on a fresh checkout. The 33 Python tests and four Node tests passed, including comparisons for 20,100 ranges per population. The workflow reproduced the evidence, article and seven print panels. The independent recount, report and archive checks passed. Chrome 159 and Firefox 162 opened the extracted article directly and on a loopback server. Both passed keyboard, touch emulation and responsive layout checks. Axe reported zero violations in the filtered desktop and expanded 320 px states in both browsers.
+The previous [package at a5e155d](https://github.com/EnmadoKairos/Data_Visualization/commit/a5e155d5218ab566ccdb6fd42a6c6aa89d4b7fc7) passed [run 51127905191](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51127905191). The article revision at f39fe51 passed run 51131282085, including 33 Python tests, four Node tests, comparisons over 20,100 ranges per population and extracted HTML tests in Chrome 159 and Firefox 162. Axe found no violations in the two tested states in either browser. The current manifest supersedes the earlier package.
 
 The students still need to confirm attribution, the course rules for AI assistance, source permissions and submission arrangements. Automated browser checks leave human comprehension and screen-reader experience untested.
 
@@ -45,7 +45,7 @@ The [suite](../../deliverables/03-visualization/tests/browser.cjs) passed on hea
 
 ## Reproduce from a fresh checkout
 
-Use PowerShell 7 from a clean clone of the implementation branch. Use a5e155d for the 22 December package or f049b97 for the earlier review. Have Python 3.12, pdfLaTeX, Node and local Chrome on the machine. Select a different Chromium executable with `BROWSER_PATH` if needed. Install Firefox once with the Playwright command below. Inputs are local after dependency installation.
+Use PowerShell 7 from a clean clone of the implementation branch. Use the current implementation branch for the final candidate or f049b97 for the historical 12 December review. Have Python 3.12, pdfLaTeX, Node and local Chrome on the machine. Select a different Chromium executable with `BROWSER_PATH` if needed. Install Firefox once with the Playwright command below. Inputs are local after dependency installation.
 
 ```powershell
 python -m venv .venv

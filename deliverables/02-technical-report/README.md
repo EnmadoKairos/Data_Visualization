@@ -2,7 +2,7 @@
 
 [Compiled report](D2.pdf) · [LaTeX source](D2.tex) · [Vector panels](figures/) · [Register](../../results/evidence/claims.csv)
 
-Nine A4 pages including all figures, tables and references. D1 is the historical student proposal. [Early notes](m3-notes.md) retain their original scope. The report links to analytical revision 6864980. Page 2 follows the selection from 70,882 catalogue records to 28,340 contained objects. AI assistance is disclosed on the final page. Student review is pending.
+Nine A4 pages including all figures, tables and references. D1 is the historical student proposal. [Early notes](m3-notes.md) retain their original scope. The report links to analytical revision f39fe51. Page 2 follows the selection from 70,882 catalogue records to 28,340 contained objects and gives the denominators for each decade’s coverage percentages. AI assistance is disclosed on the final page. Student review is pending.
 
 ## Build
 
@@ -17,7 +17,7 @@ pdflatex -no-shell-escape -halt-on-error D2.tex
 python verify.py
 ```
 
-Figure generation uses only the compact tables, and is optional when using the checked-in panels. PDF text checks compare 160 expected values on the relevant pages, including figure labels. Presence checks complement manual review of placement and interpretation. They cannot establish that every sentence is true.
+Figure generation uses only the compact tables, and is optional when using the checked-in panels. PDF text checks compare 176 expected values on the relevant pages, including figure labels. Presence checks complement manual review of placement and interpretation. They cannot establish that every sentence is true.
 
 ## Rubric and evidence map
 

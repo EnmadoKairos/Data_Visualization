@@ -47,7 +47,7 @@ $a<2{,}000$ & $p<2{,}000\leq a$ & $p\geq2{,}000$\\\bottomrule
 The selection requires finite perigee and apogee heights $0<p\leq a$. Of 801 candidates with an NEA warning (elements unavailable [1]), 327 also lack a height. Five more lack a height without a warning. Checking missing pairs first avoids counting those 327 twice. The 806 unresolved cases remain outside the altitude analysis. Even an unflagged pair may be out of date.
 
 \head{Coverage by launch decade}
-\panel{coverage}{Fig. 2}{Each track runs from 0 to 100\% within its launch decade. The first two columns use Earth candidates. The last uses only contained payloads. The 1950s include nine candidates and just one contained payload. First and last decades are partial.}
+\panel{coverage}{Fig. 2}{Each track runs from 0 to 100\%. Earth n is the denominator for missing RCS and geometry exclusions. LEO PAY n counts contained payloads, the denominator for unknown status. First and last decades are partial.}
 
 Radar cross section (RCS, m$^2$) is blank for 37,951 catalogue rows. The last launch date with a value is 18 April 2017. All 17,431 candidates launched in the 2020s lack RCS, although most have usable heights. Requiring RCS would therefore exclude the entire 2020s cohort. The file cannot establish the reason for the cutoff, and radar response alone would be a poor substitute for mass.
 
@@ -127,7 +127,9 @@ The 400--500 km band contains 60.2\% of payload midpoints. Including flagged hei
 Of 10,511 payload midpoints at 400--500 km, 9,636 have names starting with \texttt{STARLINK-}. Removing all such names leaves 875 of 6,322 there. The peak moves to 500--600 km. The debris groups use the first eight characters of each launch designator. Omitting the largest group, \texttt{1999-025}, leaves 3,089 of 7,519 in the two-bin range. The peak drops to 700--800 km. Even without the five largest groups, 1,832 of 5,318 remain in the range. A launch association cannot establish when a piece broke away.
 
 \head{Owner codes and coverage}
-Geometry exclusions affect 763 of 18,358 US-coded candidates (4.16\%) and 43 of 16,549 others (0.26\%). Admitting flagged valid pairs adds 375 contained records, including 350 US-coded payloads. The US share of payloads moves only from 72.9\% to 73.4\%. Omitting the prefix instead gives 25.1\%. Across owner labels, concentration $H=\sum_i s_i^2$, with $s_i$ the share for code $i$, falls from 0.545 to 0.165. The baseline includes 130 unresolved TBD labels.
+Geometry exclusions affect 763 of 18,358 US-coded candidates (4.16\%) and 43 of 16,549 others (0.26\%). Admitting flagged valid pairs adds 375 contained records, including 350 US-coded payloads. Despite this imbalance, the US share of payloads changes little, from 72.9\% to 73.4\%.
+
+Omitting the name prefix has a much larger effect on that share, reducing it to 25.1\%. Concentration across owner labels, measured as $H=\sum_i s_i^2$ with $s_i$ the share for code $i$, also falls from 0.545 to 0.165. The baseline includes 130 unresolved TBD labels.
 
 The independent UCS count excludes repeated copies and ambiguous identifiers and uses the workbook's own LEO labels. It gives 3,938 of 6,754 eligible LEO entries to the USA/SpaceX label pair. Those fields combine country and operator/owner labels. The 2026 codes mix countries and organisations. Neither measure establishes responsibility for debris.
 
@@ -189,10 +191,10 @@ At each reference date ESA counts objects whose orbits lie in or intersect the p
 
 For the 9,825 debris records, the mean of $F(900)-F(700)$ is 46.6\% of a modelled period. That figure is close to the 47.5\% of midpoints inside the band. An orbit centred inside can spend part of its period outside, while an orbit centred elsewhere may enter briefly. These contributions largely offset one another in this example. In total, 68.1\% reach the band, including 2,019 records with midpoints outside it.
 
-The visualization therefore opens with equal-width bins, keeps the midpoint visible while revealing the endpoints, and lets the reader compare the three counts for one interval. The model stays optional. The comparison can identify which altitude ranges deserve further investigation. It cannot determine physical density, simultaneous presence, collision probability or the population below detection thresholds.
+The visualization therefore opens with equal-width bins, keeps the midpoint visible while revealing the endpoints, and lets the reader compare the three counts for one interval. The model stays optional. For monitoring shared orbital regions, the count depends on what qualifies as presence. The reach rule identifies more paths to investigate, while the midpoint remains useful for comparing typical heights. Neither can determine physical density, simultaneous presence, collision probability or the population below detection thresholds.
 
 \head{Reproducing the investigation}
-The \href{\snapshot}{analytical and web revision 6864980} records the inputs, configuration and analytical code. Use Python 3.12.16 with the pinned scientific dependencies. Run the root README sequence from \texttt{src.data.audit} through \texttt{src.research.web}. The audit verifies the three raw hashes. The master build writes an object table and a separate UCS linkage ledger, with original fields, row references and derived selection flags. No live query enters the counts.
+The \href{\snapshot}{analytical and web revision f39fe51} records the inputs, configuration and analytical code. Use Python 3.12.16 with the pinned scientific dependencies. Run the root README sequence from \texttt{src.data.audit} through \texttt{src.research.web}. The audit verifies the three raw hashes. The master build writes an object table and a separate UCS linkage ledger, with original fields, row references and derived selection flags. No live query enters the counts.
 
 Print panels are regenerated by \texttt{figures.py} in the technical report directory. Page footers refer to the \href{\rooturl/tree/implementation/orbital-congestion/results/evidence}{evidence register and compact tables}. Tests independently count raw records and compare all 20,100 selectable bands per population against the web implementation. These checks cover arithmetic and code consistency. They cannot correct catalogue omissions.
 
