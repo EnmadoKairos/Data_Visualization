@@ -220,7 +220,7 @@ function setup() {
   const ranges = profile('payload').map((_,i) => fmt(i*100)+'–'+fmt(i*100+100))
   $('bins').innerHTML = table('Midpoint records by altitude', ['km','Payloads','Debris'],
     ranges.map((b,i) => [b,...types.map(k => fmt(profile(k)[i]))]),true)
-  both('rows',k => table(names[k]+' · medians in km',['Rank','Low','Mid','High','Rows'],
+  both('rows',k => table(names[k]+' · medians in km',['Rank','Low','Mid','High','Objects'],
     data[k].rows.map((r,i) => [i+1,...r.map(fmt)]),true))
   both('omissions', k => table(names[k]+' · midpoint records',['km','All','Omit '+labels[k]],
     ranges.map((b,i) => [b,fmt(profile(k)[i]),fmt(data[k].kept[i])]),true))

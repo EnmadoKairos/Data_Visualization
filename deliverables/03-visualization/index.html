@@ -216,7 +216,7 @@ footer {border-top:1px solid var(--ink); padding:20px 0 40px}
   <div>
     <div class="label">Low Earth orbit <i></i> SATCAT · 5 Oct 2026</div>
     <h1>How high is<br> <em>an orbit?</em></h1>
-    <p>A satellite can circle Earth at nearly the same height. A fragment of debris can travel hundreds of kilometres up and down. Where should each appear on an altitude chart?</p>
+    <p>A satellite can circle Earth at nearly the same height. A fragment of debris can travel hundreds of kilometres up and down. To count the objects that use a shared region of space, which height should represent each orbit?</p>
   </div>
   <figure><svg class="orbit" viewBox="0 0 510 298" role="img" aria-labelledby="sketch">
 <title id="sketch">Schematic ellipse around Earth. Perigee is the lowest altitude, apogee the highest. The eccentricity is exaggerated.</title>
@@ -288,8 +288,8 @@ footer {border-top:1px solid var(--ink); padding:20px 0 40px}
       <path d="M162 41H246 M120 73H240 M90 105H174" stroke="var(--clay)" stroke-width="3"/>
       <g fill="var(--ink)"><circle cx="204" cy="41" r="4.5"/><circle cx="180" cy="73" r="4.5"/><circle cx="132" cy="105" r="4.5"/></g>
     </svg>
-    <figcaption><strong>Three example orbits</strong>Each line runs from the lowest to the highest altitude in km. The dot is halfway along it.<br>
-      Only <b>A</b> stays inside the gold band. <b>A and B</b> have a midpoint inside. <b>All three</b> reach it, even C, whose midpoint is at 670 km.</figcaption>
+    <figcaption><strong>Three hypothetical orbits</strong>Each line runs from the lowest to the highest altitude in km. The dot is halfway along it.<br>
+      Only <b>A</b> stays inside the gold band. <b>A and B</b> have a midpoint inside. <b>All three</b> reach it, even C, whose midpoint is at 670 km. The example stays at 700–900 km when you change the catalogue selection below.</figcaption>
   </figure>
   <h3>Explore the catalogue</h3>
   <p class="note">The plots below group orbits by midpoint, from lowest to highest. Each row represents about 1% of a group. <strong id="rank-example"></strong></p>
@@ -618,7 +618,7 @@ function setup() {
   const ranges = profile('payload').map((_,i) => fmt(i*100)+'–'+fmt(i*100+100))
   $('bins').innerHTML = table('Midpoint records by altitude', ['km','Payloads','Debris'],
     ranges.map((b,i) => [b,...types.map(k => fmt(profile(k)[i]))]),true)
-  both('rows',k => table(names[k]+' · medians in km',['Rank','Low','Mid','High','Rows'],
+  both('rows',k => table(names[k]+' · medians in km',['Rank','Low','Mid','High','Objects'],
     data[k].rows.map((r,i) => [i+1,...r.map(fmt)]),true))
   both('omissions', k => table(names[k]+' · midpoint records',['km','All','Omit '+labels[k]],
     ranges.map((b,i) => [b,fmt(profile(k)[i]),fmt(data[k].kept[i])]),true))
