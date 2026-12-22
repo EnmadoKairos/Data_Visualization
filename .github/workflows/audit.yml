@@ -55,5 +55,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: orbital-atlas-views
+          include-hidden-files: true
+          if-no-files-found: error
           path: deliverables/03-visualization/.test-output/*.png
           retention-days: 7
