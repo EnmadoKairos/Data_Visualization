@@ -183,6 +183,20 @@ footer {border-top:1px solid var(--ink); padding:20px 0 40px}
 }
 @media(prefers-reduced-motion:reduce) {.interval {transition:none}}
 
+.lesson {display:grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items:center; gap:5%; margin:24px 0 30px; border-block:1px solid var(--rule); padding:18px 0}
+.lesson svg {width:100%; max-width:480px}
+.lesson figcaption {text-transform:none; letter-spacing:normal; text-align:left; font:16px/1.5 Arial,sans-serif; color:var(--ink); max-width:48ch}
+.lesson strong {display:block; color:var(--sea); margin-bottom:6px}
+#band>h3 {margin-bottom:10px}
+.legend:not([hidden]) {display:flex; gap:6px 20px; flex-wrap:wrap; margin:4px 0 12px; font-size:14px}
+.legend i {display:inline-block; width:15px; height:12px; margin-right:6px; border:1.5px solid var(--ink)}
+.legend span+span i {background:currentColor; border-color:currentColor}
+@media(max-width:740px) {
+  .lesson {grid-template-columns:minmax(0,1fr); gap:12px}
+  .lesson figcaption {font-size:15px}
+  .label {letter-spacing:.5px}
+}
+
 </style>
 </head>
 <body id="top">
@@ -200,9 +214,9 @@ footer {border-top:1px solid var(--ink); padding:20px 0 40px}
 <main>
 <div class="hero wrap">
   <div>
-    <div class="label">Low Earth orbit <i></i> 05 October 2026</div>
+    <div class="label">Low Earth orbit <i></i> SATCAT · 5 Oct 2026</div>
     <h1>How high is<br> <em>an orbit?</em></h1>
-    <p>Keeping low Earth orbit usable means sharing it with objects already there. Which heights look most crowded, and what do we miss when we plot just one height per orbit?</p>
+    <p>A satellite can circle Earth at nearly the same height. A fragment of debris can travel hundreds of kilometres up and down. Where should each appear on an altitude chart?</p>
   </div>
   <figure><svg class="orbit" viewBox="0 0 510 298" role="img" aria-labelledby="sketch">
 <title id="sketch">Schematic ellipse around Earth. Perigee is the lowest altitude, apogee the highest. The eccentricity is exaggerated.</title>
@@ -250,9 +264,9 @@ footer {border-top:1px solid var(--ink); padding:20px 0 40px}
 </div>
 
 <section class="wrap" id="peaks">
-  <h2><span>01</span> Where the midpoints gather</h2>
-  <p>Take the height halfway between the two extremes. One 100 km band holds three in five payload midpoints. The debris peak sits higher and holds only one in four.</p>
-  <p class="note">Payloads are objects sent up to perform a task, including satellites that have since stopped working. Debris includes fragments and other discarded objects. Each chart shows shares of its own group entirely below 2,000 km.</p>
+  <h2><span>01</span> Where payloads and debris cluster</h2>
+  <p>Start by giving each orbit one height, halfway between its lowest and highest points. Three in five payload midpoints fall between 400 and 500 km. The largest share for debris is one in four, between 800 and 900 km.</p>
+  <p class="note">Payloads are objects sent up to perform a task, including satellites that have since stopped working. Debris includes fragments and other discarded objects. Each chart uses its own total from the 5 October 2026 catalogue. Only orbits entirely below 2,000 km enter these charts.</p>
   <div class="pair" id="profiles"></div>
   <div class="readout"><span id="probe" aria-live="polite"></span><a id="take" href="#band">Explore this band ↓</a></div>
   <p class="note"><span class="key preview"></span>Point to preview a band. <span class="key selection"></span>Click, tap or use the arrow keys to select it. Moving the pointer alone keeps your selection.</p>
@@ -260,13 +274,30 @@ footer {border-top:1px solid var(--ink); padding:20px 0 40px}
 </section>
 <div class="wash">
 <section class="wrap" id="band" tabindex="-1">
-  <h2><span>02</span> Open up the midpoint</h2>
+  <h2><span>02</span> Which orbits reach the same band?</h2>
   <p>The altitude difference between perigee and apogee is the orbit’s <strong>span</strong>. The median span is just <strong class="payload">2 km for payloads</strong>. For <strong class="debris">debris it’s 98 km</strong>, almost the width of a bar above.</p>
+  <figure class="lesson">
+    <svg viewBox="0 0 360 148" role="img" aria-label="Three hypothetical orbits. A spans 720 to 860 km, B spans 650 to 850 km and C spans 600 to 740 km. Their midpoints are 790, 750 and 670 km.">
+      <rect x="150" y="23" width="120" height="99" fill="var(--band)"/>
+      <g fill="currentColor" text-anchor="middle" font-size="13">
+        <text x="210" y="16" font-weight="bold">700–900 km</text>
+        <text x="14" y="46">A</text><text x="14" y="78">B</text><text x="14" y="110">C</text>
+        <text x="30" y="140">500</text><text x="90" y="140">600</text><text x="150" y="140">700</text><text x="210" y="140">800</text><text x="270" y="140">900</text><text x="330" y="140">1,000</text>
+      </g>
+      <path d="M30 122H330 M30 119v6 M90 119v6 M150 119v6 M210 119v6 M270 119v6 M330 119v6" stroke="var(--muted)" fill="none"/>
+      <path d="M162 41H246 M120 73H240 M90 105H174" stroke="var(--clay)" stroke-width="3"/>
+      <g fill="var(--ink)"><circle cx="204" cy="41" r="4.5"/><circle cx="180" cy="73" r="4.5"/><circle cx="132" cy="105" r="4.5"/></g>
+    </svg>
+    <figcaption><strong>Three example orbits</strong>Each line runs from the lowest to the highest altitude in km. The dot is halfway along it.<br>
+      Only <b>A</b> stays inside the gold band. <b>A and B</b> have a midpoint inside. <b>All three</b> reach it, even C, whose midpoint is at 670 km.</figcaption>
+  </figure>
+  <h3>Explore the catalogue</h3>
+  <p class="note">The plots below group orbits by midpoint, from lowest to highest. Each row represents about 1% of a group. <strong id="rank-example"></strong></p>
   <div class="tools">
     <div class="switch" role="group" aria-label="Show grouped medians">
       <button id="points" aria-pressed="false">• Midpoints</button><button id="lines" aria-pressed="true">― Intervals</button>
     </div>
-    <span class="note">Each row groups about 1% of one population, ranked from low to high midpoint. Dots mark median midpoints. Lines connect median lowest and highest points.</span>
+    <span class="note">Dots show median midpoints. Lines connect median perigee and apogee heights. The three medians can come from different objects.</span>
   </div>
   <div id="ranks" class="pair"></div>
   <p class="note">Drag across either plot or choose the two edges in 10 km steps. The gold strip marks your band. The plots summarise groups, while the counts use individual records.</p>
@@ -311,13 +342,13 @@ footer {border-top:1px solid var(--ink); padding:20px 0 40px}
 </section>
 
 <section class="wrap" id="history">
-  <h2><span>05</span> More payloads to account for</h2>
+  <h2><span>05</span> Launches in perspective</h2>
   <div class="pair">
-    <div><p>The catalogue links 2,664 payloads to launches in 2016–20 and 14,317 in 2021–25. That’s more than five times as many in the next five years. A single launch can carry many payloads.</p>
-    <p class="note">Here we count all payload records by recorded launch year, including those that later returned and those beyond Earth orbit. The partial year 2026 is left out. This series cannot tell us how many satellites operated or occupied low Earth orbit each year.</p></div>
+    <div><p>How did so many payloads get into orbit? A single launch can carry dozens. Looking at launches to <strong>all destinations</strong>, the catalogue records 2,664 payloads in 2016–20 and 14,317 in 2021–25.</p>
+    <p class="note">Each payload appears in its launch year, even if it later returned to Earth. The file ends partway through 2026, so the chart stops at 2025. Reconstructing the population in low Earth orbit each year would require historical orbits.</p></div>
     <div id="annual"></div>
   </div>
-  <p class="closing">Keeping an altitude band usable means looking beyond the satellites with midpoints there. Which other paths pass through? How long do they stay? An altitude chart can help us ask those questions. Calculating the chance of a collision would also require knowing where objects are along their paths and when.</p>
+  <p class="closing">Back at 700–900 km, a chart of midpoints misses 2,019 pieces of debris whose paths reach the band. To know whether any two objects come close, we would also need their positions at the same time.</p>
 </section>
 <section class="wrap" id="methods">
   <h2>Sources &amp; counting rules</h2>
@@ -408,7 +439,7 @@ function shell(k, id, type, alt) {
     ${type === 'omit' ? `<button aria-pressed="false" id="toggle-${k}">Omit ${labels[k]}</button>` : ''}
     ${type === 'rank' ? `<div class="rankhead"><span>Rank ↓</span><strong id="band-${k}"></strong></div>` : ''}
     <svg id="${id}" class="plot ${type}" ${role} aria-label="${names[k]} · ${alt}"></svg>
-    ${type === 'omit' ? `<p aria-live="polite" id="summary-${k}"></p>` : ''}</div>`
+    ${type === 'omit' ? `<div class="legend" id="legend-${k}" hidden></div><p aria-live="polite" id="summary-${k}"></p>` : ''}</div>`
 }
 
 function drawProfile(k, omit = false) {
@@ -447,6 +478,9 @@ function drawProfile(k, omit = false) {
   const count = sum(bins.slice(lo/100,hi/100))
   const prefix = excluded ? fmt(data[k].n-n) + ' omitted. ' : 'Full group. '
   const read = `${prefix}${fmt(count)} of ${fmt(n)} (${share(count,n)}) at ${band(lo,hi)}. Peak at ${band(peak*100,peak*100+100).replace(' km','\u00a0km')}.`
+  const key = $('legend-'+k)
+  key.hidden = !excluded
+  key.innerHTML = `<span><i></i>Original · ${fmt(data[k].n)}</span><span><i></i>Remaining · ${fmt(n)}</span>`
   $('summary-'+k).textContent = read
   el.setAttribute('aria-label',names[k] + ' midpoint shares. ' + read)
 }
@@ -568,6 +602,8 @@ function setup() {
   both('ranks', k => shell(k,'rank-'+k,'rank','group rank 1 to 100, lowest midpoint first. Median span '+
     (k === 'payload' ? '2' : '98')+' km across individual records. See grouped table below.'))
   both('comparisons', k => shell(k,'omit-'+k,'omit','midpoint shares'))
+  const [, mid, , size] = data.debris.rows[49]
+  $('rank-example').textContent = `Debris row 50, for example, summarises ${fmt(size)} objects with a median midpoint of ${fmt(mid)} km.`
   types.forEach(wire)
   for (const id of ['lo','hi']) {
     for (let h=0; h<=2000; h+=data.step) $(id).add(new Option(fmt(h),h))

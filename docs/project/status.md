@@ -63,3 +63,6 @@ The student reported approval through cc59b30. M7 rechecked the original rubric,
 The clean clone of f049b97 passed a fresh pinned install, 33 Python and four Node tests, the audit and analytical rebuild, seven print panels, both PDF builds, the independent recount, package verification and the Chrome and Firefox suites on extracted HTML. All 65 compared files matched. [Execution details](../../review/m7/README.md) include limitations, hashes and proof links. D2 has nine pages and D4 eight. The [assessment](../../review/m7/assessment.md) addresses every D2–D4 criterion. These are technical and editorial checks by the agent. There was no human usability study.
 
 **Stop at candidate review.** Each student should review the scientific interpretation and individual credit, confirm permitted AI use and disclosure, check source redistribution terms for the existing repository, and confirm the written arrangement and deadline. No additional raw sharing, merge, deployment, email or submission.
+
+## 22 December 2026 · Article revision
+The independent raw recount and all four Node tests passed with the revised article. The next step is report revision and verification of the extracted archive. D1 and the input files remain unchanged.

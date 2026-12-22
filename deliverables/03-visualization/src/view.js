@@ -41,7 +41,7 @@ function shell(k, id, type, alt) {
     ${type === 'omit' ? `<button aria-pressed="false" id="toggle-${k}">Omit ${labels[k]}</button>` : ''}
     ${type === 'rank' ? `<div class="rankhead"><span>Rank ↓</span><strong id="band-${k}"></strong></div>` : ''}
     <svg id="${id}" class="plot ${type}" ${role} aria-label="${names[k]} · ${alt}"></svg>
-    ${type === 'omit' ? `<p aria-live="polite" id="summary-${k}"></p>` : ''}</div>`
+    ${type === 'omit' ? `<div class="legend" id="legend-${k}" hidden></div><p aria-live="polite" id="summary-${k}"></p>` : ''}</div>`
 }
 
 function drawProfile(k, omit = false) {
@@ -80,6 +80,9 @@ function drawProfile(k, omit = false) {
   const count = sum(bins.slice(lo/100,hi/100))
   const prefix = excluded ? fmt(data[k].n-n) + ' omitted. ' : 'Full group. '
   const read = `${prefix}${fmt(count)} of ${fmt(n)} (${share(count,n)}) at ${band(lo,hi)}. Peak at ${band(peak*100,peak*100+100).replace(' km','\u00a0km')}.`
+  const key = $('legend-'+k)
+  key.hidden = !excluded
+  key.innerHTML = `<span><i></i>Original · ${fmt(data[k].n)}</span><span><i></i>Remaining · ${fmt(n)}</span>`
   $('summary-'+k).textContent = read
   el.setAttribute('aria-label',names[k] + ' midpoint shares. ' + read)
 }
@@ -201,6 +204,8 @@ function setup() {
   both('ranks', k => shell(k,'rank-'+k,'rank','group rank 1 to 100, lowest midpoint first. Median span '+
     (k === 'payload' ? '2' : '98')+' km across individual records. See grouped table below.'))
   both('comparisons', k => shell(k,'omit-'+k,'omit','midpoint shares'))
+  const [, mid, , size] = data.debris.rows[49]
+  $('rank-example').textContent = `Debris row 50, for example, summarises ${fmt(size)} objects with a median midpoint of ${fmt(mid)} km.`
   types.forEach(wire)
   for (const id of ['lo','hi']) {
     for (let h=0; h<=2000; h+=data.step) $(id).add(new Option(fmt(h),h))

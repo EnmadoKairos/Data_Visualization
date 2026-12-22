@@ -25,17 +25,17 @@
 <main>
 <div class="hero wrap">
   <div>
-    <div class="label">Low Earth orbit <i></i> 05 October 2026</div>
+    <div class="label">Low Earth orbit <i></i> SATCAT · 5 Oct 2026</div>
     <h1>How high is<br> <em>an orbit?</em></h1>
-    <p>Keeping low Earth orbit usable means sharing it with objects already there. Which heights look most crowded, and what do we miss when we plot just one height per orbit?</p>
+    <p>A satellite can circle Earth at nearly the same height. A fragment of debris can travel hundreds of kilometres up and down. Where should each appear on an altitude chart?</p>
   </div>
   <figure><!-- graphic --><figcaption>Schematic · orbit exaggerated for clarity</figcaption></figure>
 </div>
 
 <section class="wrap" id="peaks">
-  <h2><span>01</span> Where the midpoints gather</h2>
-  <p>Take the height halfway between the two extremes. One 100 km band holds three in five payload midpoints. The debris peak sits higher and holds only one in four.</p>
-  <p class="note">Payloads are objects sent up to perform a task, including satellites that have since stopped working. Debris includes fragments and other discarded objects. Each chart shows shares of its own group entirely below 2,000 km.</p>
+  <h2><span>01</span> Where payloads and debris cluster</h2>
+  <p>Start by giving each orbit one height, halfway between its lowest and highest points. Three in five payload midpoints fall between 400 and 500 km. The largest share for debris is one in four, between 800 and 900 km.</p>
+  <p class="note">Payloads are objects sent up to perform a task, including satellites that have since stopped working. Debris includes fragments and other discarded objects. Each chart uses its own total from the 5 October 2026 catalogue. Only orbits entirely below 2,000 km enter these charts.</p>
   <div class="pair" id="profiles"></div>
   <div class="readout"><span id="probe" aria-live="polite"></span><a id="take" href="#band">Explore this band ↓</a></div>
   <p class="note"><span class="key preview"></span>Point to preview a band. <span class="key selection"></span>Click, tap or use the arrow keys to select it. Moving the pointer alone keeps your selection.</p>
@@ -43,13 +43,30 @@
 </section>
 <div class="wash">
 <section class="wrap" id="band" tabindex="-1">
-  <h2><span>02</span> Open up the midpoint</h2>
+  <h2><span>02</span> Which orbits reach the same band?</h2>
   <p>The altitude difference between perigee and apogee is the orbit’s <strong>span</strong>. The median span is just <strong class="payload">2 km for payloads</strong>. For <strong class="debris">debris it’s 98 km</strong>, almost the width of a bar above.</p>
+  <figure class="lesson">
+    <svg viewBox="0 0 360 148" role="img" aria-label="Three hypothetical orbits. A spans 720 to 860 km, B spans 650 to 850 km and C spans 600 to 740 km. Their midpoints are 790, 750 and 670 km.">
+      <rect x="150" y="23" width="120" height="99" fill="var(--band)"/>
+      <g fill="currentColor" text-anchor="middle" font-size="13">
+        <text x="210" y="16" font-weight="bold">700–900 km</text>
+        <text x="14" y="46">A</text><text x="14" y="78">B</text><text x="14" y="110">C</text>
+        <text x="30" y="140">500</text><text x="90" y="140">600</text><text x="150" y="140">700</text><text x="210" y="140">800</text><text x="270" y="140">900</text><text x="330" y="140">1,000</text>
+      </g>
+      <path d="M30 122H330 M30 119v6 M90 119v6 M150 119v6 M210 119v6 M270 119v6 M330 119v6" stroke="var(--muted)" fill="none"/>
+      <path d="M162 41H246 M120 73H240 M90 105H174" stroke="var(--clay)" stroke-width="3"/>
+      <g fill="var(--ink)"><circle cx="204" cy="41" r="4.5"/><circle cx="180" cy="73" r="4.5"/><circle cx="132" cy="105" r="4.5"/></g>
+    </svg>
+    <figcaption><strong>Three example orbits</strong>Each line runs from the lowest to the highest altitude in km. The dot is halfway along it.<br>
+      Only <b>A</b> stays inside the gold band. <b>A and B</b> have a midpoint inside. <b>All three</b> reach it, even C, whose midpoint is at 670 km.</figcaption>
+  </figure>
+  <h3>Explore the catalogue</h3>
+  <p class="note">The plots below group orbits by midpoint, from lowest to highest. Each row represents about 1% of a group. <strong id="rank-example"></strong></p>
   <div class="tools">
     <div class="switch" role="group" aria-label="Show grouped medians">
       <button id="points" aria-pressed="false">• Midpoints</button><button id="lines" aria-pressed="true">― Intervals</button>
     </div>
-    <span class="note">Each row groups about 1% of one population, ranked from low to high midpoint. Dots mark median midpoints. Lines connect median lowest and highest points.</span>
+    <span class="note">Dots show median midpoints. Lines connect median perigee and apogee heights. The three medians can come from different objects.</span>
   </div>
   <div id="ranks" class="pair"></div>
   <p class="note">Drag across either plot or choose the two edges in 10 km steps. The gold strip marks your band. The plots summarise groups, while the counts use individual records.</p>
@@ -94,13 +111,13 @@
 </section>
 
 <section class="wrap" id="history">
-  <h2><span>05</span> More payloads to account for</h2>
+  <h2><span>05</span> Launches in perspective</h2>
   <div class="pair">
-    <div><p>The catalogue links 2,664 payloads to launches in 2016–20 and 14,317 in 2021–25. That’s more than five times as many in the next five years. A single launch can carry many payloads.</p>
-    <p class="note">Here we count all payload records by recorded launch year, including those that later returned and those beyond Earth orbit. The partial year 2026 is left out. This series cannot tell us how many satellites operated or occupied low Earth orbit each year.</p></div>
+    <div><p>How did so many payloads get into orbit? A single launch can carry dozens. Looking at launches to <strong>all destinations</strong>, the catalogue records 2,664 payloads in 2016–20 and 14,317 in 2021–25.</p>
+    <p class="note">Each payload appears in its launch year, even if it later returned to Earth. The file ends partway through 2026, so the chart stops at 2025. Reconstructing the population in low Earth orbit each year would require historical orbits.</p></div>
     <div id="annual"></div>
   </div>
-  <p class="closing">Keeping an altitude band usable means looking beyond the satellites with midpoints there. Which other paths pass through? How long do they stay? An altitude chart can help us ask those questions. Calculating the chance of a collision would also require knowing where objects are along their paths and when.</p>
+  <p class="closing">Back at 700–900 km, a chart of midpoints misses 2,019 pieces of debris whose paths reach the band. To know whether any two objects come close, we would also need their positions at the same time.</p>
 </section>
 <section class="wrap" id="methods">
   <h2>Sources &amp; counting rules</h2>

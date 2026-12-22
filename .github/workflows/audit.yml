@@ -51,3 +51,9 @@ jobs:
         with:
           name: raw-data-audit
           path: results/audit/summary.json
+      - name: Save browser views for report review
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbital-atlas-views
+          path: deliverables/03-visualization/.test-output/*.png
+          retention-days: 7
