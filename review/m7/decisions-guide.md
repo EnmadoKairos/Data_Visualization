@@ -2,6 +2,10 @@
 
 Read this alongside [D3](../../deliverables/03-visualization/index.html), [D2](../../deliverables/02-technical-report/D2.pdf) and the [evidence register](../../results/evidence/claims.csv). The claims concern recorded orbits. A band can have few midpoints yet intersect many paths.
 
+## Start with the diagram
+
+Cover the midpoint of C in the [opening example](../../deliverables/03-visualization/review/band.png). Its highest point is 740 km, so it reaches the gold interval. Uncover the dot at 670 km. A histogram puts this same orbit in the 600–700 km bin. The 2,019 extra paths in the catalogue comparison are the ones a midpoint count leaves out. Their midpoints can be on either side of the band.
+
 ## Try three readings of one band
 
 Use 700–900 km. The denominator stays at **9,825 debris records**. Let p and a denote the low and high altitudes and m their arithmetic mean. A lower edge belongs to the band and the upper one belongs to the next band.

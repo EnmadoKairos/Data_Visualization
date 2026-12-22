@@ -2,7 +2,7 @@
 
 [Compiled report](D2.pdf) · [LaTeX source](D2.tex) · [Vector panels](figures/) · [Register](../../results/evidence/claims.csv)
 
-Nine A4 pages including all figures, tables and references. D1 is the historical student proposal. [Early notes](m3-notes.md) retain their original scope. The report uses the 7c5826b analytical edition. AI assistance is disclosed on the final page. Student review is pending.
+Nine A4 pages including all figures, tables and references. D1 is the historical student proposal. [Early notes](m3-notes.md) retain their original scope. The report links to analytical revision 6864980. Page 2 follows the selection from 70,882 catalogue records to 28,340 contained objects. AI assistance is disclosed on the final page. Student review is pending.
 
 ## Build
 

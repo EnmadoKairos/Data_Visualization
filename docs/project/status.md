@@ -1,8 +1,14 @@
-# M7 examination review • 12 December 2026
+# Orbital Atlas · Candidate for student approval · 22 December 2026
 
-**M0–M7 complete. Await student review.** [Candidate ZIP](../../deliverables/candidate/Orbital-Atlas.zip) · [Checks and page proofs](../../review/m7/README.md) · [Examiner assessment](../../review/m7/assessment.md) · [Student guide](../../review/m7/decisions-guide.md)
+**M0–M7 complete. Await student review.** [Candidate ZIP](../../deliverables/candidate/Orbital-Atlas.zip) · [Checks and page proofs](../../review/m7/README.md) · [Earlier assessment](../../review/m7/assessment.md) · [Student guide](../../review/m7/decisions-guide.md)
 
 [Current deliverables and checks](../../deliverables/README.md) · [Discoveries and concept comparison](m3-review.md) · [D2 working notes](../../deliverables/02-technical-report/m3-notes.md). D1 is preserved. D2 and D4 are compiled. No deployment or submission. See [submission](submission.md), [roadmap](roadmap.md) and [decisions](decisions.md).
+
+## Current edition
+
+Open the ZIP above, extract it and start with D3. The 700–900 km example appears in each deliverable. D2 has nine pages including sources and D4 has eight. The [verification record](../../review/m7/README.md) distinguishes this edition from the 12 December review.
+
+The remaining decisions belong to the students. Check the contribution statement and AI disclosure on D4 p. 8, the applicable course rules and deadline, and the terms for sharing the original sources. D1, raw data, scientific tables and counting rules are unchanged. No merge, deployment or submission has been authorised.
 
 ## M0 — 0cd2f1b
 
@@ -65,4 +71,4 @@ The clean clone of f049b97 passed a fresh pinned install, 33 Python and four Nod
 **Stop at candidate review.** Each student should review the scientific interpretation and individual credit, confirm permitted AI use and disclosure, check source redistribution terms for the existing repository, and confirm the written arrangement and deadline. No additional raw sharing, merge, deployment, email or submission.
 
 ## 22 December 2026 · Article revision
-The independent raw recount and all four Node tests passed with the revised article. The next step is report revision and verification of the extracted archive. D1 and the input files remain unchanged.
+The independent raw recount and all four Node tests passed with the revised article. Both reports now refer to article revision 6864980. The archive at a5e155d is the review copy. [GitHub Actions](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51127905191) passed, including the independent recount, archive verification and Chrome and Firefox tests on the extracted article. D1 and the input files remain unchanged.

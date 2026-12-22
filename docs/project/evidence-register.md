@@ -19,7 +19,7 @@ A01 addresses the reviewed M2 correction. E01–E28 link M3 counts and model res
 
 ## Assignment 3A
 
-The [D3 evidence map](../../deliverables/03-visualization/README.md#evidence-map) links W01–W06 to captions, screenshots, source tables and generating code. W07 is qualitative ESA context. The CSV marks 27 entries used in D3, including those seven. F01–F03 remain prototype evidence. Regenerate the edition with python -m src.research.web after following the root evidence sequence.
+The [D3 evidence map](../../deliverables/03-visualization/README.md#evidence-map) links W01–W06 to captions, screenshots, source tables and generating code. W07 is qualitative ESA context. The first D3 register marked 27 entries, including those seven. F01–F03 remain prototype evidence. Regenerate the edition with python -m src.research.web after following the root evidence sequence.
 
 For a reader-selected W02 result, record the population, lower and upper edges, and counting rule. The [oracle](../../deliverables/03-visualization/tests/oracle.json) and independent Python and JavaScript checks cover all such combinations. For example, the default debris interpretation uses E09, E02 and E10. The reach-only difference is 6,688 − 4,669 = 2,019 and the midpoint-minus-whole difference is 4,669 − 2,662 = 2,007. W03 compares identical bands within each population. Its payload name count follows from E01 minus E03, or 10,511 − 875 = 9,636. The 31 midpoint crossings for rocket bodies in W04 use midpoint_lt_2000 in boundary.csv. Snapshot scope and missingness follow the [classification rules](methodology.md).
 
@@ -29,8 +29,12 @@ T01–T07 record the [technical report figures and page-by-page sources](../../d
 
 ## M6
 
-P01–P04 document the [process report evidence](../../deliverables/04-process-report/README.md#reading-and-evidence-map). The seven views are LaTeX details from six preserved images. Numerical claims in the report reuse the snapshot definitions and evidence IDs. Workflow and design discussion uses the proposal, course notes, review decisions and immutable commits. The register contains 65 entries across the three deliverables and exploratory work.
+P01–P04 document the [process report evidence](../../deliverables/04-process-report/README.md#reading-and-evidence-map). The M6 report used seven views from six images. Numerical claims in the report reuse the snapshot definitions and evidence IDs. Workflow and design discussion uses the proposal, course notes, review decisions and immutable commits. The M6 register contained 65 entries across the three deliverables and exploratory work.
 
 ## M7
 
-W07 now identifies the two ESA reference-epoch measures. P01–P04 refer to the M7 web edition. R01–R03 add the near-total example, independent integration and identity recount. The [assessment](../../review/m7/assessment.md) records the interpretive checks and limitations alongside the formal rubric. The [proof index](../../review/m7/README.md) links all 17 pages and the hash manifest. The [decision guide](../../review/m7/decisions-guide.md) works through the main denominators. Results explicitly marked as independent calculations still use the same source snapshots and are AI-assisted.
+W07 now identifies the two ESA reference-epoch measures. The original P01–P04 referred to the M7 web edition. R01–R03 add the near-total example, independent integration and identity recount. The [assessment](../../review/m7/assessment.md) records the interpretive checks and limitations alongside the formal rubric. The [proof index](../../review/m7/README.md) links all 17 pages and the hash manifest. The [decision guide](../../review/m7/decisions-guide.md) works through the main denominators. Results explicitly marked as independent calculations still use the same source snapshots and are AI-assisted.
+
+## Final revision · 22 December 2026
+
+The [register](../../results/evidence/claims.csv) has 69 distinct IDs. W08 records the debris example used in D3 and D4. Row 50 corresponds to zero-based slice 49 in [ribbons.csv](../../results/evidence/m3/ribbons.csv). The 98 records have a median midpoint of 844.75 km. The diagram of A, B and C is illustrative and uses no catalogue observations. P03 now identifies the 6864980 web edition. D4 uses eight views from seven PNGs, including two crops of the same selection.

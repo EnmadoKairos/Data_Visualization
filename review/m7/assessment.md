@@ -1,4 +1,6 @@
-# Examiner review · How high is an orbit?
+# Earlier examiner review · How high is an orbit?
+
+The [22 December edition](README.md) adds a worked diagram, a concrete rank example and separate population labels. The observations below concern the earlier files. No reader study has been conducted.
 
 **Assessment of the M7 candidate, 12 December 2026.** This is an AI-assisted critical review by the implementation agent. It uses a separate raw-file calculation and the supplied evaluation PDF, pp. 1–3, checked against the [rubric notes](../../docs/course/exam.md). It carries no instructor endorsement or predicted mark. The [student's update](../../docs/project/submission.md) makes D4 written only. [D1](../../docs/project/proposal.md) is the comparison point and remains unchanged.
 

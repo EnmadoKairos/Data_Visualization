@@ -1,6 +1,18 @@
-# M7 · Examination review
+# Orbital Atlas · Examination review
 
-[Four-file candidate ZIP](../../deliverables/candidate/Orbital-Atlas.zip) · [Examiner assessment](assessment.md) · [Student guide](decisions-guide.md) · [SHA-256 manifest](SHA256SUMS) · [Editable sources](../../deliverables/README.md)
+[Four-file candidate ZIP](../../deliverables/candidate/Orbital-Atlas.zip) · [Earlier assessment](assessment.md) · [Student guide](decisions-guide.md) · [SHA-256 manifest](SHA256SUMS) · [Editable sources](../../deliverables/README.md)
+
+## Current package · 22 December 2026
+
+[Package revision a5e155d](https://github.com/EnmadoKairos/Data_Visualization/commit/a5e155d5218ab566ccdb6fd42a6c6aa89d4b7fc7) · [Verification run](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51127905191) · [D3 captures](../../deliverables/03-visualization/review/)
+
+The article at 6864980 uses the original catalogue aggregates. The new introductory diagram has three hypothetical paths. The detailed row example uses actual catalogue values from [slice 49](../../results/evidence/m3/ribbons.csv), the fiftieth row. The [independent recount](recount.py) reproduced 2,662, 4,669 and 6,688 of 9,825 for the debris example.
+
+Both reports were built twice with pdfLaTeX on Linux. Checks covered 160 numerical comparisons in D2, the worked examples and image counts in D4, page geometry and 26 link annotations. The 20 GitHub references were checked against repository revisions and paths. The ZIP contains the two PDFs, a single offline HTML file and plain-text instructions. The [manifest](SHA256SUMS) covers the four sources, ZIP and all 17 proofs. The [workflow](../../.github/workflows/audit.yml) checks the committed PDFs, repeats the raw recount and tests the extracted HTML. It does not compile TeX.
+
+Run 51127905191 passed on a fresh checkout. The 33 Python tests and four Node tests passed, including comparisons for 20,100 ranges per population. The workflow reproduced the evidence, article and seven print panels. The independent recount, report and archive checks passed. Chrome 159 and Firefox 162 opened the extracted article directly and on a loopback server. Both passed keyboard, touch emulation and responsive layout checks. Axe reported zero violations in the filtered desktop and expanded 320 px states in both browsers.
+
+The students still need to confirm attribution, the course rules for AI assistance, source permissions and submission arrangements. Automated browser checks leave human comprehension and screen-reader experience untested.
 
 ## Page proofs
 
@@ -13,7 +25,7 @@ Open individual PNGs at full size. The images are rendered from the packaged PDF
 
 [D3 HTML](../../deliverables/03-visualization/index.html) · [Desktop and phone captures](../../deliverables/03-visualization/review/) · [Candidate instructions](../../deliverables/candidate/README.txt)
 
-## Verification record · 12 December 2026
+## Historical verification record · 12 December 2026
 
 **Reference build** [f049b97](https://github.com/EnmadoKairos/Data_Visualization/commit/f049b97fe98ff2c3097f70fda9d13c9fb5df8485) on `implementation/orbital-congestion`. Started from the student-approved M6 checkpoint cc59b30. The PDFs cite 351c487 for the scientific code and article. The package uses the refined reports from 2a826c5 and LF-normalised README from f049b97. Later review documentation does not enter the build.
 
@@ -33,7 +45,7 @@ The [suite](../../deliverables/03-visualization/tests/browser.cjs) passed on hea
 
 ## Reproduce from a fresh checkout
 
-Use PowerShell 7 from a clean clone of the implementation branch. The local verification used `git clone --single-branch --no-hardlinks --branch implementation/orbital-congestion . <fresh-directory>` from the repository at f049b97. For the same snapshot use that commit. Have Python 3.12, pdfLaTeX, Node and local Chrome on the machine. Select a different Chromium executable with `BROWSER_PATH` if needed. Install Firefox once with the Playwright command below. Inputs are local after dependency installation.
+Use PowerShell 7 from a clean clone of the implementation branch. Use a5e155d for the 22 December package or f049b97 for the earlier review. Have Python 3.12, pdfLaTeX, Node and local Chrome on the machine. Select a different Chromium executable with `BROWSER_PATH` if needed. Install Firefox once with the Playwright command below. Inputs are local after dependency installation.
 
 ```powershell
 python -m venv .venv
@@ -65,4 +77,4 @@ git diff --exit-code --stat
 git status -sb
 ```
 
-Run each step only after the previous succeeds. The clean test reused the previously installed browser. For verification without rebuilding use `python deliverables/reports.py --check` and `python review/m7/package.py --check`. TeX and rasterizer versions can affect bytes. Compare the committed manifest before accepting a new build. The ZIP is a local review candidate. Check the [student decisions](assessment.md) before any submission.
+Run each step only after the previous succeeds. For verification without rebuilding use `python deliverables/reports.py --check` and `python review/m7/package.py --check`. TeX and rasterizer versions can affect bytes. Compare the committed manifest before accepting a new build. The ZIP is a local review candidate. Check the [student decisions](assessment.md) before any submission.

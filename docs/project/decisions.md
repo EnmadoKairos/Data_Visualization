@@ -93,3 +93,11 @@ Pin PDF files as binary to prevent checkout line-ending conversions in cross-ref
 
 ## 22 December 2026 · Reading the interval plots
 The worked example uses three hypothetical paths before the grouped catalogue plots. Row 50 illustrates how many debris records one line represents. A local key identifies the original and remaining denominators after an omission. The annual series explicitly changes to all destinations. The embedded catalogue data and counting logic are unchanged.
+
+## 22 December 2026 · Reports and examination files
+
+D2 opens with the three catalogue counts and follows the records through the selection on page 2. The discussion returns to the small difference between midpoint share and mean modelled time, despite the larger difference in the number of paths reaching the band. The analytical tables and seven print panels are unchanged.
+
+D4 starts from the conflict between launch and fragmentation dates. Page 5 shows how the three example orbits lead to the catalogue comparison. Using letters for both orbits and interface annotations caused ambiguity in the first proof. Numbered callouts now identify the controls, denominator and reach count. Browser captures come from [run 51126274172](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/51126274172). The original artifact upload omitted the hidden screenshot directory, so the workflow now includes the specific PNGs.
+
+The four-file ZIP keeps editable sources and verification material in the repository. The archive checker compares each entry to its source. Chrome and Firefox tests use the extracted HTML. Reader comprehension remains an open evaluation question.

@@ -1,8 +1,8 @@
-# Examination workspaces • M7 candidate
+# Orbital Atlas · Examination files
 
 [Candidate ZIP](candidate/Orbital-Atlas.zip) · [Current checks and proofs](../review/m7/README.md) · [Current SHA-256 values](../review/m7/SHA256SUMS)
 
-D1 remains the [March proposal](../docs/project/proposal.md). The [submission brief](../docs/project/submission.md) establishes the written-only format for D4. The M7 technical review is complete. Student sign-off remains open. No deployment or submission.
+D1 remains the [March proposal](../docs/project/proposal.md). The [submission brief](../docs/project/submission.md) establishes the written-only format for D4. The 22 December revision awaits student approval. No deployment or submission.
 
 | Deliverable | Review artifact | Source and build notes |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ D1 remains the [March proposal](../docs/project/proposal.md). The [submission br
 
 ## Reproduce both PDFs
 
-From the repository root in an active CPython 3.12 environment. Install a standard TeX Live distribution with pdfLaTeX on PATH. The tested local distribution was portable TinyTeX-1 v2026.12.04 (pdfTeX 1.40.29). The reports use the article class, Latin Modern and Helvetica, geometry, graphicx, xcolor, booktabs, amsmath and hyperref. The tracked inputs suffice for TeX-only compilation. Each workspace has its own copy of the layout for independent use.
+From the repository root in an active CPython 3.12 environment. Install a standard TeX Live distribution with pdfLaTeX on PATH. The revised PDFs were compiled using pdfTeX 1.40.26 from TeX Live on Linux. The reports use the article class, Latin Modern and Helvetica, geometry, graphicx, xcolor, booktabs, amsmath and hyperref. The tracked inputs suffice for TeX-only compilation. Each workspace has its own copy of the layout for independent use.
 
 ```powershell
 python -m pip install -r requirements-m2.txt -r deliverables/requirements-reports.txt
@@ -24,18 +24,8 @@ This regenerates the seven vector panels, compiles each document twice with shel
 ## Verification scope
 
 - The [report checker](reports.py) inspects page counts, outlines, A4 dimensions, rendered exterior margins, link format, source figures and selected numeric values. A successful local compile also requires no unresolved references, missing characters or overfull boxes. CI regenerates the vector panels and checks the committed PDFs without installing TeX.
-- Every page was rendered and visually inspected. The first D4 proof revealed cropped labels and an annotation obscuring text. Viewports and markers were revised and inspected again. Poppler on this Windows machine reported fallback font configuration diagnostics for Symbol and ArialUnicode. Neither is used as a report text face. The equations rendered correctly. The verification script independently renders with PDFium.
-- All 20 embedded GitHub references were checked against Git objects. Six additional documentation links were consulted for source definitions and equations. The ESA link targets the frozen repository copy. Document text checks are spot checks against aggregate evidence, separate from the exhaustive web band test.
-- These are AI-assisted deliverables. Student review of argument, attribution and course requirements remains outstanding. The build was tested locally, without uploading to Overleaf. No human usability or assistive technology session is implied.
+- The 17 [page proofs](../review/m7/pages/) come directly from the packaged PDFs. The D4 annotations are separate TeX overlays on browser captures. The [D4 guide](04-process-report/README.md) lists the required PNGs.
+- Use `python review/m7/package.py --check` to verify the existing ZIP, proofs and manifest. To rebuild after an intentional change run `python review/m7/package.py`, inspect all the new proofs and check again. TeX and rasterizer versions can change file bytes.
+- The reports disclose assistance. Student review of argument, attribution and course requirements remains outstanding. The build was tested locally without uploading to Overleaf. No human usability or assistive technology session is implied.
 
-## Historical M6 rebuild at a74dab2
-
-A fresh single-branch clone on Windows with Python 3.12.16 and the tested TeX installation passed the 33 Python tests, audit and data pipeline, four Node tests, report build and locked-dependency Chrome suite. All 45 compared outputs were byte-identical to the working checkout, including the 36 M4 outputs, seven print PDFs and two reports. Both browser accessibility scans returned no violations. [GitHub run 49016904848](https://github.com/EnmadoKairos/Data_Visualization/actions/runs/49016904848) passed on Ubuntu.
-
-| File | SHA-256 |
-| --- | --- |
-| D2.pdf | `8d89c6f11f4930190202477e17c6d6890b2093a1c05259a1f5b4f4fee2887031` |
-| index.html | `0e026a5adbafc6cf07b8a2486ea3f4f3d46d880631e3779cebe01d32fd5efefc` |
-| D4.pdf | `531e33d8d0c3c1906162c4a15212b9aac23f443fd1b60b4d29d4a04947da9e3a` |
-
-These identify only the earlier M6 files. Use the M7 manifest above for the final candidate. Other TeX releases can encode or lay out a document differently. Inspect any rebuilt edition before submission.
+Earlier verification details appear in the [historical record](../review/m7/README.md). Use the linked manifest above for the current package.
