@@ -1,0 +1,24 @@
+value,rows,estimated,missing_orbit_source,no_lifetime,no_launch_mass,period_checked,period_outlier,invalid_apsides,consistent_link,dimension
+ELLIPTICAL,59,0,0,25,7,59,5,0,53,orbit_label
+GEO,590,16,9,97,36,585,6,0,572,orbit_label
+LEO,6768,3363,911,1966,201,6713,607,8,6413,orbit_label
+MEO,143,1,4,22,1,143,3,0,139,orbit_label
+False,4180,0,924,1977,244,4120,298,8,3863,estimated
+True,3380,3380,0,133,1,3380,323,0,3314,estimated
+1970,1,0,0,1,0,1,0,0,1,launch_decade
+1980,2,0,0,0,0,2,0,0,2,launch_decade
+1990,67,0,2,7,2,67,1,0,65,launch_decade
+2000,340,2,4,67,21,340,5,0,329,launch_decade
+2010,1481,20,86,701,137,1481,9,0,1322,launch_decade
+2020,5666,3358,830,1332,84,5607,606,7,5458,launch_decade
+unknown,3,0,2,2,1,2,0,1,0,launch_decade
+Chang Guang Satellite Technology Co. Ltd.,60,0,3,53,1,59,0,1,57,operator
+Chinese Ministry of National Defense,149,0,0,101,68,134,0,1,137,operator
+"Iridium Communications, Inc.",75,0,0,0,0,75,0,0,75,operator
+Ministry of Defense,117,0,4,31,14,117,5,0,109,operator
+OneWeb Satellites,589,355,160,0,0,589,214,0,553,operator
+"Planet Labs, Inc.",220,3,40,21,1,220,0,0,167,operator
+SpaceX,3950,2916,636,623,0,3950,367,0,3878,operator
+Spire Global Inc.,135,4,0,135,0,133,0,0,107,operator
+Swarm Technologies,90,28,24,0,0,90,0,0,90,operator
+other (<50 rows),2175,74,57,1146,161,2133,35,6,2004,operator

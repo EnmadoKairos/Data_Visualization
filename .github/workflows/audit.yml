@@ -1,4 +1,4 @@
-name: Data audit smoke checks
+name: Reproduce orbital evidence
 on:
   push:
   pull_request:
@@ -12,12 +12,62 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version-file: .python-version
           cache: pip
-      - run: python -m pip install -r requirements.txt
+          cache-dependency-path: requirements-m2.txt
+      - run: python -m pip install -r requirements-m2.txt
+      - run: python -m pip check
       - run: python -m unittest discover -s tests -v
       - run: python -m src.data.audit
+      - run: python -m src.data.quality
+      - run: python -m src.data.coverage_plot
+      - run: python -m src.data.build_master
+      - run: python -m src.research.discovery
+      - run: python -m src.research.figures
+      - name: Check committed evidence and unexpected outputs
+        shell: bash
+        run: |
+          git diff --exit-code --stat -- results/evidence ':(exclude)*.png'
+          test -z "$(git ls-files --others --exclude-standard -- results/evidence)"
+          python -m src.data.verify_images
+      - run: python -m src.research.web
+      - run: git diff --exit-code --stat -- deliverables/03-visualization/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test deliverables/03-visualization/tests/counts.test.cjs
+      - name: Test offline edition in Chrome
+        working-directory: deliverables/03-visualization
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          BROWSER_PATH="$(command -v google-chrome)" npm run browser
+      - name: Verify print inputs and both committed examination PDFs
+        run: |
+          python -m pip install -r deliverables/requirements-reports.txt
+          python deliverables/02-technical-report/figures.py
+          git diff --exit-code --stat -- deliverables/02-technical-report/figures
+          python deliverables/reports.py --check
+      - name: Recount records and verify the examination archive
+        run: |
+          python review/m7/recount.py
+          python review/m7/package.py --check
+          unzip -q deliverables/candidate/Orbital-Atlas.zip -d "$RUNNER_TEMP/atlas"
+      - name: Test the extracted article in Chrome and Firefox
+        working-directory: deliverables/03-visualization
+        run: |
+          article="$RUNNER_TEMP/atlas/D3-Orbital-Atlas.html"
+          BROWSER_PATH="$(command -v google-chrome)" node tests/browser.cjs "$article"
+          node node_modules/playwright/cli.js install firefox
+          ENGINE=firefox node tests/browser.cjs "$article"
       - uses: actions/upload-artifact@v4
         with:
           name: raw-data-audit
           path: results/audit/summary.json
+      - name: Save browser views for report review
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbital-atlas-views
+          include-hidden-files: true
+          if-no-files-found: error
+          path: deliverables/03-visualization/.test-output/*.png
+          retention-days: 7

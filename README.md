@@ -1,48 +1,56 @@
-# Orbital congestion in Low Earth Orbit
-Data Visualization course project · v0.3 — implementation-ready research workspace
+# Orbital Atlas · How high is an orbit?
 
-## Objective
-Develop a reproducible, web-based explanatory visualization for informed non-specialists about orbital population growth, object composition, altitude concentration and the actors shaping a shared orbital environment. The project communicates observed congestion and its sustainability implications, not modeled collision probabilities.
+Andrea Sanfilippo and Caterina Tettamanti · MSc Data Science · Data Visualisation 2025–26
 
-## Start here
-1. [AGENTS.md](AGENTS.md) — binding instructions for contributors and implementation agents.
-2. [Project proposal](docs/project/proposal.md) — original scope, summarized from the March 2026 proposal.
-3. [Exam requirements and rubric](docs/course/exam.md) — original requirements and assessment criteria; see the project-specific override.
-4. [Course material index](docs/course/README.md) — source-attributed notes on all ten supplied lectures.
-5. [Project status and workflow](docs/project/status.md) — current milestone, blockers, and gates.
-6. [Methodology](docs/project/methodology.md) and [decisions log](docs/project/decisions.md).
-7. [Submission brief](docs/project/submission.md) — binding project-specific requirements: D1 completed; D4 written only.
-8. [Implementation roadmap](docs/project/roadmap.md) — milestones, review gates and acceptance tests.
-9. [Editorial and research charter](docs/project/editorial-charter.md) — creative direction, writing, design and analytical expansion.
-10. [Agent launch instructions](docs/project/agent-handoff.md) — paste-ready execution brief.
-11. [Data manifest](data/RAW_DATA_MANIFEST.md) — fixed source snapshots and integrity checks.
+**[Download Orbital-Atlas.zip](deliverables/candidate/Orbital-Atlas.zip)** and extract it. Open `D3-Orbital-Atlas.html` in a browser with JavaScript enabled. The article works offline. GitHub displays the HTML source.
 
-## Repository layout
-- `data/raw/`: immutable SATCAT, UCS and ESA originals.
-- `data/interim/`, `data/processed/`: reproducible generated datasets (ignored except documentation).
-- `config/`: provisional analytical rules and source definitions.
-- `src/data/`: reusable audit and future harmonization code.
-- `notebooks/`: thin exploratory notebooks backed by reusable code.
-- `results/`: generated audit and EDA outputs.
-- `docs/course/`: exam and lecture reference notes.
-- `docs/project/`: proposal, methodology, decision history and status.
-- `deliverables/`: technical report, visualization and final written process report workspaces.
-- `tests/`: automated smoke and integrity checks.
+## Which orbits reach 700–900 km?
+
+Among the 9,825 debris orbits in the study, **2,662** stay in this band. Counting midpoints puts **4,669** there. Following each path from its lowest to its highest point brings the total to **6,688**. A histogram of midpoints misses 2,019 orbits that enter the band.
+
+The article illustrates the difference with three orbits. Try changing one edge of the gold band, then compare the counts for debris and payloads.
+
+| Exam work | What it covers |
+| --- | --- |
+| [D2 · Dataset report](deliverables/02-technical-report/D2.pdf) | Selection, data quality and sensitivity to the definition of low Earth orbit, in nine pages |
+| [D3 · Offline article](deliverables/03-visualization/index.html) | Interactive plots and exact counts, with [desktop and phone views](deliverables/03-visualization/review/) |
+| [D4 · Process report](deliverables/04-process-report/D4.pdf) | Why the original design changed, how the plots work and what the tests establish, in eight pages |
+
+The study uses the SATCAT file labelled 5 October 2026. The main comparison includes orbits entirely below 2,000 km with valid, unflagged altitude measurements. A path entering a band says nothing about whether two objects are there at the same time. The counts cannot establish collision risk.
+
+[Data sources](data/RAW_DATA_MANIFEST.md) · [Methodology](docs/project/methodology.md) · [Evidence register](results/evidence/claims.csv) · [Report sources and builds](deliverables/README.md) · [Page proofs and checksums](review/m7/README.md)
 
 ## Run locally
-Python 3.11+ from repository root:
+From the repository root, use Python 3.12 (tested with 3.12.16). Install the tested requirements for M0–M4 in a virtual environment. The broader requirements.txt remains available for notebooks.
+
 ```bash
 python -m venv .venv
-# Activate the environment (Windows PowerShell: .venv\Scripts\Activate.ps1)
-python -m pip install -r requirements.txt
+# Activate it, e.g. .venv\Scripts\Activate.ps1 in PowerShell
+python -m pip install -r requirements-m2.txt
 python -m unittest discover -s tests -v
 python -m src.data.audit
-jupyter lab
+python -m src.data.quality
+python -m src.data.coverage_plot
+python -m src.data.build_master
+python -m src.research.discovery
+python -m src.research.figures
+python -m src.data.verify_images
+python -m src.research.web
 ```
-The audit writes `results/audit/summary.json` and verifies the raw snapshots before loading tables. The notebook `notebooks/01_data_audit.ipynb` uses the same audit code and works from the root or notebooks directory. The ESA PDF is contextual evidence, not a tabular input.
 
-## Current status
-D1 is complete and must not be rewritten. D2 (technical report, <=10 pages), D3 (interactive web visualization), and D4 (written process report, no oral presentation) are the remaining priorities. Both v0.2 GitHub Actions runs passed; the audit outputs and source semantics still require scientific review. No completed master dataset, EDA findings, final report or website are claimed. See the [status document](docs/project/status.md).
+All inputs are local. The audit verifies the manifest and writes results/audit/summary.json. The [source review](docs/project/source-review.md) explains why the raw key overlap needs qualification. Inspect the [M2 rules](docs/project/methodology.md), [evidence register](results/evidence/claims.csv), [tracked aggregates](results/README.md) and [local outputs](data/processed/README.md). Regeneration on the reference Windows runtime gives a clean `git diff -- results/evidence`. Other platforms may encode PNGs differently. CI checks table contents and decoded pixels. The claims register is maintained manually.
 
-## Source material
-This repository is public at the time of reorganization. Course documents are represented by attributed, paraphrased study notes; original lecture PDFs remain with the course materials. The three pre-existing raw files retain their original bytes.
+The [article guide](deliverables/03-visualization/README.md#verification) covers browser tests. To check the committed reports and ZIP, install the additional report dependencies in the same environment.
+
+```bash
+python -m pip install -r deliverables/requirements-reports.txt
+python deliverables/reports.py --check
+python review/m7/recount.py
+python review/m7/package.py --check
+```
+
+## Course and project record
+
+The [March proposal](docs/project/proposal.md) is the completed D1. The [exam rubric](docs/course/exam.md), [lecture notes](docs/course/README.md) and [updated submission brief](docs/project/submission.md) explain the scope. D4 replaces the oral examination. The reports disclose AI assistance. The package awaits student approval.
+
+[Project status](docs/project/status.md) · [Design decisions](docs/project/decisions.md) · [Earlier prototypes](docs/project/m3-review.md) · [Contribution instructions](AGENTS.md)

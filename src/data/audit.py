@@ -137,17 +137,15 @@ def numeric_summary(series):
 def run_audit(root=PROJECT_ROOT, write=True):
     root = Path(root)
     sources = verify_sources(root)
-    report = {"integrity": "all manifest SHA-256 checks passed", "sources": sources,
+    report = {"integrity": "both tabular SHA-256 checks passed", "sources": sources,
               "tables": {}, "notes": [
                   "UCS and SATCAT are different snapshots. Overlap is diagnostic only.",
                   "No inferred active/inactive status, LEO membership, historical population or collision probability.",
-                  "ESA PDF is contextual; workbook sheet choice remains subject to review."]}
+                  "The ESA report is cited for context. The audit uses the first UCS worksheet."]}
     tables = {}
     for source in sources:
         path = root / source["path"]
         sid = source["id"]
-        if source["format"] == "pdf":
-            continue
         if source["format"] == "xlsx":
             with pd.ExcelFile(path) as book:
                 sheets = list(book.sheet_names)
@@ -177,7 +175,7 @@ def run_audit(root=PROJECT_ROOT, write=True):
 
 if __name__ == "__main__":
     result = run_audit()
-    print("Verified raw snapshots; wrote results/audit/summary.json")
+    print("Verified both tabular inputs; wrote results/audit/summary.json")
     for name, table in result["tables"].items():
         print(f"{name}: {table['rows']} rows, {table['columns']} columns")
     print("Review join_diagnostic and source semantics before harmonization.")

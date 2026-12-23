@@ -1,0 +1,72 @@
+{
+  "altitude": 28340,
+  "candidates": 34907,
+  "classifiable": 34101,
+  "composition": 28340,
+  "leo": 28340,
+  "leo_active_after_ucs": 11319,
+  "leo_active_no_ucs_key": 11566,
+  "leo_eccentricity_ge_0_1": 7,
+  "leo_known_activity": 16366,
+  "leo_payloads": 17470,
+  "leo_span_ge_100km": 5531,
+  "owner_payload": 17470,
+  "partition": 70882,
+  "regions": {
+    "above": 3278,
+    "contained": 28340,
+    "crossing": 2483,
+    "decay_recorded": 35657,
+    "docked": 16,
+    "flagged_elements": 474,
+    "invalid_apsides": 332,
+    "other_center_or_type": 302
+  },
+  "rules": {
+    "active_payload_codes": [
+      "+",
+      "P",
+      "B",
+      "S",
+      "X"
+    ],
+    "band_width_km": 100,
+    "leo_upper_exclusive_km": 2000,
+    "object_types": {
+      "DEB": "debris",
+      "PAY": "payload",
+      "R/B": "rocket_body",
+      "UNK": "unknown"
+    },
+    "version": "M2.1"
+  },
+  "satcat_by_ucs_link": {
+    "consistent": 7177,
+    "no_key": 63331,
+    "withheld": 374
+  },
+  "satcat_records": 70882,
+  "snapshots": {
+    "satcat": "2026-10-05",
+    "ucs": "2023-05-01"
+  },
+  "ucs_actors": 6754,
+  "ucs_consistent": 7177,
+  "ucs_consistent_exact_day": 6670,
+  "ucs_consistent_no_date_gap_limit": 7240,
+  "ucs_countries": 6754,
+  "ucs_eligible_leo_listings": 6754,
+  "ucs_leo_consistent": 6413,
+  "ucs_rows": 7560,
+  "ucs_rows_by_reason": {
+    "ambiguous_designator": 3,
+    "ambiguous_key": 4,
+    "consistent": 7177,
+    "date_unavailable": 3,
+    "designator_conflict": 115,
+    "exact_repeat": 7,
+    "launch_gap": 63,
+    "not_payload": 42,
+    "outside_window": 146
+  }
+}

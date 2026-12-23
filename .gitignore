@@ -13,3 +13,12 @@ __pycache__/
 !/data/processed/README.md
 /results/*
 !/results/README.md
+!/results/evidence/
+/results/evidence/*
+!/results/evidence/*.csv
+!/results/evidence/*.json
+!/results/evidence/coverage.png
+!/results/evidence/m3/
+/results/evidence/m3/*
+!/results/evidence/m3/*.csv
+!/results/evidence/m3/*.png

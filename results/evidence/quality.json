@@ -1,0 +1,152 @@
+{
+  "candidate": {
+    "eccentricity_ge_0_1": 3163,
+    "flagged_elements": 801,
+    "flagged_valid": 474,
+    "inclination_invalid": 0,
+    "invalid": 332,
+    "period_checked": 34575,
+    "period_error_gt_1pct": 1,
+    "period_error_gt_5pct": 0,
+    "reversed": 0
+  },
+  "catalog_launch_dates_fengyun_prefix": {
+    "1999-05-10": 3531
+  },
+  "date_ranges": {
+    "sat_decay": [
+      "1957-12-01",
+      "2026-10-04"
+    ],
+    "sat_launch": [
+      "1957-10-04",
+      "2026-10-02"
+    ],
+    "ucs_launch": [
+      "1974-11-15",
+      "2023-04-27"
+    ]
+  },
+  "independent_checks_after_exact_repeats": {
+    "ambiguous": 4,
+    "ambiguous_designator": 4,
+    "designator_disagree": 118,
+    "early_decay": 155,
+    "exact_day": 6912,
+    "gap_gt_1": 101,
+    "late_launch": 2,
+    "not_payload": 55,
+    "one_day": 537
+  },
+  "last_launch_with_rcs": "2017-04-18",
+  "last_number_with_rcs": 42681,
+  "link_reasons_all_rows_ordered": {
+    "ambiguous_designator": 3,
+    "ambiguous_key": 4,
+    "consistent": 7177,
+    "date_unavailable": 3,
+    "designator_conflict": 115,
+    "exact_repeat": 7,
+    "launch_gap": 63,
+    "not_payload": 42,
+    "outside_window": 146
+  },
+  "satcat_all": {
+    "blank_decay": 35225,
+    "candidate": 34907,
+    "decay_D_disagree": 0,
+    "decay_before_launch": 0,
+    "designator_repeat": 0,
+    "designator_year_mismatch": 0,
+    "earth_orb": 34908,
+    "earth_orb_with_decay": 1,
+    "future_decay": 0,
+    "future_launch": 0,
+    "invalid_decay": 0,
+    "invalid_launch": 0,
+    "launch_from_2018": 23757,
+    "missing_launch": 0,
+    "nonpay_plus": 4,
+    "rcs_from_2018": 0,
+    "same_day": 205,
+    "six_plus_digits": 884
+  },
+  "satcat_codes": {
+    "DATA_STATUS_CODE": {
+      "NEA": 1108,
+      "NIE": 251,
+      "blank": 69523
+    },
+    "OBJECT_TYPE": {
+      "DEB": 35908,
+      "PAY": 27900,
+      "R/B": 6908,
+      "UNK": 166
+    },
+    "OPS_STATUS_CODE": {
+      "+": 16729,
+      "-": 1500,
+      "B": 24,
+      "D": 35657,
+      "P": 427,
+      "S": 5,
+      "X": 16,
+      "blank": 16524
+    },
+    "ORBIT_CENTER": {
+      "25544": 12,
+      "28358": 1,
+      "48274": 4,
+      "AS": 2,
+      "EA": 70454,
+      "EL1": 6,
+      "EL2": 5,
+      "EM": 24,
+      "JU": 2,
+      "MA": 31,
+      "ME": 1,
+      "MO": 103,
+      "SA": 1,
+      "SS": 5,
+      "SU": 202,
+      "VE": 29
+    },
+    "ORBIT_TYPE": {
+      "DOC": 16,
+      "IMP": 35218,
+      "LAN": 438,
+      "ORB": 35210
+    }
+  },
+  "snapshots": {
+    "satcat": "2026-10-05",
+    "ucs": "2023-05-01"
+  },
+  "ucs_all": {
+    "eccentricity_out_of_range": 9,
+    "estimated": 3380,
+    "estimated_leo": 3363,
+    "exact_repeat": 7,
+    "future_launch": 0,
+    "inclination_invalid": 0,
+    "label_leo": 6768,
+    "launch_blank": 1,
+    "launch_invalid": 2,
+    "leo_apogee_ge_2000": 2,
+    "leo_invalid": 8,
+    "nonleo_contained": 9,
+    "padded_operator": 23,
+    "period_checked": 7500,
+    "period_error_gt_1pct": 938,
+    "period_error_gt_5pct": 621,
+    "registry_NR_prefix": 868,
+    "reversed": 1
+  },
+  "ucs_classes_raw": {
+    "Elliptical": 59,
+    "GEO": 590,
+    "LEO": 6767,
+    "LEo": 1,
+    "MEO": 143
+  }
+}

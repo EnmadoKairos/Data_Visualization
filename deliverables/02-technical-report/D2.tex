@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage{atlas}
+\newcommand{\series}{D2\quad / \quad TECHNICAL DATASET REPORT}
+\hypersetup{pdftitle={How high is an orbit? Counting objects in low Earth orbit}}
+\begin{document}
+\spread{RESEARCH QUESTION}{How high is an orbit?}
+\byline
+\lead{Of 9,825 debris orbits entirely below 2,000 km, 6,688 reach the 700--900 km band. A histogram of orbital midpoints places only 4,669 there. Just 2,662 stay within the band throughout their orbit.}
+
+A histogram assigns each object to a single altitude bin. For a nearly circular orbit, the choice of altitude makes little difference unless the orbit lies close to a bin edge. For a fragment travelling through several bands, the choice determines which parts of its path disappear from the chart. This report measures the difference for payloads and debris and examines how catalogue coverage and individual launch groups affect the observed peaks.
+
+\head{Definition of low Earth orbit (LEO)}
+The lowest and highest altitudes of a path are its perigee and apogee heights. The primary population requires usable, unflagged heights and an apogee strictly below 2,000 km in the Earth-orbit snapshot. A payload is an object sent up to perform a task, irrespective of its present status. A rocket body is a launch stage. Debris includes fragments and other discarded objects classified separately from rocket bodies. The residual class keeps unknown types visible.
+
+\panel{composition}{Fig. 1}{Composition of 28,340 contained objects. Width is proportional to the record count. The small grey end segment accounts for 53 objects of unknown type. Only the two largest classes enter the paired altitude analysis.}
+
+\head{Data sources}
+\textbf{CelesTrak SATCAT [1].} The 5 October 2026 CSV has 70,882 rows and 17 fields. One catalogue number identifies one record, including objects with a recorded decay. Type, status, centre, orbit type, dates, owner code and orbital measurements support the selection. The file date defines the cutoff. The catalogue omits undetected debris and gives no common observation time. Counts describe the distribution of recorded paths.
+
+\textbf{Union of Concerned Scientists [2].} The workbook through 1 May 2023 describes operational satellite listings. Its 7,560 rows and 68 columns on Sheet1 include operator, purpose, orbit class and source notes. The workbook preserves these fields as dated metadata. They cannot establish who operates a satellite today.
+
+\textbf{ESA Space Debris Office [3].} The 2026 report supplies definitions, historical context and a comparison of counting conventions. Its aggregates are kept separate from object records. All three source files are frozen by SHA-256. Their original download times are unknown.
+
+\footline{Evidence \enspace S01--S04, E02, E09--E10 \enspace / \enspace composition.csv, fields.csv}
+
+\spread{SELECTION}{Selection and missing data}
+The catalogue includes earlier launches and decays. A first pass retained records launched by 5 October 2026 with neither a recorded decay nor a D status. Both decay indicators agreed throughout. No dates were reversed or outside the observation window.
+
+\begingroup\sffamily\small
+\setlength{\tabcolsep}{0pt}
+\newcommand{\stage}[2]{\colorbox{mist}{\makebox[.435\linewidth][l]{\textbf{\textcolor{teal}{#1}}\hfill #2}}}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\stage{70,882}{SATCAT records} & \textbf{Excluded at each step}\\
+$\quad\downarrow$ & 35,657 recorded decays\\
+\stage{35,225}{No recorded decay} & \\
+$\quad\downarrow$ & 16 docked and 302 with another centre\\
+\stage{34,907}{Earth orbit (EA/ORB)} & \\
+$\quad\downarrow$ & 332 missing pairs, then 474 flagged pairs\\
+\stage{34,101}{Classifiable orbits} & See the altitude groups below (km)\\
+\end{tabular*}
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}\toprule
+\textcolor{teal}{\textbf{28,340 contained}} & \textbf{2,483 crossing or touching} & \textbf{3,278 above or at limit}\\
+$a<2{,}000$ & $p<2{,}000\leq a$ & $p\geq2{,}000$\\\bottomrule
+\end{tabular*}\par\endgroup
+
+The selection requires finite perigee and apogee heights $0<p\leq a$. Of 801 candidates with an NEA warning (elements unavailable [1]), 327 also lack a height. Five more lack a height without a warning. Checking missing pairs first avoids counting those 327 twice. The 806 unresolved cases remain outside the altitude analysis. Even an unflagged pair may be out of date.
+
+\head{Coverage by launch decade}
+\panel{coverage}{Fig. 2}{Each track runs from 0 to 100\%. Earth n is the denominator for missing RCS and geometry exclusions. LEO PAY n counts contained payloads, the denominator for unknown status. First and last decades are partial.}
+
+Radar cross section (RCS, m$^2$) is blank for 37,951 catalogue rows. The last launch date with a value is 18 April 2017. All 17,431 candidates launched in the 2020s lack RCS, although most have usable heights. Requiring RCS would therefore exclude the entire 2020s cohort. The file cannot establish the reason for the cutoff, and radar response alone would be a poor substitute for mass.
+
+\footline{Evidence \enspace A01, Q01, QF01, S01--S04 \enspace / \enspace coverage.csv, status.csv}
+
+\spread{INTEGRATION}{Cross-catalogue integration}
+All 7,551 distinct catalogue numbers in the UCS workbook appear in SATCAT. This apparent coverage conceals inconsistencies in object identity and launch dates.
+
+\head{Two identifiers and a time window}
+The pipeline preserves original columns, row numbers and snapshot dates. It accepts positive integral catalogue numbers up to nine digits and trims and uppercases international designators, which encode launch year, sequence and piece. SATCAT is unique on each key. The workbook has seven exact repeats across the cached columns. After retaining one copy of each row, the analysis excludes every member of any remaining group with a repeated number or designator.
+
+Among 7,553 distinct workbook rows, 118 designators disagree with the catalogue and 55 keys point to nonpayloads. Some rows fail both checks. The table counts only the first failure for each row. The linkage file retains all flags.
+
+\begin{matrixblock}{lr}
+First outcome, starting from 7,560 workbook rows & Rows\\ \midrule
+Extra exact copies & 7\\
+Ambiguous number, then ambiguous designator & $4+3$\\
+Designator disagreement, then nonpayload & $115+42$\\
+Launched later or already decayed by 1 May 2023 & 146\\
+Launch date unavailable, then difference over one day & $3+63$\\ \midrule
+Consistent on both keys, type and dates & \textbf{7,177}\\
+\end{matrixblock}
+
+Requiring exact dates retains 6,670 links. Allowing a one-day difference to accommodate possible date conventions adds 507. Removing only the maximum-gap test admits 7,240. A one-to-one left join keeps every SATCAT row, with 374 keys withheld and 63,331 absent from UCS. Absence provides no evidence of inactivity. Of 15,833 active-coded contained payloads, 11,566 lack a UCS key.
+
+\head{Consistency of orbital periods}
+Of 6,768 UCS LEO entries, 3,363 list the orbital source as Estimated. Seven height pairs are incomplete and one is reversed. For all classes with ordered heights and positive periods, the relative discrepancy compares the reported period $T$ (minutes) with a two-body estimate [4]. With $m=(p+a)/2$,
+\[
+ T_*=\frac{2\pi}{60}\sqrt{\frac{(6{,}378+m)^3}{398{,}600}},\qquad
+ \epsilon=\left|T/T_*-1\right|.
+\]
+Of 7,500 checkable UCS rows, 621 differ by over 5\% from this estimate. None of the 34,575 checkable SATCAT candidates do, including flagged pairs. The diagnostic cannot separate different epochs from transcription errors. Two UCS entries labelled LEO even have apogees above 35,000 km. No older height replaces a missing contemporary one.
+
+\footline{Evidence \enspace B01, Q02--Q03, S06 \enspace / \enspace quality.json, reconciliation.json}
+
+\spread{ALTITUDE}{Altitude distributions and orbital spans}
+\lead{For payloads the median difference in altitude between perigee and apogee is 2 km. For debris it is 98 km, almost a full histogram bin.}
+
+\panel{profiles}{Fig. 3}{The upper panels show within-type shares in 100 km midpoint bands. Below, records follow midpoint order on the same altitude scale, with ties broken by catalogue number. Each row summarises about 1\% of its type. Coloured lines join median endpoints, with median midpoint in ink. Gold marks 700--900 km. The three medians need not belong to one orbit.}
+
+The highest payload bin contains 10,511 of 17,470 midpoints (60.2\%) at 400--500 km. Debris peaks at 800--900 km with 2,517 of 9,825 (25.6\%). Shifting the grid by 50 km moves the peaks to 450--550 and 750--850 km. The ordering survives all six combinations of 50, 100 and 200 km widths with zero and half-width offsets. The precise location of each peak thus depends on the bin edges.
+
+\head{Sensitivity to bin edges}
+The individual span $a-p$ is at least 100 km for 316 payloads (1.8\%) and 4,870 debris records (49.6\%). Yet 1,364 payloads and 7,248 debris records have endpoints in different 100 km bins. Even a narrow path can straddle a boundary. The span statistics use individual differences, before grouping into ranks.
+
+For $[L,U)$ an orbit stays inside if $p\geq L$ and $a<U$, has its midpoint inside if $L\leq m<U$, and reaches the band if $p<U$ and $a\geq L$. The sets are nested. At 400--500 km they contain 10,336, 10,511 and 10,746 payloads. At 700--900 km the debris counts differ by thousands (p.~1). The latter range spans two bins. Only midpoint counts add across disjoint bands to recover the full population without overlap or omissions.
+
+\footline{Evidence \enspace E01--E02, E05--E10, E27 \enspace / \enspace profiles, ribbons, spans, peaks}
+
+\spread{JOINT DISTRIBUTION}{Altitude and inclination}
+The peaks in Figure 3 could reflect differences in the inclinations of payload and debris orbits. Comparing the distributions within a common inclination range provides a check.
+
+Inclination measures the tilt of the orbital plane relative to Earth's equator. All contained records have a valid value. The matrix below pairs midpoint height with inclination. Each occupied cell counts records once. A common percentage scale allows comparison despite the different population sizes.
+
+\panel{inclination}{Fig. 4}{Within-type shares in 100 km by 5 degree cells, with 180 degrees included in the last row. The largest payload cell holds 4,604 of 17,470 at 400--500 km and 50--55 degrees. The largest debris cell holds 1,634 of 9,825 at 800--900 km and 95--100 degrees. Both panels use the same thresholds.}
+
+\head{Orbits inclined from 95 to 100 degrees}
+The 95--100 degree row contains substantial numbers of both types. The table restricts the comparison to this row and retains the two altitude ranges used in Figure 3. Only the modal bins have equal widths.
+
+\begin{matrixblock}{lrrr}
+Within $[95^\circ,100^\circ)$ & In slice & In focal band & Modal 100 km bin\\ \midrule
+Payloads, 400--500 km & 3,976 & 2,138 & 400--500 km\\
+Debris, 700--900 km & 4,520 & 2,826 & 800--900 km\\
+\end{matrixblock}
+
+The modal bins remain distinct. After also removing the groups examined on the next page, the modes move to 500--600 and 700--800 km. Thus the contrast survives a shared inclination range even as its precise location responds to group composition.
+
+This range was selected after inspecting the matrix, so the comparison is exploratory. Even for objects with similar inclinations and heights, the orientation of each orbital plane around Earth and the position along each path remain unknown. The matrix alone cannot identify encounters.
+
+\footline{Evidence \enspace E12--E13 \enspace / \enspace m3/joint.csv, m3/contrasts.csv}
+
+\spread{SELECTION EFFECTS}{Sensitivity to group composition}
+The 400--500 km band contains 60.2\% of payload midpoints. Including flagged heights reduces that share by one percentage point. Excluding names beginning with \texttt{STARLINK-} reduces it to 13.8\%.
+
+\panel{omissions}{Fig. 5}{Midpoint share in the indicated band, each track 0--100\%. Compare down each column. The focal widths differ. Each scenario starts from the baseline and recomputes its denominator. The two bottom rows test different labels in each population.}
+
+Of 10,511 payload midpoints at 400--500 km, 9,636 have names starting with \texttt{STARLINK-}. Removing all such names leaves 875 of 6,322 there. The peak moves to 500--600 km. The debris groups use the first eight characters of each launch designator. Omitting the largest group, \texttt{1999-025}, leaves 3,089 of 7,519 in the two-bin range. The peak drops to 700--800 km. Even without the five largest groups, 1,832 of 5,318 remain in the range. A launch association cannot establish when a piece broke away.
+
+\head{Owner codes and coverage}
+Geometry exclusions affect 763 of 18,358 US-coded candidates (4.16\%) and 43 of 16,549 others (0.26\%). Admitting flagged valid pairs adds 375 contained records, including 350 US-coded payloads. Despite this imbalance, the US share of payloads changes little, from 72.9\% to 73.4\%.
+
+Omitting the name prefix has a much larger effect on that share, reducing it to 25.1\%. Concentration across owner labels, measured as $H=\sum_i s_i^2$ with $s_i$ the share for code $i$, also falls from 0.545 to 0.165. The baseline includes 130 unresolved TBD labels.
+
+The independent UCS count excludes repeated copies and ambiguous identifiers and uses the workbook's own LEO labels. It gives 3,938 of 6,754 eligible LEO entries to the USA/SpaceX label pair. Those fields combine country and operator/owner labels. The 2026 codes mix countries and organisations. Neither measure establishes responsibility for debris.
+
+\head{Missing operational status}
+CelesTrak's active codes (+, P, B, S, X) give 15,833 of 17,470 payloads (90.6\%) [1]. Another 533 are nonoperational and 1,104 unknown. Removing unknowns raises the share to 96.7\%, while + alone gives 88.4\% of all payloads. All 1,104 blanks occur among the 1,652 contained payloads launched before 2010. At 1,400--1,500 km alone, status is unknown for 432 of 561 payloads. Coding all blanks as retirements would inflate the apparent number of inactive satellites at these heights.
+
+\footline{Evidence \enspace S05, S09, E03--E04, E17--E20, E23, E25 \enspace / \enspace contrasts, concentration}
+
+\spread{BOUNDARY AND TIME}{Sensitivity to the LEO boundary}
+Including apogees of exactly 2,000 km adds two objects. Counting every orbit with a perigee below 2,000 km adds 2,483 relative to the original selection.
+
+\begin{matrixblock}{lrrrr}
+Rule & Payloads & Debris & Rocket bodies & All types\\ \midrule
+Apogee below & 17,470 & 9,825 & 992 & 28,340\\
+Midpoint below & 17,499 & 10,124 & 1,023 & 28,699\\
+Perigee below & 17,620 & 11,561 & 1,589 & 30,823\\
+\end{matrixblock}
+\note{Boundary comparison}{All three totals include 53 objects of unknown type. Each rule uses the same 34,101 classified candidates. The strict containment rule differs from ESA's inclusive endpoint [3, p.~15].}
+
+Debris adds the most records (1,736). Rocket bodies increase most in relative terms ($597/992=60.2\%$). Only 31 of those 597 have midpoints below the line. Across the 597, the median perigee is 353 km and median apogee 29,977 km. Such excursions make a full count for every crossing hard to interpret as sustained use.
+
+\head{An idealised period as a sensitivity check}
+For a fixed two-body ellipse around a spherical Earth take $R=6{,}378$ km, half-span $b=(a-p)/2$ and eccentricity $e=b/(R+m)$. For $p<h<a$, Kepler's equation [5] and symmetry about perigee give the fraction of a period below height $h$,
+\[
+ E=\arccos((m-h)/b),\qquad F(h)=(E-e\sin E)/\pi .
+\]
+Use zero at or below perigee and one at or above apogee. For a circle use $F(h)=1$ only if $h>p$. Tests independently integrate swept area and check that disjoint band fractions sum to one.
+
+\panel{fractions}{Fig. 6}{Fraction below 2,000 km among 597 crossing rocket bodies. Bins span five percentage points. The first two contain 473 records. Median 5.18\%. This is a model of one period.}
+
+Summing $F(2{,}000)$ over the 2,483 crossings gives 449.9 orbit equivalents. Moving the threshold by $\pm1$ km on this same set yields 449.1--450.4. Excluding 142 apogees above 40,000 km gives 446.2. These small shifts cannot validate actual residence times. Drag, manoeuvres, other forces and different epochs remain outside the model.
+
+\footline{Evidence \enspace S03--S04, E14--E16, E28 \enspace / \enspace boundary, crossing\_time, sensitivity}
+
+\spread{TEMPORAL EVIDENCE}{Payload records by launch year}
+The following comparison includes payloads launched to all destinations, including those that later decayed. Each record contributes once, in its launch year.
+
+\panel{history}{Fig. 7}{Payload records by recorded launch year, all centres, including subsequent decays. Colours separate adjacent five-year windows. The dip in 2024 interrupts the rise. The incomplete 2026 cohort is excluded.}
+
+\begin{matrixblock}{lrr}
+All-centre launch records & 2016--20 & 2021--25\\ \midrule
+Payload records & 2,664 & 14,317\\
+Distinct launch designator groups & 482 & 1,090\\
+Payload share in groups of at least ten & 69.4\% & 90.1\%\\
+Payload records without the name prefix & 1,711 & 4,527\\
+\end{matrixblock}
+
+The factor of 5.37 in payload records combines more groups (2.26 times as many) with a changing number of payloads per group. Ten is a descriptive cutoff. A launch designator need not correspond to one mission. The rise persists after omitting \texttt{STARLINK-} names, although the gap shrinks considerably.
+
+\head{Limits of historical reconstruction}
+All 3,531 debris records in the Fengyun name-prefix check carry the launch date 10 May 1999. ESA dates the Fengyun 1C fragmentation to 11 January 2007 [3, p.~79]. Treating the launch date as the birth of each piece would put fragments into the series years too early. Current geometry and current status cannot locate past objects either. Subtracting Earth returns of all types from all-centre payload launches would also mix populations.
+
+At each reference date ESA counts objects whose orbits lie in or intersect the protected region (Fig.~2.4a) and weights them by the fraction of a period inside (Fig.~2.5a) [3, pp.~22--28]. Neither series counts annual entries. Coverage varies and the region rules differ. The review found no aligned export for reuse. Figure~7 therefore reports launch cohorts alone.
+
+\footline{Evidence \enspace Q04, E21--E22, E26, W07 \enspace / \enspace annual\_events.csv, history.csv}
+
+\spread{INTERPRETATION AND SOURCES}{Discussion and conclusions}
+\lead{The midpoint histogram gives a useful summary of the distribution of orbital heights. Its main limitation becomes clear when the question concerns individual paths entering a particular band.}
+
+For the 9,825 debris records, the mean of $F(900)-F(700)$ is 46.6\% of a modelled period. That figure is close to the 47.5\% of midpoints inside the band. An orbit centred inside can spend part of its period outside, while an orbit centred elsewhere may enter briefly. These contributions largely offset one another in this example. In total, 68.1\% reach the band, including 2,019 records with midpoints outside it.
+
+The visualization therefore opens with equal-width bins, keeps the midpoint visible while revealing the endpoints, and lets the reader compare the three counts for one interval. The model stays optional. For monitoring shared orbital regions, the count depends on what qualifies as presence. The reach rule identifies more paths to investigate, while the midpoint remains useful for comparing typical heights. Neither can determine physical density, simultaneous presence, collision probability or the population below detection thresholds.
+
+\head{Reproducing the investigation}
+The \href{\snapshot}{analytical and web revision f39fe51} records the inputs, configuration and analytical code. Use Python 3.12.16 with the pinned scientific dependencies. Run the root README sequence from \texttt{src.data.audit} through \texttt{src.research.web}. The audit verifies both input hashes. The master build writes an object table and a separate UCS linkage ledger, with original fields, row references and derived selection flags. No live query enters the counts.
+
+Print panels are regenerated by \texttt{figures.py} in the technical report directory. Page footers refer to the \href{\rooturl/tree/implementation/orbital-congestion/results/evidence}{evidence register and compact tables}. Tests independently count raw records and compare all 20,100 selectable bands per population against the web implementation. These checks cover arithmetic and code consistency. They cannot correct catalogue omissions.
+
+\head{References and data notes}
+{\small
+[1] CelesTrak. \href{https://celestrak.org/satcat/satcat-format.php}{SATCAT Format Documentation} (23 September 2026) and \href{https://celestrak.org/satcat/status.php}{SATCAT Operational Status}. CSV snapshot labelled 5 October 2026.
+
+[2] Union of Concerned Scientists. \href{https://www.ucs.org/resources/satellite-database}{Satellite Database}. Workbook through 1 May 2023, Sheet1. Historical listing of operational satellites.
+
+[3] ESA Space Debris Office. \href{\esaurl}{ESA's Annual Space Environment Report}. GEN-DB-LOG-00288-OPS-SD, issue 10.1, 8 September 2026. Table 1.2, Sect.~2.2 and Sect.~3.5.
+
+[4] NASA Jet Propulsion Laboratory. \href{https://ssd.jpl.nasa.gov/planets/phys_par.html}{Planetary Physical Parameters} and \href{https://ssd.jpl.nasa.gov/astro_par.html}{Astrodynamic Parameters}. Earth, rounded equatorial radius (km) and gravitational parameter (km$^3$ s$^{-2}$).
+
+[5] B. Weber. \href{https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/elliptical-orbits/}{Circular and Elliptical Orbits}, \emph{Orbital Mechanics \& Astrodynamics}. Kepler's equation, Eq.~204. Online documentation checked 12 December 2026.\par}
+
+\note{Assistance}{OpenAI Codex and ChatGPT assisted with data checks, analysis, code, figures, writing and verification.}
+\footline{Evidence \enspace E02, E09--E11, W02 \enspace / \enspace profiles.csv, verification tests}
+\end{document}

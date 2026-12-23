@@ -1,0 +1,42 @@
+<svg class="orbit" viewBox="0 0 510 298" role="img" aria-labelledby="sketch">
+<title id="sketch">Schematic ellipse around Earth. Perigee is the lowest altitude, apogee the highest. The eccentricity is exaggerated.</title>
+<defs>
+  <pattern id="engrave" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+    <path d="M0 0V3" stroke="#006b68" stroke-width="1.6"/>
+  </pattern>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r=".7" fill="#006b68"/>
+  </pattern>
+  <clipPath id="sphere"><circle r="45"/></clipPath>
+</defs>
+<g transform="translate(253 148) rotate(-19)" fill="none" stroke="#456865">
+  <g stroke-width=".7" stroke-dasharray="2 4">
+    <path d="M-188 0H190M0 -139V140"/>
+    <circle cx="-85" r="65"/><circle cx="-85" r="90"/>
+    <circle cx="-85" r="117" stroke-dasharray="1 5"/>
+  </g>
+  <ellipse rx="150" ry="123.592" stroke="#152f36" stroke-width="1.8"/>
+  <path d="M-150 -6V6M150 -6V6M-6 0H6M0 -6V6"/>
+  <g transform="translate(-85) rotate(-4)" stroke="#006763">
+    <circle r="45" fill="#f3f2ea"/>
+    <g clip-path="url(#sphere)">
+      <circle r="45" fill="url(#dots)"/>
+      <path d="M-35 -45C10 -34 26 19 -28 46H52V-48Z" fill="url(#engrave)" stroke="none"/>
+      <g stroke-width=".8">
+        <ellipse rx="15" ry="45"/><ellipse rx="29" ry="45"/><ellipse rx="40" ry="45"/>
+        <path d="M0 -45V45M-46 0H46M-45 15H45M-45 -15H45M-45 29H45M-45 -29H45M-38 39H38M-38 -39H38"/>
+      </g>
+    </g>
+    <circle r="45" stroke-width="1.6"/>
+    <path d="M0 -55V-45M0 45V55"/>
+  </g>
+  <g fill="#b34b27" stroke="#f8f7f1" stroke-width="2"><circle cx="-150" r="6"/><circle cx="150" r="6"/></g>
+</g>
+<g stroke="#9e4325" fill="none"><path d="M111 204L86 229H13M395 92L419 67H499"/></g>
+<g fill="#163039" font-family="Georgia, serif" font-size="21">
+  <text x="12" y="251">Perigee</text><text x="499" y="40" text-anchor="end">Apogee</text>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#4a6064">
+    <text x="13" y="270">Lowest point</text><text x="499" y="58" text-anchor="end">Highest point</text>
+  </g>
+</g>
+</svg>
