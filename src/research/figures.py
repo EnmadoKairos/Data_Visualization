@@ -1,4 +1,4 @@
-"""M3 editorial studies and diagnostic figure, from regenerated aggregate tables."""
+"""Editorial studies and diagnostic figure, from regenerated aggregate tables."""
 from functools import lru_cache
 
 import pandas as pd

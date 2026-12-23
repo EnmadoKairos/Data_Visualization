@@ -1,4 +1,4 @@
-"""Analytical invariants, independent checks and M3 figure data contracts."""
+"""Analytical invariants, independent checks and figure data contracts."""
 import unittest
 
 import numpy as np
@@ -30,7 +30,6 @@ class ModelTests(unittest.TestCase):
             interval(x, 400, 400)
 
     def test_independent_orbital_quadrature(self):
-        # Integrate r² d(theta) in true anomaly, independent of mean anomaly code.
         for p, a, height in [(300, 700, 500), (353, 29977, 2000),
                              (120, 592196, 2000), (799, 801, 799.5)]:
             low, high = 6378 + p, 6378 + a

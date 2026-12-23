@@ -2,55 +2,56 @@
 
 Andrea Sanfilippo and Caterina Tettamanti · MSc Data Science · Data Visualisation 2025–26
 
-**[Download Orbital-Atlas.zip](deliverables/candidate/Orbital-Atlas.zip)** and extract it. Open `D3-Orbital-Atlas.html` in a browser with JavaScript enabled. The article works offline. GitHub displays the HTML source.
+Of the 9,825 debris orbits in this study, 2,662 stay inside the 700–900 km band. Counting midpoints puts 4,669 there. Following each path from its lowest to its highest point shows that 6,688 reach the band. Move either edge in the article to see how the three counts change.
 
-## Which orbits reach 700–900 km?
+## Open the article
 
-Among the 9,825 debris orbits in the study, **2,662** stay in this band. Counting midpoints puts **4,669** there. Following each path from its lowest to its highest point brings the total to **6,688**. A histogram of midpoints misses 2,019 orbits that enter the band.
+[Download Orbital-Atlas.zip](https://github.com/EnmadoKairos/Data_Visualization/raw/refs/heads/main/deliverables/Orbital-Atlas.zip)
 
-The article illustrates the difference with three orbits. Try changing one edge of the gold band, then compare the counts for debris and payloads.
+On Windows, right-click the ZIP and choose Extract All. Open D3-Orbital-Atlas.html from the extracted folder in a browser with JavaScript enabled. The article works offline. Only the links to sources need an internet connection.
 
-| Exam work | What it covers |
-| --- | --- |
-| [D2 · Dataset report](deliverables/02-technical-report/D2.pdf) | Selection, data quality and sensitivity to the definition of low Earth orbit, in nine pages |
-| [D3 · Offline article](deliverables/03-visualization/index.html) | Interactive plots and exact counts, with [desktop and phone views](deliverables/03-visualization/review/) |
-| [D4 · Process report](deliverables/04-process-report/D4.pdf) | Why the original design changed, how the plots work and what the tests establish, in eight pages |
+D2-Dataset-Report.pdf explains the data, methods and limitations. D4-Process-Report.pdf follows the design from the March proposal to the interactive article.
 
-The study uses the SATCAT file labelled 5 October 2026. The main comparison includes orbits entirely below 2,000 km with valid, unflagged altitude measurements. A path entering a band says nothing about whether two objects are there at the same time. The counts cannot establish collision risk.
+## Data and limits
 
-[Data sources](data/RAW_DATA_MANIFEST.md) · [Methodology](docs/project/methodology.md) · [Evidence register](results/evidence/claims.csv) · [Report sources and builds](deliverables/README.md) · [Page proofs and checksums](review/m7/README.md)
+The [manifest](config/sources.json) records the exact filenames, snapshot labels and SHA-256 checksums. The two inputs are already in a full checkout.
 
-## Run locally
-From the repository root, use Python 3.12 (tested with 3.12.16). Install the tested requirements for M0–M4 in a virtual environment. The broader requirements.txt remains available for notebooks.
+- [CelesTrak SATCAT](https://celestrak.org/satcat/satcat-format.php), 5 October 2026. The main comparison uses Earth orbits with no recorded decay, valid unflagged heights and apogee below 2,000 km. A band includes its lower edge and excludes its upper edge.
+- [UCS Satellite Database](https://www.ucs.org/resources/satellite-database), 1 May 2023, Sheet1. A match provides historical context. Absence cannot establish inactivity.
+- [ESA’s Annual Space Environment Report](https://www.sdo.esoc.esa.int/publications/Space_Environment_Report_I10R1_20260908.pdf), issue 10.1, 8 September 2026, provides context. The build never downloads it.
 
-```bash
-python -m venv .venv
-# Activate it, e.g. .venv\Scripts\Activate.ps1 in PowerShell
-python -m pip install -r requirements-m2.txt
-python -m unittest discover -s tests -v
+Launch dates can precede fragmentation by years. A single catalogue cannot reconstruct historical debris populations, simultaneous positions or collision probabilities. Check each provider’s terms before redistributing source material.
+
+## Reproduce the results
+
+From the repository root, use Python 3.12.16 in a virtual environment. For the PDFs, install pdfLaTeX with Latin Modern, Helvetica, geometry, booktabs and hyperref. The browser checks use Node.js 24.
+
+```sh
+python -m pip install -r requirements.txt
 python -m src.data.audit
 python -m src.data.quality
 python -m src.data.coverage_plot
 python -m src.data.build_master
 python -m src.research.discovery
 python -m src.research.figures
-python -m src.data.verify_images
 python -m src.research.web
+python deliverables/reports.py
+python deliverables/package.py
 ```
 
-All inputs are local. The audit verifies the manifest and writes results/audit/summary.json. The [source review](docs/project/source-review.md) explains why the raw key overlap needs qualification. Inspect the [M2 rules](docs/project/methodology.md), [evidence register](results/evidence/claims.csv), [tracked aggregates](results/README.md) and [local outputs](data/processed/README.md). Regeneration on the reference Windows runtime gives a clean `git diff -- results/evidence`. Other platforms may encode PNGs differently. CI checks table contents and decoded pixels. The claims register is maintained manually.
+The audit checks both input hashes. The build writes row-level files to `data/processed`, summary tables to `results/evidence` and the offline files to `deliverables`. The [claims register](results/evidence/claims.csv) connects the findings to their tables and checks.
 
-The [article guide](deliverables/03-visualization/README.md#verification) covers browser tests. To check the committed reports and ZIP, install the additional report dependencies in the same environment.
+## Check the build
 
-```bash
-python -m pip install -r deliverables/requirements-reports.txt
-python deliverables/reports.py --check
-python review/m7/recount.py
-python review/m7/package.py --check
+```sh
+python -m unittest discover -s tests -v
+python tests/recount.py
+python deliverables/package.py --check
+cd deliverables/03-visualization
+npm ci --ignore-scripts
+npm test
+npx playwright install chromium
+npm run browser
 ```
 
-## Course and project record
-
-The [March proposal](docs/project/proposal.md) is the completed D1. The [exam rubric](docs/course/exam.md), [lecture notes](docs/course/README.md) and [updated submission brief](docs/project/submission.md) explain the scope. D4 replaces the oral examination. The reports disclose AI assistance. The package awaits student approval.
-
-[Project status](docs/project/status.md) · [Design decisions](docs/project/decisions.md) · [Earlier prototypes](docs/project/m3-review.md) · [Contribution instructions](AGENTS.md)
+The browser tests cover the local HTML, keyboard and touch controls, narrow screens and two automated accessibility scans. In a Git checkout, `python -m src.data.verify_images` compares the four regenerated plots with the committed pixels.

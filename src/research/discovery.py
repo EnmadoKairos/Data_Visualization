@@ -1,4 +1,4 @@
-"""Regenerate compact M3 analyses with python -m src.research.discovery."""
+"""Regenerate compact analyses with python -m src.research.discovery."""
 import pandas as pd
 
 from src.data.canonical import harmonize
@@ -89,7 +89,7 @@ def main():
     OUT.mkdir(exist_ok=True, parents=True)
     for name, table in tables.items():
         table.to_csv(OUT / f"{name}.csv", index=False, lineterminator="\n", float_format="%.8g")
-    print("M3 table rows", {name: len(df) for name, df in tables.items()})
+    print("table rows", {name: len(df) for name, df in tables.items()})
 
 
 if __name__ == "__main__":

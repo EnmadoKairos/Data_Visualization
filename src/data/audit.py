@@ -104,7 +104,6 @@ def compare_ids(left, right):
 
 
 def date_summary(series):
-    # Diagnostic only: a parsed date is not a validated historical interval.
     dates = pd.to_datetime(series, errors="coerce", format="mixed")
     present = series.notna()
     return {

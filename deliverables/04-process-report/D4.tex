@@ -1,9 +1,9 @@
 \documentclass[11pt]{article}
-\usepackage{atlas}
+\input{../atlas.sty}
 \newcommand{\series}{D4\quad / \quad WRITTEN PROCESS REPORT}
 \hypersetup{pdftitle={How high is an orbit? Design and development of Orbital Atlas}}
-\newcommand{\recordurl}{\rooturl/blob/f39fe513f66953986d09d52d767d59d97bee7f3c}
-\graphicspath{{../03-visualization/review/}{../../results/evidence/m3/}{images/}}
+\newcommand{\recordurl}{\rooturl/blob/main}
+\graphicspath{{../03-visualization/review/}{../../results/evidence/m3/}}
 % Viewports in original browser pixels, from the lower left. Labels are
 % separate vector overlays. The original capture files are never edited.
 \newcommand{\markat}[3]{\put(#1,#2){\makebox(0,0){\colorbox{ink}{\color{white}\sffamily\bfseries\small #3}}}}
@@ -193,13 +193,13 @@ Andrea Sanfilippo and Caterina Tettamanti supplied the March proposal. The super
 
 \head{Sources and project record}
 {\small
-[1] A. Sanfilippo and C. Tettamanti. \emph{Progetto Visualization Proposal}, March 2026, pp.~1--4. \href{\recordurl/docs/project/proposal.md}{Project synopsis}.
+[1] A. Sanfilippo and C. Tettamanti. \emph{Progetto Visualization Proposal}, March 2026, pp.~1--4. \href{\recordurl/docs/proposal.md}{Project synopsis}.
 
-[2] \emph{Data Visualisation}, MSc Data Science, 2025--26. Lectures 3 (foundations), 4 (workflow), 5 (representation) and 7 (interactivity and composition). \href{\recordurl/docs/course/README.md}{Course notes and source index}.
+[2] \emph{Data Visualisation}, MSc Data Science, 2025--26. Lectures 3 (foundations), 4 (workflow), 5 (representation) and 7 (interactivity and composition).
 
-[3] \href{\recordurl/docs/project/decisions.md}{Project decisions}, \href{\recordurl/docs/project/m3-review.md}{prototype comparison} and \href{\snapshot/deliverables/03-visualization}{D3 edition f39fe51}. CelesTrak SATCAT, 5 October 2026, and UCS Satellite Database, 1 May 2023. \href{\snapshot/results/evidence}{Underlying analytical tables}.
+[3] \href{\snapshot/deliverables/03-visualization}{Orbital Atlas}. CelesTrak SATCAT, 5 October 2026, and UCS Satellite Database, 1 May 2023. \href{\snapshot/results/evidence}{Underlying analytical tables}.
 
-[4] ESA Space Debris Office. \href{\esaurl}{ESA's Annual Space Environment Report}, issue 10.1, 8 September 2026, pp.~22, 27--28 and 79. \href{\recordurl/docs/project/esa-feasibility.md}{Historical data review}.\par}
+[4] ESA Space Debris Office. \href{\esaurl}{ESA's Annual Space Environment Report}, issue 10.1, 8 September 2026, pp.~22, 27--28 and 79.\par}
 
-\footline{Launch context W06 \enspace / \enspace Report edition \commit{f39fe51}{f39fe513f66953986d09d52d767d59d97bee7f3c} \enspace / \enspace Repository links [3]}
+\footline{Launch context W06 \enspace / \enspace Repository links [3]}
 \end{document}

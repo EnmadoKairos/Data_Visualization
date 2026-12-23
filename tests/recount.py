@@ -8,7 +8,7 @@ from statistics import median
 
 import openpyxl
 
-raw = Path(__file__).resolve().parents[2] / 'data/raw'
+raw = Path(__file__).resolve().parents[1] / 'data/raw'
 with next(raw.glob('celestrak/*.csv')).open(encoding='utf-8-sig') as file:
     rows = list(csv.DictReader(file))
 sat = {int(r['NORAD_CAT_ID']): r for r in rows}
@@ -92,8 +92,6 @@ assert Counter(r['OPS_STATUS_CODE'] for r in pay) == {'+':15440,'P':382,'B':2,'X
 
 
 def below(r, h):
-    # Numerically integrate the area swept in true anomaly, independent of
-    # the eccentric-anomaly expression used to generate the published results.
     p, m, a = heights(r)
     if h <= p:
         return 0

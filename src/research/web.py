@@ -30,7 +30,7 @@ def population(x, kind):
     ribbons = table("ribbons").query("kind == @kind").sort_values("slice")
     comparison = table("contrasts").query("kind == @kind and rule == @rule").iloc[0]
     if ribbons.n.sum() != len(x) or comparison.population != len(kept):
-        raise ValueError("Rebuild M3 evidence for this population")
+        raise ValueError("Rebuild evidence for this population")
     return dict(n=len(x), pairs=cells.to_numpy(dtype=int).tolist(),
                 mid=counts(x.midpoint_km, STEP),
                 rows=ribbons[["perigee_km", "midpoint_km", "apogee_km", "n"]].values.tolist(),

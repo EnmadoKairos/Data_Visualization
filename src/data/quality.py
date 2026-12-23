@@ -1,4 +1,4 @@
-"""M1 diagnostics for the frozen inputs. Run python -m src.data.quality."""
+"""Diagnostics for the frozen inputs. Run python -m src.data.quality."""
 from __future__ import annotations
 
 import json
@@ -18,7 +18,6 @@ ESTIMATE = "Source Used for Orbital Data"
 
 def read_inputs(root=PROJECT_ROOT):
     sources = {x["id"]: x for x in verify_sources(root)}
-    # Preserve literal codes and mixed types. In particular, never infer NA from text.
     sat = pd.read_csv(root / sources["satcat"]["path"], dtype="string",
                       keep_default_na=False, na_values=[""])
     with pd.ExcelFile(root / sources["ucs"]["path"]) as book:
@@ -61,7 +60,6 @@ def orbit_checks(low, high, inc, period):
     pair = np.select([(p_state == "missing") | (a_state == "missing"), ~valid],
                      ["missing", "invalid"], default="valid")
     mid = ((a + p) / 2).where(valid)
-    # Broad unit/consistency check only. Rounded JPL constants, spherical Earth.
     expected = 2 * np.pi * np.sqrt((6378 + mid)**3 / 398600) / 60
     return pd.DataFrame(dict(
         perigee_km=p, apogee_km=a, midpoint_km=mid,

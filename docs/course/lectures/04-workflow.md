@@ -1,6 +1,0 @@
-# Data visualisation workflow
-
-Source: 4-workflow (2).pdf, pp. 1–51 (supplied lecture PDF; paraphrased notes).
-
-The four iterative stages are formulating the brief, working with data, establishing editorial thinking and developing the design solution. The first three are the hidden thinking. The brief establishes context and vision: origin curiosity (personal, stakeholder, audience, anticipated or potential), circumstances (people, constraints, deliverables, consumption and resources), and purpose. Consumption settings include boardroom, coffee shop, cockpit and prop. Purpose-map experience ranges from explanatory (annotate/describe or sequence/drama), to exploratory (manipulate/interrogate or participate/contribute), to exhibitory. Tone ranges from reading to feeling. Harness ideas with mental visualization, keywords, sketches and research. Data acquisition/examination precedes decisions. Editorial choices distinguish angle (viewpoint), framing (what is included), and focus (what gets emphasis). The process is iterative, not rigid.
-Project implication: informed non-specialists, desktop explanatory sequence with limited exploration, restrained urgency, and documented changes after audit. Choose framing and focus from evidence before polishing.

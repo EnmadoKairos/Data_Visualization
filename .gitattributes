@@ -1,12 +1,5 @@
+* text=auto eol=lf
 data/raw/** -text
-results/evidence/** text eol=lf
-results/evidence/*.png binary
-results/evidence/m3/*.png binary
-deliverables/03-visualization/index.html text eol=lf
-deliverables/**/*.pdf binary
-deliverables/**/*.tex text eol=lf
-deliverables/**/*.sty text eol=lf
-deliverables/candidate/*.txt text eol=lf
-deliverables/candidate/*.zip binary
-review/m7/pages/*.png binary
-review/m7/SHA256SUMS text eol=lf
+*.png binary
+*.pdf binary
+*.zip binary

@@ -32,8 +32,6 @@ class WebEdition(unittest.TestCase):
             self.assertEqual(sum(r[3] for r in pop["rows"]), pop["n"])
 
     def test_all_bands_oracle(self):
-        # Same fixed-size digest checked by Node against actual browser logic.
-        # Enumerate in lower-major order, directly comparing ungrouped heights.
         expected = json.loads((SITE / "tests" / "oracle.json").read_text())
         for kind in KINDS:
             x = self.leo[self.leo.object_type.eq(kind)]

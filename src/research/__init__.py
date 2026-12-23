@@ -1,1 +1,1 @@
-"""M3 exploratory analyses for the frozen inputs."""
+"""Exploratory analyses for the frozen inputs."""

@@ -1,4 +1,4 @@
-"""Counting contracts for the M2 snapshot, alternatives and dated events."""
+"""Counting contracts for the snapshot, alternatives and dated events."""
 import pandas as pd
 
 from .canonical import LIMIT, WIDTH
@@ -13,7 +13,6 @@ def grouped(frame, keys):
 
 def annual(s, cutoff):
     """Back-cast neither orbital region nor status. Rows are objects, never missions."""
-    # Only use source type, center and validated event dates.
     launch = s.launch.le(cutoff)
     returned = (launch & s.ORBIT_CENTER.eq("EA") & s.decay.between(s.launch, cutoff))
     years = pd.Index(range(int(s.launch[launch].dt.year.min()), int(cutoff[:4]) + 1), name="year")
@@ -63,7 +62,6 @@ def sensitivity(m):
 
 
 def altitude(leo):
-    # A complete equal-width grid includes true empty bins within the measured sample.
     grid = pd.MultiIndex.from_product(
         [range(0, LIMIT, WIDTH), ["payload", "rocket_body", "debris", "unknown"]],
         names=["altitude_lower_km", "object_type"])

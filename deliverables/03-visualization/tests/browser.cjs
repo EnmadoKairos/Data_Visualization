@@ -1,4 +1,3 @@
-// Run from a local checkout. Only the single generated file is served.
 const { chromium, firefox } = require('playwright')
 const { createServer } = require('node:http')
 const { readFileSync, mkdirSync, existsSync } = require('node:fs')

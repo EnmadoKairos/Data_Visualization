@@ -11,7 +11,6 @@ def below(perigee, apogee, h, radius=6378.):
     if radius <= 0 or not (np.isfinite(p) & np.isfinite(a) & (p > 0) & (a >= p)).all():
         raise ValueError("Invalid apsides or reference radius")
     mid, half = (p + a) / 2, (a - p) / 2
-    # r = a_sma (1 - e cos E). Integrate both symmetric passages by mean anomaly.
     cosine = (mid - h) / np.where(half == 0, 1, half)
     angle = np.arccos(cosine.clip(-1, 1))
     fraction = (angle - half / (mid + radius) * np.sin(angle)) / np.pi
@@ -38,7 +37,6 @@ def profiles(leo):
             raise ValueError("Incomplete altitude profile")
         for r in grid + [interval(x, 700, 900)]:
             rows.append(dict(kind=kind, **r))
-        # A median interval per equal-count slice, not a row sampled for its appearance.
         if kind in ("payload", "debris"):
             ordered = x.sort_values(["midpoint_km", "norad"])
             slices = ordered.groupby(100 * np.arange(len(x)) // len(x))

@@ -8,7 +8,7 @@ Format: desktop/laptop-oriented web explanatory visualization, standalone or emb
 ## Proposed data
 - UCS Satellite Database: active satellites, country/operator, mission, orbit class, launch dates and expected lifetime. Original proposal described quarterly updates; actual committed workbook is dated May 2023, so that claim is not a current freshness guarantee.
 - SATCAT / GP via Space-Track or CelesTrak: catalogued population, types, launch and decay dates, radar cross section, orbital information. The actual committed source is SATCAT only; GP is a possible future source, not a present input.
-- ESA space environment reports: contextual definitions and aggregate statistics, not an object-level join. The proposal cited 2025; the committed report is the 2026 edition.
+- ESA space environment reports: contextual definitions and aggregate statistics, not an object-level join. The proposal cited 2025; the report used for context is the 2026 edition.
 Harmonize category and actor labels, date variables, launch year, orbit bands and simplified classes. Catalog coverage omits small/untracked debris; datasets differ in scope and definitions. Do not compute exact collision probabilities.
 
 ## Four potential analytical views

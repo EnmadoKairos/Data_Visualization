@@ -1,4 +1,4 @@
-"""Source-preserving M2 transformations. See docs/project/methodology.md."""
+"""Classify catalogue records and link the two snapshots without replacing raw fields."""
 import json
 
 import numpy as np
@@ -7,7 +7,6 @@ import pandas as pd
 from .audit import PROJECT_ROOT
 from .quality import catalog_ids, compare_records, label, sat_checks, ucs_checks
 
-# The definitions file uses the JSON subset of YAML to keep the runtime minimal.
 RULES = json.loads((PROJECT_ROOT / "config/project_definitions.yaml").read_text(encoding="utf-8"))
 LIMIT = RULES["leo_upper_exclusive_km"]
 WIDTH = RULES["band_width_km"]

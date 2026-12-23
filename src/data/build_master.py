@@ -1,4 +1,4 @@
-"""Build local row-level tables and compact M2 evidence. No network access."""
+"""Build local row-level tables and compact evidence. No network access."""
 from __future__ import annotations
 
 from .aggregates import outputs
