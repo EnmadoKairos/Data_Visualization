@@ -1,14 +1,20 @@
 import unittest
-from pathlib import Path
+import json
 import pandas as pd
 from src.data.audit import PROJECT_ROOT, audit_dataframe, compare_ids, norad_column, verify_sources, date_summary, numeric_summary
 
 
 class AuditTests(unittest.TestCase):
     def test_root_and_manifest(self):
-        self.assertTrue((PROJECT_ROOT / "AGENTS.md").is_file())
+        manifest = json.loads((PROJECT_ROOT / "config/sources.json").read_text(encoding="utf-8"))
         sources = verify_sources()
-        self.assertEqual({s["id"] for s in sources}, {"satcat", "ucs", "esa"})
+        self.assertCountEqual([(s["id"], s["format"]) for s in sources],
+                              [("satcat", "csv"), ("ucs", "xlsx")])
+        esa, = manifest["context"]
+        self.assertEqual(esa["id"], "esa")
+        self.assertNotIn("path", esa)
+        self.assertTrue(esa["url"].startswith("https://www.sdo.esoc.esa.int/publications/"))
+        self.assertRegex(esa["sha256"], r"^[a-f0-9]{64}$")
 
     def test_overlap_excludes_invalid_and_tracks_duplicates(self):
         a = pd.Series(["1", "2", "2", "bad", None, "3.5", "-1"])
