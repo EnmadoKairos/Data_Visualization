@@ -26,7 +26,14 @@ nav a:hover {color:var(--sea); text-decoration:underline}
 .label i {display:inline-block; width:30px; border-bottom:1px solid; vertical-align:middle; margin:0 6px}
 h1,h2,h3,p,figure {margin:0}
 h1,h2,h3,.closing {font-family:var(--serif); font-weight:normal; line-height:1.06}
-h1 {font-size:clamp(72px,7.8vw,108px); letter-spacing:-.06em; line-height:.94; margin:20px 0 24px}
+h1 {
+  font-family:'Avenir Next','Segoe UI Variable Display','Segoe UI','Trebuchet MS','Liberation Sans',sans-serif;
+  font-size:clamp(56px,7.55vw,103px);
+  font-weight:700;
+  letter-spacing:-.065em;
+  line-height:.98;
+  margin:20px 0 24px;
+}
 h1 em,.payload {color:var(--sea)}
 .debris {color:var(--clay)}
 .hero p {max-width:29em; font-size:clamp(18px,1.55vw,21px); line-height:1.46}
@@ -139,7 +146,7 @@ footer {border-top:1px solid var(--ink); padding:20px 0 40px}
   .pair,.hero {grid-template-columns:minmax(0,1fr); gap:28px}
   .hero {padding:32px 0 26px; gap:14px}
   .hero figure {width:min(100%,390px); margin:auto}
-  h1 {font-size:clamp(54px,15.8vw,78px); margin:16px 0}
+  h1 {font-size:clamp(48px,15.6vw,78px); margin:16px 0}
   figcaption {letter-spacing:.5px; font-size:10px}
   section {padding:32px 0}
   h2 {font-size:34px}

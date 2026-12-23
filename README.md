@@ -24,6 +24,8 @@ Launch dates can precede fragmentation by years. A single catalogue cannot recon
 
 ## Reproduce the results
 
+[Download the source ZIP](https://github.com/EnmadoKairos/Data_Visualization/raw/refs/heads/main/deliverables/Orbital-Atlas-source.zip) for the code, tests, build files and report sources. It excludes the raw data. If using that ZIP, copy the two folders from [the pinned inputs](https://github.com/EnmadoKairos/Data_Visualization/tree/00ebb20bcf4313d6720fc71804e7c84c7d993b5a/data/raw) into `data/raw` before building. Keep the filenames and bytes unchanged.
+
 From the repository root, use Python 3.12.16 in a virtual environment. For the PDFs, install pdfLaTeX with Latin Modern, Helvetica, geometry, booktabs and hyperref. The browser checks use Node.js 24.
 
 ```sh
@@ -39,7 +41,7 @@ python deliverables/reports.py
 python deliverables/package.py
 ```
 
-The audit checks both input hashes. The build writes row-level files to `data/processed`, summary tables to `results/evidence` and the offline files to `deliverables`. The [claims register](results/evidence/claims.csv) connects the findings to their tables and checks.
+The audit checks both input hashes. The build writes row-level files to `data/processed`, summary tables to `results/evidence` and both ZIPs to `deliverables`. The [claims register](results/evidence/claims.csv) connects the findings to their tables and checks.
 
 ## Check the build
 

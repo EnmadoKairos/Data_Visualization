@@ -46,7 +46,7 @@ jobs:
           python deliverables/02-technical-report/figures.py
           git diff --exit-code --stat -- deliverables/02-technical-report/figures
           python deliverables/reports.py --check
-      - name: Recount records and verify the examination archive
+      - name: Recount records and verify the exam and source archives
         run: |
           python tests/recount.py
           python deliverables/package.py --check
